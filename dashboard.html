@@ -163,6 +163,17 @@ input[type=date]{font:inherit;padding:6px 10px;border-radius:10px;border:1px sol
 
 @media print{@page{size:100mm 150mm;margin:0}body *{visibility:hidden}.label,.label *{visibility:visible}.label{position:fixed;left:0;top:0;border:0}.sheet,.modal{overflow:visible}}
 @media(max-width:1150px){.g2,.g3{grid-template-columns:1fr}.strip{grid-template-columns:repeat(2,1fr)}.strip .kpi:nth-child(3){border-left:0}aside{width:56px}.brand b,#nav span,#nav em,#nav h5,.side-foot,.searchbtn span{display:none}.brand{justify-content:center;padding:0 0 14px}.searchbtn{margin:0 6px 8px;justify-content:center;padding:6px 0}kbd{font-size:10px}#nav button{justify-content:center;padding:0 4px 0 0}main{padding:18px}}
+/* motyw ciemny */
+:root[data-theme=dark]{color-scheme:dark;--bg:#14171c;--surface:#1d2127;--ink:#e8eaee;--mut:#9aa3b0;--ln:#2f353e;--sig2:#223248;--ac:#4a82c9;--gr:#5cbf8e;--or:#e0a055;--rd:#c0453c}
+:root[data-theme=dark] .stage{background:#232830}:root[data-theme=dark] .gl canvas{filter:brightness(.82)}:root[data-theme=dark] .col{background:#181c22}
+:root[data-theme=dark] :is(.bar,.cell){background:#2a3038}:root[data-theme=dark] tbody tr:hover,:root[data-theme=dark] .todo button:hover{background:#232a34}:root[data-theme=dark] .dcell.off{background:#181b20}
+:root[data-theme=dark] :is(#nav button.on,#kol[aria-pressed=true],#hint,.cell.s1,.p-b){background:var(--sig2);color:#a9cbf5}:root[data-theme=dark] #nav button.on :is(svg,em){color:#a9cbf5}
+:root[data-theme=dark] .cell.s2{background:#2f2a45;color:#c6bbf0}:root[data-theme=dark] .p-g{background:#173527;color:#7fd3a8}:root[data-theme=dark] .p-o{background:#3a2a14;color:#f0bd7a}:root[data-theme=dark] .p-r{background:#43201e;color:#ffb0a8}:root[data-theme=dark] .p-n{background:#2a3038;color:#b9c0cb}:root[data-theme=dark] td small.warn{color:#f0bd7a}
+:root[data-theme=dark] :is(.loc,.lbls span.hot){color:#1c2126}:root[data-theme=dark] .seg{background:#14171c}:root[data-theme=dark] .seg button.on{background:#343b46}
+:root[data-theme=dark] :is(.tip,#toast){background:#05070a;color:#fff;border:1px solid var(--ln)}:root[data-theme=dark] .btn:not(.dark){border-color:#414956}:root[data-theme=dark] .btn.dark{color:#fff}
+:root[data-theme=dark] .card svg text{fill:var(--ink)}:root[data-theme=dark] .card svg line{stroke:var(--ln)}
+#theme{all:unset;box-sizing:border-box;cursor:pointer;margin:0 14px 8px;padding:7px 10px;border:1px solid var(--ln);border-radius:10px;font-size:13px}#theme:focus-visible{outline:2px solid var(--ac)}
+@media(max-width:1150px){#theme{margin:0 6px 8px;padding:4px 0;font-size:0;height:30px;text-align:center}#theme::after{content:'◐';font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -444,12 +455,12 @@ view.map=box=>{const r=showRoute&&pick;
  if(mode=='3d')V3.mount($('#stage'),{sel,route:r||null});else map2d();};
 V3.onPick=sku=>{sel=sku;showRoute=false;render()};
 function map2d(){const cv=$('#cv2'),W2=cv.clientWidth,H=cv.clientHeight,d=devicePixelRatio||1;cv.width=W2*d;cv.height=H*d;const g=cv.getContext('2d');g.scale(d,d);
- const L=90,T=44,gw=(W2-L-30)/BAYS,gh=(H-T-60)/RACKS.length,cells=[],FONT=' -apple-system,Segoe UI,sans-serif';
+ const dk=document.documentElement.dataset.theme=='dark',L=90,T=44,gw=(W2-L-30)/BAYS,gh=(H-T-60)/RACKS.length,cells=[],FONT=' -apple-system,Segoe UI,sans-serif';
  g.textAlign='center';g.fillStyle='#86868b';g.font='600 12px'+FONT;for(let b=1;b<=BAYS;b++)g.fillText('Sekcja '+b,L+(b-.5)*gw,T-14);
- RACKS.forEach((r,ri)=>{g.fillStyle='#1d1d1f';g.font='700 14px'+FONT;g.textAlign='right';g.fillText('Regał '+r,L-14,T+ri*gh+gh/2);
+ RACKS.forEach((r,ri)=>{g.fillStyle=getComputedStyle(cv).color;g.font='700 14px'+FONT;g.textAlign='right';g.fillText('Regał '+r,L-14,T+ri*gh+gh/2);
   for(let b=1;b<=BAYS;b++)for(let l=1;l<=LEVELS;l++){const w=(gw-14)/LEVELS,c={loc:code(r,b,l),x:L+(b-1)*gw+(l-1)*w+8,y:T+ri*gh+5,w:w-2,h:gh-16},m=locMap[c.loc],hit=sel&&m&&m.p.sku==sel;cells.push(c);
-   g.save();if(hit){g.strokeStyle='#1c2126';g.lineWidth=3}g.fillStyle=hit?'#f2b705':!m?'#dfe1e9':sel?'#c9ccd8':CAT[m.p.cat];g.beginPath();g.roundRect(c.x,c.y,c.w,c.h,3);g.fill();if(hit)g.stroke();g.restore();}});
- g.fillStyle='#d9e2f5';g.beginPath();g.roundRect(L,H-44,W2-L-30,28,9);g.fill();g.fillStyle='#55607a';g.textAlign='center';g.font='600 12px'+FONT;g.fillText('RAMPA',L+(W2-L-30)/2,H-26);
+   g.save();if(hit){g.strokeStyle='#1c2126';g.lineWidth=3}g.fillStyle=hit?'#f2b705':!m?(dk?'#323945':'#dfe1e9'):sel?(dk?'#4a5261':'#c9ccd8'):CAT[m.p.cat];g.beginPath();g.roundRect(c.x,c.y,c.w,c.h,3);g.fill();if(hit)g.stroke();g.restore();}});
+ g.fillStyle=dk?'#223248':'#d9e2f5';g.beginPath();g.roundRect(L,H-44,W2-L-30,28,9);g.fill();g.fillStyle=dk?'#a9cbf5':'#55607a';g.textAlign='center';g.font='600 12px'+FONT;g.fillText('RAMPA',L+(W2-L-30)/2,H-26);
  const at=e=>cells.find(c=>e.offsetX>=c.x&&e.offsetX<=c.x+c.w&&e.offsetY>=c.y&&e.offsetY<=c.y+c.h),tip=$('#tip');
  cv.onmousemove=e=>{const c=at(e);if(!c)return tip.style.display='none';const m=locMap[c.loc];tip.style.display='block';tip.innerHTML=`<b>${c.loc}</b><br>${m?m.p.name+'<br>'+m.l.qty+' szt.':'pusta lokalizacja'}`;tip.style.left=Math.min(e.offsetX+14,W2-tip.offsetWidth-6)+'px';tip.style.top=Math.min(e.offsetY+14,H-70)+'px';};
  cv.onmouseleave=()=>tip.style.display='none';cv.onclick=e=>{const c=at(e),m=c&&locMap[c.loc];if(m){V3.onPick(m.p.sku)}};}
@@ -871,10 +882,14 @@ function hint(){let h=$('#hint');if(!h){h=document.createElement('p');h.id='hint
 const whoBtn=()=>$('#who').innerHTML=`<b>${user.n}</b><span>${user.r}, zmień</span>`;
 function login(){modal(`<form class="form" id="lg"><h2>Zmiana użytkownika</h2><label>Kto<select name="u">${opts(USERS.map((u,i)=>[i,u.n+' ('+u.r+')']),USERS.indexOf(user))}</select></label><label>PIN<input type="password" name="p" inputmode="numeric" maxlength="4" required></label><p class="muted">PIN-y demo: kierownik 1111, magazynierzy 2222 i 3333.</p><label class="chk"><input type="checkbox" name="t" ${training?'checked':''}> Tryb szkoleniowy (podpowiedzi)</label>`+formEnd('Zaloguj'));
  const f=$('#lg');f.onsubmit=e=>{e.preventDefault();const u=USERS[f.u.value];if(f.p.value!=u.pin)return toast('Zły PIN');user=u;training=f.t.checked;close();whoBtn();render();hint();toast('Zalogowano: '+u.n)};}
-$('.brand').insertAdjacentHTML('afterend','<button id="who" data-act="login"></button><button id="kol" data-act="kol" aria-pressed="false">Tryb kolektora</button>');whoBtn();
+$('.brand').insertAdjacentHTML('afterend','<button id="who" data-act="login"></button><button id="kol" data-act="kol" aria-pressed="false">Tryb kolektora</button><button id="theme" data-act="theme"></button>');whoBtn();
+/* motyw: zapamiętany wybór, a bez niego ustawienie systemu */
+function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textContent=t=='dark'?'Motyw jasny':'Motyw ciemny';}
+function theme(){const t=document.documentElement.dataset.theme=='dark'?'light':'dark';setTheme(t);try{localStorage.theme=t}catch(e){}render();}
+{let t;try{t=localStorage.theme}catch(e){}setTheme(t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));}
 function kol(){$('#kol').setAttribute('aria-pressed',document.body.classList.toggle('kol'));}
 
-Object.assign(ACT,{card:productCard,shelf,zpl,printSlabs,pallet,palletMove,fromReserve,replSend:s=>{replSent.add(s);log('Zadanie','Wózkowy: uzupełnić '+bySku[s].name);render();toast('Zadanie wysłane')},replDone,
+Object.assign(ACT,{theme,card:productCard,shelf,zpl,printSlabs,pallet,palletMove,fromReserve,replSend:s=>{replSent.add(s);log('Zadanie','Wózkowy: uzupełnić '+bySku[s].name);render();toast('Zadanie wysłane')},replDone,
  slot:a=>{const[s,f,t]=a.split('|'),l=bySku[s].locs.find(q=>q.loc==f);l&&relocate(bySku[s],f,t,l.qty,'Slotting')},wh:w=>{lwh=w;render()},rack:r=>{lrack=r;render()},
  packOpen,simScan,packClose,parcels:n=>{const o=orders.find(q=>q.id==ps.id);ps.parcels=Math.max(1,(ps.parcels||boxFor(o).parcels)+ +n);render()},weigh:()=>{ps.w=String(boxFor(orders.find(q=>q.id==ps.id)).kg);render()},
  fetchOrders,bundleNew,merge,reply,dispute,offerXml,receipt,invoice,correction,ksef,docsCsv,client:i=>{client=+i;render()},clientCsv,
