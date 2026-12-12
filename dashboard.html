@@ -262,7 +262,7 @@ const FACES=[[[0,1,0],[0,1,0],[0,1,1],[1,1,1],[1,1,0]],[[0,0,1],[0,0,1],[1,0,1],
 const V3=(()=>{
  const el=document.createElement('div');el.className='gl';el.innerHTML='<canvas></canvas><div class="lbls"></div><div class="tip"></div>';
  const cv=el.firstChild,lbls=cv.nextSibling,tip=el.lastChild,gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false});
- if(!gl){el.innerHTML='<div style="padding:40px;color:#6e6e73">Ta przeglądarka nie obsługuje 3D (WebGL). Użyj widoku 2D.</div>';return{el,mount(h){h.prepend(el)},fit(){},zoomBy(){},ride(){}};}
+ if(!gl){el.innerHTML='<div style="padding:40px;color:#6e6e73">Ta przeglądarka nie obsługuje 3D (WebGL). Użyj widoku 2D.</div>';return{el,mount(h){h.prepend(el)},fit(){},zoomBy(){},ride(){},carry(){},drop(){}};}
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
  const pr=gl.createProgram();
  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec4 c;attribute vec3 n;uniform mat4 m;varying vec4 v;void main(){float k=dot(n,n)<.5?1.:.64+.4*max(dot(n,normalize(vec3(.35,.85,.45))),0.);v=vec4(min(c.rgb*k,1.),c.a);gl_Position=m*vec4(p,1.);}'));
@@ -272,7 +272,7 @@ const V3=(()=>{
  const um=gl.getUniformLocation(pr,'m'),FOV=.62,TN=Math.tan(FOV/2);
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const YAW=()=>cv.clientWidth/(cv.clientHeight||1)>1.5?.9:.62;
- let yaw=.62,pitch=.72,dist=30,goal=30,tgt=[W/2,1,ZEND/2+.8],tg=[...tgt],sel=null,route=null,auto=false,born=0,ride=false,rideT=0,raf=0,cam,hover=null,drag=null,vel=0,base=30;
+ let yaw=.62,pitch=.72,dist=30,goal=30,tgt=[W/2,1,ZEND/2+.8],tg=[...tgt],sel=null,route=null,auto=false,born=0,ride=false,rideT=0,raf=0,cam,hover=null,drag=null,vel=0,base=30;const jobs=new Map();
  const homeT=()=>[W/2,1,(ZEND+1.7)/2];
  function camera(y=yaw,p=pitch,d=dist,t=tgt){const eye=[t[0]+d*Math.cos(p)*Math.sin(y),t[1]+d*Math.sin(p),t[2]+d*Math.cos(p)*Math.cos(y)];
   const f=norm(sub(t,eye)),r=norm(cross(f,[0,1,0])),u=cross(r,f);return{eye,f,r,u,a:(cv.clientWidth||1)/(cv.clientHeight||1)};}
@@ -299,7 +299,7 @@ const V3=(()=>{
    for(let b=0;b<=BAYS;b++)for(const zz of[z,z+RD-.07])box(b*BW-.035,0,zz,.07,H,.07,[.49,.54,.63]);
    for(let l=0;l<LEVELS;l++)box(0,l*LH*k+.02,z+.06,W,.025,RD-.12,[.72,.74,.73]);
    for(const zz of[z-.01,z+RD-.07])for(let l=1;l<LEVELS;l++)box(0,l*LH*k-.05,zz,W,.07,.08,[.66,.69,.75]);
-   for(let b=1;b<=BAYS;b++)for(let l=1;l<=LEVELS;l++){const loc=code(r,b,l),m=locMap[loc];if(!m)continue;
+   for(let b=1;b<=BAYS;b++)for(let l=1;l<=LEVELS;l++){const loc=code(r,b,l),m=locMap[loc];if(!m||[...jobs.values()].some(j=>j.whole&&j.loaded&&j.a==loc))continue;
     const hit=sel&&m.p.sku==sel,inRoute=route&&route.lines.some(q=>q.loc==loc),drop=ease(g*2.4-.9-ri*.1-b*.05);if(!drop)continue;
     let c=rgb(CAT[m.p.cat]);if(hit){c=[.95,.72,.02];}else if(sel||(route&&!inRoute))c=[.8,.815,.86];
     const fill=Math.min(1,.45+m.l.qty/160),x=(b-1)*BW+.12,y=(l-1)*LH*k+.07+(1-drop)*2.5,bh=LH*.74*fill;
@@ -313,7 +313,30 @@ const V3=(()=>{
    const a=P[i-1],b=P[i],l=lenOf([a,b])||1,x=a.x+(b.x-a.x)*s/l,z=a.z+(b.z-a.z)*s/l;
    box(x-.24,.16,z-.24,.48,.34,.48,[.22,.27,.4]);box(x-.17,.5,z-.17,.34,.22,.34,[.23,.44,.71]);
    for(const[dx,dz]of[[-.2,-.2],[.12,-.2],[-.2,.12],[.12,.12]])box(x+dx,.04,z+dz,.09,.12,.09,[.15,.15,.2]);}}
+  jobs.forEach(j=>forklift(j,time));
  }
+ /* wózek widłowy: rampa -> półka A -> półka B -> rampa; stan zmienia się dopiero po potwierdzeniu dowozu */
+ function forklift(j,time){if(!j.t0)j.t0=time;
+  const A=locXZ(j.a),B=locXZ(j.b),hA=(+j.a.split('-')[2]-1)*LH+.07,hB=(+j.b.split('-')[2]-1)*LH+.07;
+  const legs=[between(DOCK,A),between(A,B),between(B,DOCK)];let t=(time-j.t0)/1000,at=DOCK,hx=0,hz=-1,h=.12,load=false,done=false;
+  /* jazda po odcinku P; po czasie zostaje nadwyżka na następny etap */
+  const drive=P=>{const d=lenOf(P)/4.5;let s=Math.min(t,d)*4.5,i=1;while(i<P.length-1){const l=lenOf([P[i-1],P[i]]);if(s<=l)break;s-=l;i++;}
+   const a=P[i-1],b=P[i],l=lenOf([a,b])||1;at={x:a.x+(b.x-a.x)*s/l,z:a.z+(b.z-a.z)*s/l};if(l>.01&&t<d){hx=Math.round((b.x-a.x)/l);hz=Math.round((b.z-a.z)/l);}t-=d;return t>0};
+  /* widły góra (towar zmienia miejsce w połowie) i dół */
+  const lift=(top,swap)=>{hx=0;hz=-1;const d=.7,u=top/1.6+.2;h=t<u?.12+(top-.12)*t/u:t<u+d?top:top-(top-.12)*Math.min(1,(t-u-d)/u);if(t>u+d/2)swap();t-=2*u+d;return t>0};
+  if(drive(legs[0])&&lift(hA,()=>{load=true;j.loaded=true})){load=true;if(drive(legs[1])&&lift(hB,()=>{load=false;j.placed=true})){load=false;j.placed=true;done=drive(legs[2]);}}
+  /* prostopadłościan w układzie wózka: a = do przodu, s = w bok */
+  const part=(a,s,y,len,wid,ht,c)=>{const dx=hx?len:wid,dz=hx?wid:len;box(at.x+hx*a-hz*s-dx/2,y,at.z+hz*a+hx*s-dz/2,dx,ht,dz,c)};
+  const Y=[.96,.66,.08],K=[.13,.14,.17],M=[.35,.38,.45];
+  part(-.3,0,.14,.62,.56,.3,Y);part(-.56,0,.14,.14,.56,.46,K);
+  for(const s of[-.24,.24]){part(-.1,s,.44,.05,.05,.55,K);part(-.48,s,.44,.05,.05,.55,K);for(const a of[-.48,-.1])part(a,s*1.2,.02,.2,.1,.2,K);
+   part(.06,s*.8,.08,.07,.07,Math.max(1.15,h+.55),M);part(.3,s*.55,h,.48,.09,.05,M);}
+  part(-.29,0,.99,.48,.55,.05,K);part(-.36,0,.44,.18,.2,.2,[.23,.44,.71]);
+  const C=[.95,.45,.1],cargo=(x,y,z)=>{box(x-.29,y,z-.21,.58,.07,.42,[.62,.47,.3]);box(x-.26,y+.07,z-.18,.52,.4,.36,C)};
+  if(j.placed)cargo(B.x,hB,RACKS.indexOf(j.b[0])*RS+RD/2);
+  if(done){if(!j.over){j.over=true;toast('Wózek dojechał na '+j.b+'. Potwierdź dowiezienie.')}return;}
+  if(load)cargo(at.x+hx*.34,h+.05,at.z+hz*.34);
+  }
  function labels(){const items=RACKS.map((r,i)=>[[W+1.1,.1,i*RS+RD/2],'Regał '+r]);items.push([[W/2,.2,ZEND+3.1],route?'START / META · rampa':'RAMPA']);
   if(sel)bySku[sel].locs.forEach(l=>{if(l.qty){const q=locXZ(l.loc);items.push([[q.x,LEVELS*LH+.7,RACKS.indexOf(l.loc[0])*RS+.5],l.loc+', '+l.qty+' szt.',1])}});
   while(lbls.children.length<items.length)lbls.appendChild(document.createElement('span'));
@@ -353,6 +376,7 @@ const V3=(()=>{
  cv.addEventListener('wheel',e=>{if(auto)return;e.preventDefault();api.zoomBy(e.deltaY>0?1.1:.9)},{passive:false});
  const api={el,onPick(){},
   ride(){ride=true;rideT=0},
+  carry(id,j){jobs.set(id,j)},drop(id){jobs.delete(id)},
   mount(host,o={}){sel=o.sel||null;route=o.route||null;auto=!!o.auto;if(el.parentNode!=host){born=0;host.prepend(el);}cv.width=0;hover=null;tip.style.display='none';if(o.reset){pitch=.72;}kick();},
   zoomBy(k){goal=Math.max(10,Math.min(base*1.7,goal*k))},
   fit(){yaw=YAW();pitch=.72;vel=0;fit()},top(){yaw=0;pitch=1.4;vel=0;fit()}};
@@ -410,9 +434,9 @@ view.stock=box=>{box.innerHTML=`<div class="tools" style="--i:0"><input type="se
 
 let sel=null,mode='3d',showRoute=false;
 view.map=box=>{const r=showRoute&&pick;
- box.innerHTML=`<div class="tools" style="--i:0"><select id="msel" aria-label="Produkt"><option value="">Wybierz produkt…</option>${prods.filter(p=>p.qty).map(p=>`<option value="${p.sku}" ${p.sku==sel?'selected':''}>${p.name}</option>`).join('')}</select><div class="seg"><button data-m="3d" class="${mode=='3d'?'on':''}">3D</button><button data-m="2d" class="${mode=='2d'?'on':''}">2D</button></div>${r?`<b>Trasa zbiórki ${Math.round(pick.len)} m</b><button class="btn ghost" id="noroute">Ukryj trasę</button>`:''}<span class="muted">${sel?`<b style="color:var(--tx)">${bySku[sel].qty} szt.</b> w ${bySku[sel].locs.filter(l=>l.qty).map(l=>tag(l.loc)).join('')}`:'Kliknij pudło na półce albo wybierz z listy'}</span></div>
+ box.innerHTML=`<div class="tools" style="--i:0"><select id="msel" aria-label="Produkt"><option value="">Wybierz produkt…</option>${prods.filter(p=>p.qty).map(p=>`<option value="${p.sku}" ${p.sku==sel?'selected':''}>${p.name}</option>`).join('')}</select><div class="seg"><button data-m="3d" class="${mode=='3d'?'on':''}">3D</button><button data-m="2d" class="${mode=='2d'?'on':''}">2D</button></div>${r?`<b>Trasa zbiórki ${Math.round(pick.len)} m</b><button class="btn ghost" id="noroute">Ukryj trasę</button>`:''}<button class="btn dark" data-act="fork">Wyślij wózek widłowy</button><span class="muted">${sel?`<b style="color:var(--tx)">${bySku[sel].qty} szt.</b> w ${bySku[sel].locs.filter(l=>l.qty).map(l=>tag(l.loc)).join('')}`:'Kliknij pudło na półce albo wybierz z listy'}</span></div>
  <div class="stage big" id="stage" style="--i:1">${mode=='3d'?'<div class="camtools"><button class="btn" data-cam="in" aria-label="Przybliż">+</button><button class="btn" data-cam="out" aria-label="Oddal">−</button><button class="btn" data-cam="top">Z góry</button><button class="btn" data-cam="fit">Cały magazyn</button></div><div class="corner">Przeciągnij, aby obrócić · kółko, aby przybliżyć</div>':'<canvas id="cv2"></canvas><div class="tip" id="tip"></div>'}</div>
- <div class="legend" style="--i:2">${Object.entries(CAT).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')}<span><i style="background:#f2b705"></i>Wybrany towar</span>${r?'<span><i style="background:#1c2126"></i>Trasa</span>':''}</div>`;
+ <div class="legend" style="--i:2">${Object.entries(CAT).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')}<span><i style="background:#f2b705"></i>Wybrany towar</span>${r?'<span><i style="background:#1c2126"></i>Trasa</span>':''}</div>`+jobCard();
  $('#msel').onchange=e=>{sel=e.target.value||null;showRoute=false;render()};
  box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;render()});
  if($('#noroute'))$('#noroute').onclick=()=>{showRoute=false;render()};
@@ -467,14 +491,44 @@ function backCount(i){const c=counts[i],l=c.p.locs.find(q=>q.loc==c.loc);if(!l||
 const undoBtn=(act,txt='Cofnij')=>`<button class="btn ghost" data-act="${act}">${txt}</button>`;
 
 /* ================= przesunięcia i zamówienia do dostawców ================= */
-function moveDialog(sku){const p=bySku[sku],from=p.locs.filter(l=>l.qty),to=[...from.map(l=>l.loc),...ALL.filter(l=>!locMap[l])];
- modal(`<form class="form" id="mf"><h2>Przesuń towar</h2><p class="muted">${p.name}</p><label>Z półki<select name="a">${from.map(l=>`<option value="${l.loc}">${l.loc} (${l.qty} szt.)</option>`).join('')}</select></label><label>Na półkę<select name="b">${to.map(l=>`<option value="${l}">${l}${locMap[l]?' (ten sam towar)':' (wolna)'}</option>`).join('')}</select></label><label>Ile sztuk<input type="number" name="n" min="1" value="1" required></label><div class="act"><button class="btn dark">Przesuń</button><button type="button" class="btn ghost" onclick="close_()">Anuluj</button></div></form>`);
+function moveDialog(sku,fork){const p=bySku[sku],from=p.locs.filter(l=>l.qty),to=[...from.map(l=>l.loc),...ALL.filter(l=>!locMap[l]&&!jobs.some(j=>open(j)&&j.b==l&&j.sku!=sku))];
+ modal(`<form class="form" id="mf"><h2>${fork?'Wózek widłowy':'Przesuń towar'}</h2><p class="muted">${p.name}</p><label>Z półki<select name="a">${from.map(l=>`<option value="${l.loc}">${l.loc} (${l.qty} szt.)</option>`).join('')}</select></label><label>Na półkę<select name="b">${to.map(l=>`<option value="${l}">${l}${locMap[l]?' (ten sam towar)':' (wolna)'}</option>`).join('')}</select></label><label>Ile sztuk<input type="number" name="n" min="1" value="1" required></label>${fork?`<label>Pracownik (z uprawnieniami UDT)<select name="w"><option value="">Wybierz automatycznie</option>${drivers().map(e=>`<option value="${e.id}">${e.name} (otwarte zlecenia: ${load_(e.id)})</option>`).join('')}</select></label><label>Wózek<select name="t"><option value="">Wybierz automatycznie</option>${trucks().map(g=>`<option value="${g.i}">${g.name}</option>`).join('')}</select></label>`:''}<div class="act"><button class="btn dark">${fork?'Utwórz zlecenie':'Przesuń'}</button><button type="button" class="btn ghost" onclick="close_()">Anuluj</button></div></form>`);
  const f=$('#mf');f.b.value=to.find(l=>l!=f.a.value);
  f.onsubmit=e=>{e.preventDefault();const a=f.a.value,b=f.b.value,n=+f.n.value,l=from.find(q=>q.loc==a);
   if(a==b)return toast('Wybierz inną półkę docelową');if(!Number.isInteger(n)||n<1||n>l.qty)return toast('Na tej półce jest '+l.qty+' szt.');
+  const held=onFork(sku,a);if(n>l.qty-held)return toast(`Na ${a} wolne jest ${l.qty-held} szt., reszta czeka na wózek`);
+  if(fork)return newJob(p,a,b,n,f.w.value,f.t.value);
   l.qty-=n;const created=put(p,b,n,l.lot,l.exp);log('Przesunięcie',`${p.name}: ${a} → ${b}`,String(n));close();render();
   toast(`Przesunięto ${n} szt. na ${b}`,()=>{if(!take(p,b,n,created))return;l.qty+=n;rebuild();undone('przesunięcie z '+a)});};}
 let pz=885;
+/* ================= zlecenia wózka widłowego ================= */
+const jobs=[];let jn=101;
+const JST={wait:['Oczekuje na start','p-o'],drive:['W drodze','p-n'],done:['Dowiezione','p-g'],cancel:['Anulowane','p-r']};
+const open=j=>j.st=='wait'||j.st=='drive';
+const onFork=(sku,a)=>jobs.filter(j=>open(j)&&j.sku==sku&&j.a==a).reduce((s,j)=>s+j.n,0);
+const drivers=()=>{const d=iso(new Date());return staff.filter(e=>e.udt&&!onLeave(e,d)&&shiftOf(e,d)!='-')};
+const load_=id=>jobs.filter(j=>open(j)&&j.w==id).length;
+const trucks=()=>gear.map((g,i)=>({...g,i})).filter(g=>g.name.startsWith('Wózek widłowy')&&g.st=='ok');
+function newJob(p,a,b,n,w,t){const least=(list,key)=>[...list].sort((x,y)=>jobs.filter(j=>open(j)&&j[key]==x).length-jobs.filter(j=>open(j)&&j[key]==y).length)[0];
+ const who=w!==''?+w:least(drivers().map(e=>e.id),'w'),truck=t!==''?+t:least(trucks().map(g=>g.i),'t');
+ if(who==null)return toast('Dziś nikt z uprawnieniami UDT nie jest w pracy');if(truck==null)return toast('Brak sprawnego wózka widłowego');
+ const j={id:'WW-'+jn++,sku:p.sku,a,b,n,w:who,t:truck,st:'wait'};jobs.unshift(j);
+ log('Wózek',`${j.id}: ${p.name}, ${a} → ${b}, ${staff[who].name}`,String(n));sel=null;showRoute=false;mode='3d';close();go('map');
+ toast(`${j.id} czeka na start: ${staff[who].name}, ${gear[truck].name}`);}
+function jobStart(id){const j=jobs.find(x=>x.id==id&&x.st=='wait');if(!j)return;
+ const busy=jobs.find(x=>x!=j&&x.st=='drive'&&(x.w==j.w||x.t==j.t));if(busy)return toast(`Najpierw zakończ ${busy.id}: ${busy.w==j.w?'ta osoba jest':'ten wózek jest'} w drodze`);
+ if(!drivers().some(e=>e.id==j.w))return toast(staff[j.w].name+' nie ma dziś dyżuru. Anuluj i przydziel inną osobę');
+ if(gear[j.t].st!='ok')return toast(gear[j.t].name+' ma usterkę. Anuluj i przydziel inny');
+ const l=bySku[j.sku].locs.find(q=>q.loc==j.a);if(!l||l.qty<j.n)return toast('Na półce '+j.a+' nie ma już tylu sztuk. Anuluj zlecenie');
+ j.st='drive';mode='3d';sel=null;showRoute=false;V3.carry(j.id,{a:j.a,b:j.b,whole:l.qty==j.n});log('Wózek',j.id+': start, '+staff[j.w].name);go('map');}
+function jobDone(id){const j=jobs.find(x=>x.id==id&&x.st=='drive');if(!j)return;const p=bySku[j.sku],l=p.locs.find(q=>q.loc==j.a);
+ if(!l||l.qty<j.n)return toast('Na półce '+j.a+' nie ma już tylu sztuk. Anuluj zlecenie');
+ if(locMap[j.b]&&locMap[j.b].p!=p)return toast('Półka '+j.b+' jest zajęta innym towarem. Anuluj zlecenie');
+ l.qty-=j.n;put(p,j.b,j.n,l.lot,l.exp);j.st='done';V3.drop(j.id);log('Przesunięcie',`${p.name}: ${j.a} → ${j.b} (${j.id})`,String(j.n));render();toast(j.id+' dowiezione na '+j.b);}
+function jobAsk(id){const j=jobs.find(x=>x.id==id&&open(x));if(!j)return;
+ modal(`<div class="form"><h2>Anulować ${j.id}?</h2><p>${staff[j.w].name} ${j.st=='drive'?'jest już w drodze':'czeka na start'} (${gear[j.t].name}): ${bySku[j.sku].name}, ${j.a} → ${j.b}, ${j.n} szt.</p><p class="muted">Po potwierdzeniu daj znać tej osobie, żeby nie było pustego kursu.</p><div class="act"><button class="btn dark" data-act="jobCancel:${j.id}">Tak, anuluj</button><button class="btn ghost" onclick="close_()">Nie, zostaw</button></div></div>`);}
+function jobCancel(id){const j=jobs.find(x=>x.id==id&&open(x));close();if(!j)return;j.st='cancel';V3.drop(j.id);log('Wózek',j.id+': anulowane, '+staff[j.w].name);render();toast(j.id+' anulowane. Powiadom: '+staff[j.w].name+' (symulacja: powiadomienie w aplikacji)');}
+const jobCard=()=>`<div class="card" style="--i:3;margin-top:18px"><h3>Zlecenia wózka <small>stan magazynu zmienia się po potwierdzeniu dowozu</small></h3>${jobs.length?table(['Zlecenie','Towar','Trasa','Odpowiada','Wózek','Status',''],jobs.map(j=>`<tr><td><b>${j.id}</b></td><td>${bySku[j.sku].name}<small>${j.n} szt.</small></td><td>${tag(j.a)} → ${tag(j.b)}</td><td>${staff[j.w].name}</td><td>${gear[j.t].name}</td><td><span class="pill ${JST[j.st][1]}">${JST[j.st][0]}</span></td><td>${open(j)?`<div class="act">${j.st=='wait'?`<button class="btn" data-act="jobStart:${j.id}">Start</button>`:`<button class="btn" data-act="jobDone:${j.id}">Potwierdź dowiezienie</button>`}<button class="btn ghost" data-act="jobAsk:${j.id}">Anuluj</button></div>`:''}</td></tr>`).join('')):'<div class="muted">Brak zleceń. Użyj przycisku „Wyślij wózek widłowy”.</div>'}</div>`;
 const toOrder=()=>low().filter(p=>!inbound.some(x=>x.sku==p.sku&&x.st!='done'));
 function orderStock(sku){const p=bySku[sku],x={id:'PZ-0'+pz++,sup:'Dostawca '+['Alfa','Beta','Gamma'][pz%3],dock:1+pz%3,time:'11:00',date:day(3),sku,qty:Math.max(p.min*3-p.qty,p.min),st:'plan',ordered:true};
  inbound.push(x);log('Zamówienie',`U dostawcy: ${p.name}, ${x.qty} szt.`);render();toast(`Zamówiono ${x.qty} szt., dostawa ${fmtD(x.date)}`,()=>cancelOrder(x.id));}
@@ -492,7 +546,7 @@ const holiday=d=>['01-01','01-06','05-01','05-03','08-15','11-01','11-11','12-24
 const workday=d=>d.getDay()%6!=0&&!holiday(d);
 const workdays=(from,to)=>{const out=[];for(let d=at(iso(from));iso(d)<=iso(to);d=addDays(d,1))if(workday(d))out.push(iso(d));return out};
 const staff=[['Anna Kaczmarek','Kierownik zmiany','I',26,19,2],['Marek Sikora','Magazynier','I',20,14,5],['Ola Baran','Pakowanie','I',26,21,0],['Tomek Wrona','Operator wózka','II',20,12,3],['Kasia Lis','Magazynier','II',26,23,1],['Piotr Sowa','Przyjęcia','I',20,17,4],['Ewa Kruk','Pakowanie','II',26,18,2],['Jan Dudek','Operator wózka','II',20,9,0]]
- .map((s,i)=>({id:i,name:s[0],role:s[1],shift:s[2],limit:s[3],used:s[4],sick:s[5],plan:{}}));
+ .map((s,i)=>({id:i,udt:[1,3,7].includes(i),name:s[0],role:s[1],shift:s[2],limit:s[3],used:s[4],sick:s[5],plan:{}}));
 const LT=['Wypoczynkowy','Na żądanie','Okolicznościowy','Bezpłatny'];
 const fromPool=t=>t=='Wypoczynkowy'||t=='Na żądanie';
 /* "used" to dni wykorzystane przed przykładowymi wnioskami. shortcut: jedna pula bez podziału na lata, do rozbicia przy prawdziwych danych */
@@ -513,7 +567,7 @@ const shiftOf=(e,k)=>e.plan[k]||e.shift;
 view.staff=box=>{const t=new Date(),td=iso(t),wait=leaves.filter(l=>!l.st);
  let h=kpis([['Pracownicy',staff.length,'','w zespole'],['Dziś w pracy',workday(t)?staff.filter(e=>!onLeave(e,td)&&shiftOf(e,td)!='-').length:0,'',workday(t)?'według grafiku':'dzień wolny'],['Na urlopie dziś',staff.filter(e=>onLeave(e,td)).length,'','zatwierdzone'],['Wnioski',wait.length,'','czekają na decyzję']])+
  `<div class="tools"><div class="seg">${[['team','Zespół'],['plan','Grafik'],['leave','Urlopy']].map(s=>`<button data-act="stab:${s[0]}" class="${stab==s[0]?'on':''}">${s[1]}</button>`).join('')}</div><button class="btn dark" data-act="leaveNew">Nowy wniosek</button><button class="btn" data-act="empNew">Dodaj pracownika</button></div>`;
- if(stab=='team')h+=`<div class="card"><h3>Zespół <small>dni robocze, bez weekendów i świąt</small></h3>${table(['Pracownik','Zmiana','W pracy: miesiąc','W pracy: rok','L4','Urlop w roku','Wykorzystany i zaplanowany','Zostało'],staff.map(e=>`<tr><td><b>${e.name}</b><small>${e.role}</small></td><td>${e.shift}, ${SH[e.shift]}</td><td>${worked(e,e.hired||new Date(t.getFullYear(),t.getMonth(),1))}</td><td>${worked(e,e.hired||new Date(t.getFullYear(),0,1),true)}</td><td>${e.sick}</td><td>${e.limit}</td><td>${e.limit-left(e)}</td><td><b>${left(e)}</b></td></tr>`).join(''))}</div>`;
+ if(stab=='team')h+=`<div class="card"><h3>Zespół <small>dni robocze, bez weekendów i świąt</small></h3>${table(['Pracownik','Wózki widłowe','Zmiana','W pracy: miesiąc','W pracy: rok','L4','Urlop w roku','Wykorzystany i zaplanowany','Zostało'],staff.map(e=>`<tr><td><b>${e.name}</b><small>${e.role}</small></td><td>${e.udt?`<span class="pill p-g">UDT</span>${jobs.filter(j=>open(j)&&j.w==e.id).map(j=>`<small>${gear[j.t].name}, ${j.id}</small>`).join('')}`:'<span class="muted">brak</span>'}</td><td>${e.shift}, ${SH[e.shift]}</td><td>${worked(e,e.hired||new Date(t.getFullYear(),t.getMonth(),1))}</td><td>${worked(e,e.hired||new Date(t.getFullYear(),0,1),true)}</td><td>${e.sick}</td><td>${e.limit}</td><td>${e.limit-left(e)}</td><td><b>${left(e)}</b></td></tr>`).join(''))}</div>`;
  if(stab=='plan'){const days=[0,1,2,3,4].map(n=>addDays(monday(),n));
   h+=`<div class="card"><h3>Grafik ${dm(iso(days[0]))} – ${dm(iso(days[4]))} <small>kliknij pole, aby zmienić zmianę</small></h3><div class="act" style="margin-bottom:10px"><button class="btn" data-act="week:-1">‹ Poprzedni</button><button class="btn" data-act="week:1">Następny ›</button></div>${table(['Pracownik',...days.map(d=>d.toLocaleDateString('pl-PL',{weekday:'short',day:'numeric'}))],staff.map(e=>`<tr><td><b>${e.name}</b></td>${days.map(d=>{const k=iso(d),s=shiftOf(e,k);return`<td>${holiday(d)?'<span class="muted">święto</span>':onLeave(e,k)?'<span class="pill p-g">urlop</span>':`<button class="cell s${s=='-'?0:s.length}" data-act="shift:${e.id}|${k}">${s=='-'?'wolne':s+' · '+SH[s]}</button>`}</td>`}).join('')}</tr>`).join(''))}</div>`;}
  if(stab=='leave')h+=`<div class="card"><h3>Prośby o urlop <small>każdą decyzję można cofnąć</small></h3>${table(['Pracownik','Termin','Dni robocze','Rodzaj','Decyzja'],[...leaves].sort((a,b)=>!!a.st-!!b.st||a.from.localeCompare(b.from)).map(l=>{const e=staff[l.emp];return`<tr><td><b>${e.name}</b><small>zostało ${left(e)} dni</small></td><td>${dm(l.from)} – ${dm(l.to)}</td><td>${ldays(l).length}</td><td>${l.type}</td><td><div class="act">${l.st?`<span class="pill ${l.st=='ok'?'p-g':'p-r'}">${l.st=='ok'?'Zatwierdzony':'Odrzucony'}</span>${undoBtn('leave:'+l.id+'|')}`:`<button class="btn" data-act="leave:${l.id}|ok">Zatwierdź</button>${undoBtn('leave:'+l.id+'|no','Odrzuć')}`}</div></td></tr>`}).join(''))}</div>`;
@@ -529,9 +583,9 @@ function leaveNew(){modal(`<form class="form" id="lf"><h2>Wniosek o urlop</h2><l
   if(fromPool(l.type)&&ldays(l).length>left(e))return toast(`Zostało tylko ${left(e)} dni urlopu`);
   if(leaves.some(x=>x.emp==l.emp&&x.st!='no'&&x.from<=l.to&&l.from<=x.to))return toast('Ta osoba ma już wniosek na te dni');
   leaves.push(l);log('Urlop',e.name+': nowy wniosek');stab='leave';close();render();toast('Wniosek dodany');};}
-function empNew(){modal(`<form class="form" id="ef"><h2>Nowy pracownik</h2><label>Imię i nazwisko<input type="text" name="n" required maxlength="40"></label><label>Stanowisko<input type="text" name="r" required maxlength="30" value="Magazynier"></label><label>Zmiana<select name="s"><option>I</option><option>II</option></select></label><label>Wymiar urlopu<select name="l"><option value="20">20 dni (staż poniżej 10 lat)</option><option value="26">26 dni (10 lat i więcej)</option></select></label>`+formEnd('Dodaj'));
+function empNew(){modal(`<form class="form" id="ef"><h2>Nowy pracownik</h2><label>Imię i nazwisko<input type="text" name="n" required maxlength="40"></label><label>Stanowisko<input type="text" name="r" required maxlength="30" value="Magazynier"></label><label>Zmiana<select name="s"><option>I</option><option>II</option></select></label><label>Wymiar urlopu<select name="l"><option value="20">20 dni (staż poniżej 10 lat)</option><option value="26">26 dni (10 lat i więcej)</option></select></label><label class="chk"><input type="checkbox" name="u"> Uprawnienia UDT na wózki widłowe</label>`+formEnd('Dodaj'));
  const f=$('#ef');f.onsubmit=ev=>{ev.preventDefault();const n=f.n.value.trim();if(!n)return toast('Wpisz imię i nazwisko');
-  staff.push({id:staff.length,name:esc(n),role:esc(f.r.value.trim()),shift:f.s.value,limit:+f.l.value,used:0,sick:0,plan:{},hired:new Date()});log('Kadry','Dodano: '+esc(n));stab='team';close();render();toast('Pracownik dodany');};}
+  staff.push({id:staff.length,name:esc(n),role:esc(f.r.value.trim()),shift:f.s.value,limit:+f.l.value,used:0,sick:0,plan:{},hired:new Date(),udt:f.u.checked});log('Kadry','Dodano: '+esc(n));stab='team';close();render();toast('Pracownik dodany');};}
 
 /* ================= sprzęt ================= */
 const gear=[['Wózek widłowy 1','Wózek',9,'ok'],['Wózek widłowy 2','Wózek',48,'ok'],['Wózek paletowy','Wózek',-2,'ok'],['Skaner ręczny 1','Skaner',120,'ok'],['Skaner ręczny 2','Skaner',120,'bad'],['Drukarka etykiet','Drukarka',30,'ok'],['Waga paczkowa','Waga',200,'ok']]
@@ -559,7 +613,7 @@ view.calendar=box=>{const n=new Date(),first=new Date(n.getFullYear(),n.getMonth
  const f=$('#evf');f.onsubmit=e=>{e.preventDefault();const t=f.t.value.trim();if(!t)return;events.push({id:eid++,date:cday,title:esc(t)});render();toast('Dodano do kalendarza');};};
 function evDel(id){const i=events.findIndex(e=>e.id==id),[e]=events.splice(i,1);render();toast('Usunięto wpis',()=>{events.splice(i,0,e);render();});}
 
-const ACT={backOrder,backReceive,backReturn,backCount:i=>backCount(+i),moveDialog,orderStock,cancelOrder,
+const ACT={jobStart,jobDone,jobAsk,jobCancel,fork:()=>{const p=bySku[sel]||prods.find(p=>p.qty);moveDialog(p.sku,true)},backOrder,backReceive,backReturn,backCount:i=>backCount(+i),moveDialog,orderStock,cancelOrder,
  unarr:id=>{inbound.find(x=>x.id==id).st='plan';undone('przyjazd auta '+id)},
  stab:s=>{stab=s;render()},week:n=>{week+=+n;render()},leaveNew,empNew,
  shift:a=>{const[i,k]=a.split('|'),e=staff[i];e.plan[k]={I:'II',II:'-','-':'I'}[shiftOf(e,k)];render()},
@@ -833,7 +887,7 @@ $('#views').innerHTML=VIEWS.map(v=>`<section class="view" id="v-${v[0]}"></secti
 const GROUP={orders:'Praca na dziś',stock:'Towar',staff:'Zespół i plan',sales:'Sprzedaż',history:'Wgląd'};
 $('#nav').innerHTML=VIEWS.map(v=>(GROUP[v[0]]?`<h5>${GROUP[v[0]]}</h5>`:'')+`<button data-go="${v[0]}" title="${v[1]}"><svg viewBox="0 0 24 24">${ICON[v[0]]}</svg><span>${v[1]}</span></button>`).join('');
 let cur='home';
-const badge={orders:()=>cnt('new'),inbound:()=>inbound.filter(d=>d.st=='wait').length,returns:()=>returns.filter(r=>!r.st).length,count:()=>counts.filter(c=>c.got==null).length,staff:()=>leaves.filter(l=>!l.st).length,equipment:gearDue,locations:()=>replTasks().length,sales:()=>disputes.filter(d=>d.open).length};
+const badge={map:()=>jobs.filter(open).length,orders:()=>cnt('new'),inbound:()=>inbound.filter(d=>d.st=='wait').length,returns:()=>returns.filter(r=>!r.st).length,count:()=>counts.filter(c=>c.got==null).length,staff:()=>leaves.filter(l=>!l.st).length,equipment:gearDue,locations:()=>replTasks().length,sales:()=>disputes.filter(d=>d.open).length};
 function render(){const box=$('#v-'+cur);view[cur](box);
  $$('#nav button').forEach(b=>{b.querySelector('em')?.remove();const n=badge[b.dataset.go]?.();if(n)b.insertAdjacentHTML('beforeend',`<em>${n}</em>`);});}
 function go(v){if(v=='route'){V3.ride();showRoute=true;sel=null;mode='3d';v='map';}if(!view[v])v='home';cur=v;
