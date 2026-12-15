@@ -8,8 +8,8 @@
 <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>if(/[?&]ruch\b/.test(location.search))document.documentElement.classList.add('ruch');
 // intro raz na sesje, tylko przy wejsciu z zewnatrz; w podgladzie ?ruch takze po kazdym odswiezeniu
-(function(h,n){var p=h.classList.contains('ruch'),b=0;try{b=sessionStorage.intro;sessionStorage.intro=1}catch(e){}if(!location.hash&&(p?(n&&n.type=='reload')||document.referrer.indexOf(location.origin)!=0:!b&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&document.referrer.indexOf(location.origin)!=0)){h.classList.add('intro');setTimeout(function(){h.classList.remove('intro')},6000)}})(document.documentElement,performance.getEntriesByType('navigation')[0])</script>
-<link rel="stylesheet" href="../style.css?v=895376">
+(function(h,n){var p=h.classList.contains('ruch'),b=0;try{b=sessionStorage.intro;sessionStorage.intro=1}catch(e){}if(!location.hash&&(p?(n&&n.type=='reload')||document.referrer.indexOf(location.origin)!=0:!b&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&document.referrer.indexOf(location.origin)!=0)){h.classList.add('intro');setTimeout(function(){h.classList.remove('intro')},9000)}})(document.documentElement,performance.getEntriesByType('navigation')[0])</script>
+<link rel="stylesheet" href="../style.css?v=f222f4">
 </head>
 <body>
 <a class="skip" href="#main">Перейти до вмісту</a>
@@ -330,6 +330,7 @@
   </div>
 </footer>
 
-<script src="../app.js?v=bede5d"></script>
+<script src="../intro.js?v=88d41e"></script>
+<script src="../app.js?v=5213d9"></script>
 </body>
 </html>

@@ -1,29 +1,8 @@
 // pelny ruch: gdy system go nie ogranicza albo adres ma ?ruch
 var RUCH=document.documentElement.classList.contains('ruch')||!matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// intro: po 5 linii z kazdego rogu sklada flage Izraela (2 na pasy, 3 na gwiazde), potem rusza strona; klik, klawisz albo przewiniecie pomija
-var INTRO=0;
-(function(){var h=document.documentElement;if(!h.classList.contains('intro'))return;if(!h.animate){h.classList.remove('intro');return}
-INTRO=2450;var W=innerWidth,H=innerHeight,u=Math.min(W*.8/220,H*.56/160),X=W/2,Y=H/2,R=37,o=document.createElement('div'),l=[],n={};
-o.id='intro';o.setAttribute('aria-hidden','true');
-// odcinki we wspolrzednych flagi 220 x 160 liczonych od srodka: x1, y1, x2, y2, grubosc
-[-1,1].forEach(function(y){[-1,1].forEach(function(x){[46.25,58.75].forEach(function(d){l.push([0,y*d,x*110,y*d,12.6])})})});
-[-1,1].forEach(function(s){var v=[-90,30,150].map(function(a){a*=Math.PI/180;return[R*Math.cos(a),s*R*Math.sin(a)]});
-v.forEach(function(a,i){var b=v[(i+1)%3],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];l.push([a[0],a[1],m[0],m[1],5.5],[m[0],m[1],b[0],b[1],5.5])})});
-l.forEach(function(q){var x=(q[0]+q[2])/2*u+X,y=(q[1]+q[3])/2*u+Y,w=Math.hypot(q[2]-q[0],q[3]-q[1])*u,g=q[4]*u,cx=x<X?0:W,cy=y<Y?0:H,k=cx+'-'+cy,i=n[k]=(n[k]||0)+1,
-lot=Math.atan2(y-cy,x-cx)*180/Math.PI,kat=Math.atan2(q[3]-q[1],q[2]-q[0])*180/Math.PI,e=document.createElement('i');
-kat+=180*Math.round((lot-kat)/180);e.style.width=w+'px';e.style.height=g+'px';o.append(e);
-function t(px,py,a,sx,sy){return'translate('+(px-w/2)+'px,'+(py-g/2)+'px) rotate('+a+'deg) scale('+sx+','+sy+')'}
-var d=Math.min(W,H)*.5/w,c=3/g;
-e.animate([{transform:t(cx,cy,lot,d*.2,c),easing:'cubic-bezier(.5,0,.6,.8)'},{transform:t(cx+(x-cx)*.6,cy+(y-cy)*.6,lot,d,c),offset:.45,easing:'cubic-bezier(.16,1,.3,1)'},{transform:t(x,y,kat,1,1)}],{duration:1150,delay:100+(i-1)*80,fill:'both'})});
-var t1='0,-37 32.04,18.5 -32.04,18.5',t2='0,37 32.04,-18.5 -32.04,-18.5';
-o.insertAdjacentHTML('beforeend','<svg viewBox="-110 -80 220 160" width="'+220*u+'" height="'+160*u+'" style="left:'+(X-110*u)+'px;top:'+(Y-80*u)+'px"><path fill="#e6ecf5" d="M-110-80h220V80h-220z"/><path fill="#0038b8" d="M-110-65h220v25h-220zM-110 40h220v25h-220z"/><g fill="none" stroke="#0038b8" stroke-width="5.5"><polygon points="'+t1+'"/><polygon points="'+t2+'"/></g></svg>');
-document.body.append(o);
-o.lastChild.animate([{opacity:0},{opacity:1}],{duration:450,delay:1450,easing:'ease-out',fill:'both'});
-var z=setTimeout(koniec,INTRO),ev=['pointerdown','keydown','wheel'];
-function koniec(){if(!z)return;clearTimeout(z);z=0;ev.forEach(function(x){removeEventListener(x,koniec)});h.classList.remove('intro');
-o.style.pointerEvents='none';o.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(1.05)'}],{duration:400,easing:'ease-out',fill:'forwards'}).onfinish=function(){o.remove()}}
-ev.forEach(function(x){addEventListener(x,koniec,{passive:true})})})();
+// intro jest w intro.js (tylko Start); INTRO = ile ms czekaja animacje strony
+var INTRO=INTRO||0;
 
 // naglowek Funkcji po slowie (czytnik ekranu dostaje caly tekst), reszta tresci sekcji wjezdza lagodnie
 if(RUCH&&window.IntersectionObserver){

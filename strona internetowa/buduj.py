@@ -1,5 +1,5 @@
 """Sklada strone VelTik: zrodlo/*.html + teksty.txt -> site/ (polski) i site/<jezyk>/.
-Zmiany robic w zrodlo/, style.css i app.js, potem: py -I buduj.py"""
+Zmiany robic w zrodlo/, style.css, intro.js i app.js, potem: py -I buduj.py"""
 import re, sys, hashlib, html
 from pathlib import Path
 B = Path(__file__).parent; Z, S = B/'zrodlo', B/'site'
@@ -38,11 +38,11 @@ def strona(p, j):
             cz[i] = re.sub(r'\b(aria-label|alt|data-bylo)="([^"]+)"', lambda m: f'{m[1]}="{tl(m[2], j)}"', c)
             if 'name="description"' in c: cz[i] = re.sub(r'content="([^"]+)"', lambda m: f'content="{tl(m[1], j)}"', c)
     h = ''.join(cz).replace('<html lang="pl">', f'<html lang="{j}">')
-    for f in ('style.css', 'app.js'): h = h.replace(f + '?v=@', f + '?v=' + hashlib.md5((S/f).read_bytes()).hexdigest()[:6])
+    for f in ('style.css', 'intro.js', 'app.js'): h = h.replace(f + '?v=@', f + '?v=' + hashlib.md5((S/f).read_bytes()).hexdigest()[:6])
     if DOMENA:
         u = lambda c: f'{DOMENA}/{"" if c == "pl" else c + "/"}{"" if p.name == "index.html" else p.name}'
         h = h.replace('</head>', f'<link rel="canonical" href="{u(j)}">\n' + ''.join(f'<link rel="alternate" hreflang="{c}" href="{u(c)}">\n' for c in JEZ) + '</head>')
-    if j != 'pl': h = re.sub(r'(href|src)="(fonts/|loga/|style\.css|app\.js)', r'\1="../\2', h)
+    if j != 'pl': h = re.sub(r'(href|src)="(fonts/|loga/|style\.css|intro\.js|app\.js)', r'\1="../\2', h)
     o = S if j == 'pl' else S/j; o.mkdir(exist_ok=True); (o/p.name).write_text(h, 'utf8', newline='\n')
 for p in Z.glob('[!_]*.html'):
     for j in JEZ: strona(p, j)

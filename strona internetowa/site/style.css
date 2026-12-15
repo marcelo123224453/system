@@ -393,14 +393,12 @@ h1 em{font-style:normal;display:block}
  .rozw.otw .strz:before{transform:translateY(3px) rotate(225deg)}
 }
 @media(max-width:860px){.strz{display:none}#nav .rozw li a{gap:12px;padding:8px 0 8px 4px}.rozw small{display:none}.rozw b{font-weight:500;color:var(--mut)}}
-/* intro: linie z rogow skladaja flage (app.js); .intro wstrzymuje animacje strony do konca intro */
+/* intro: wyjscie z tunelu i flaga (intro.js); .intro wstrzymuje animacje strony do konca intro */
 .intro:before{content:"";position:fixed;inset:0;z-index:98;background:var(--bg)}
 .intro *,.intro *:before,.intro *:after{animation-play-state:paused!important}
+#intro canvas{display:block;width:100%;height:100%}
 #intro{position:fixed;inset:0;z-index:99;overflow:hidden;background:var(--bg)}
-#intro:before{content:"";position:absolute;inset:0;background:radial-gradient(45% 50% at 50% 50%,rgba(11,132,255,.42),transparent)}
-#intro i{position:absolute;left:0;top:0;border-radius:2px;background:#3b9dff;box-shadow:0 0 22px 2px rgba(11,132,255,.8);will-change:transform}
 .pomin{display:none}.intro .pomin{display:block;position:fixed;z-index:100;right:24px;bottom:24px;padding:10px 16px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(11,11,14,.7);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.intro .hero{z-index:100}
-#intro svg{position:absolute;opacity:0;border-radius:4px;box-shadow:0 0 90px 6px rgba(60,150,255,.35)}
 /* ograniczony ruch w systemie: bez promienia, tylko lagodne pojawienie i jasnosc; ?ruch w adresie = podglad pelnej wersji */
 @media(prefers-reduced-motion:reduce){
  html:not(.ruch) *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
