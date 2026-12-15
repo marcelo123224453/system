@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Features – VelTik</title>
+<meta name="description" content="What the VelTik dashboard shows: orders, time until departure, inbound and outbound, missing stock and staff tasks.">
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(/[?&]ruch\b/.test(location.search))document.documentElement.classList.add('ruch')</script>
+<link rel="stylesheet" href="../style.css?v=895376">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="VelTik, home page"><span class="mark" aria-hidden="true"></span>VelTik</a>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <div class="rozw"><a href="funkcje.html" aria-current="page">Features</a><button class="strz" type="button" aria-label="Feature list" aria-expanded="false" aria-controls="lista"></button>
+        <ul id="lista">
+          <li style="--i:0"><a href="funkcje.html#zamowienia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span><b>Orders</b><small>Orders to fulfil</small></span></a></li>
+          <li style="--i:1"><a href="funkcje.html#odjazdy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M9.500 2.500h5"/></svg><span><b>Departures</b><small>Time until departure</small></span></a></li>
+          <li style="--i:2"><a href="funkcje.html#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 8l4-4 4 4M16 20V5M12 16l4 4 4-4"/></svg><span><b>Day plan</b><small>Today’s inbound and outbound</small></span></a></li>
+          <li style="--i:3"><a href="funkcje.html#braki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M20 3v18M4 10h16M4 18h16M7 10V6h4v4"/></svg><span><b>Missing</b><small>Missing products</small></span></a></li>
+          <li style="--i:4"><a href="funkcje.html#zespol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-4.500 3.200-6 6.500-6s5.900 1.500 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .7 3.200 2.400 3.500 5.500"/></svg><span><b>Team</b><small>Staff and their tasks</small></span></a></li>
+        </ul></div>
+      <a href="index.html#integracje">Integrations</a><a href="index.html#pytania">FAQ</a>
+    </nav>
+    <div class="bar-cta">
+      <details class="jez"><summary aria-label="Choose language"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.500"/><path d="M2.500 10h15M10 2.500c5 4.600 5 10.400 0 15M10 2.500c-5 4.600-5 10.400 0 15"/></svg>EN</summary><ul><li><a lang="pl" hreflang="pl" href="../funkcje.html">Polski</a></li><li><a lang="en" hreflang="en" href="../en/funkcje.html" aria-current=true>English</a></li><li><a lang="de" hreflang="de" href="../de/funkcje.html">Deutsch</a></li><li><a lang="fr" hreflang="fr" href="../fr/funkcje.html">Français</a></li><li><a lang="es" hreflang="es" href="../es/funkcje.html">Español</a></li><li><a lang="it" hreflang="it" href="../it/funkcje.html">Italiano</a></li><li><a lang="cs" hreflang="cs" href="../cs/funkcje.html">Čeština</a></li><li><a lang="uk" hreflang="uk" href="../uk/funkcje.html">Українська</a></li><li><a lang="ru" hreflang="ru" href="../ru/funkcje.html">Русский</a></li><li><a lang="nl" hreflang="nl" href="../nl/funkcje.html">Nederlands</a></li><li><a lang="pt" hreflang="pt" href="../pt/funkcje.html">Português</a></li><li><a lang="sk" hreflang="sk" href="../sk/funkcje.html">Slovenčina</a></li><li><a lang="ro" hreflang="ro" href="../ro/funkcje.html">Română</a></li><li><a lang="hu" hreflang="hu" href="../hu/funkcje.html">Magyar</a></li></ul></details>
+      <a class="btn ghost" href="#top">Log in</a>
+      <a class="btn" href="index.html#pokaz">Book a demo</a>
+    </div>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="fun" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Features</p>
+    <h1>Five answers without walking the floor</h1>
+    <p class="lead">This is what the manager and the owner see when they open the dashboard.</p>
+    <div class="karty">
+
+      <article class="karta k-zam" id="zamowienia">
+        <h2>Orders to fulfil</h2>
+        <p>How many are waiting, in progress and packed. One bar is one order.</p>
+        <ul class="paski">
+          <li style="--n:24;--i:0"><span>Waiting to be picked</span><b>24</b><i class="c1"></i></li>
+          <li style="--n:11;--i:1"><span>In progress</span><b>11</b><i class="c2"></i></li>
+          <li style="--n:38;--i:2"><span>Packed</span><b>38</b><i class="c3"></i></li>
+        </ul>
+      </article>
+
+      <article class="karta k-sla" id="odjazdy">
+        <h2>Time until departure</h2>
+        <p>A countdown for every courier. A departure you might miss is highlighted automatically.</p>
+        <div class="os">
+          <div class="zn zly" style="--x:11%;--i:2"><b>DPD in 20 min</b><span>9 parcels to pack</span></div>
+          <div class="zn dol" style="--x:27%;--i:1"><b>DHL in 48 min</b><span>everything packed</span></div>
+          <div class="zn" style="--x:72%;--i:0"><b>InPost</b><span>2 h 10 min</span></div>
+          <div class="skala" aria-hidden="true"><span>now</span><span>1 h</span><span>2 h</span><span>3 h</span></div>
+        </div>
+      </article>
+
+      <article class="karta k-plan" id="plan">
+        <h2>Today’s inbound and outbound</h2>
+        <p>What arrives today, what leaves and what is already done.</p>
+        <ul class="plan">
+          <li class="juz" style="--i:0"><time>08:30</time><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.500 9l4.500 4.500L14.500 9M4 17h12"/></svg><span>Receiving</span><small>done</small></li>
+          <li class="juz" style="--i:1"><time>11:00</time><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13.500V3.500M5.500 8 10 3.500 14.500 8M4 17h12"/></svg><span>Dispatch</span><small>done</small></li>
+          <li class="teraz" style="--i:2"><time>13:15</time><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.500 9l4.500 4.500L14.500 9M4 17h12"/></svg><span>Receiving</span><small>in progress</small></li>
+          <li class="" style="--i:3"><time>16:40</time><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13.500V3.500M5.500 8 10 3.500 14.500 8M4 17h12"/></svg><span>Dispatch</span><small>planned</small></li>
+        </ul>
+      </article>
+
+      <article class="karta k-brak" id="braki">
+        <h2>Missing products</h2>
+        <p>Zero stock in the system and shelves reported empty from the floor.</p>
+        <div class="regal" aria-hidden="true"><i class="" style="--i:0"></i><i class="" style="--i:1"></i><i class="" style="--i:2"></i><i class="zero" style="--i:3"><b>0 pcs</b></i><i class="" style="--i:4"></i><i class="" style="--i:5"></i><i class="" style="--i:6"></i><i class="" style="--i:7"></i><i class="pusta" style="--i:8"><b>reported</b></i><i class="" style="--i:9"></i><i class="" style="--i:10"></i></div>
+        <ul class="leg"><li class="zero">Zero stock</li><li class="pusta">Shelf reported empty</li></ul>
+      </article>
+
+      <article class="karta k-lud" id="zespol">
+        <h2>Staff and their tasks</h2>
+        <p>Who is on shift and what they are doing. Anyone without a task stands out.</p>
+        <ul class="ludzie">
+          <li style="--i:0"><span>Receiving</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>2</b></li>
+          <li style="--i:1"><span>Picking</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>5</b></li>
+          <li style="--i:2"><span>Forklift</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>1</b></li>
+          <li style="--i:3"><span>Packing</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>3</b></li>
+          <li class="wolny" style="--i:4"><span>No task</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>1</b></li>
+        </ul>
+      </article>
+
+    </div>
+    <p class="note">The figures shown are examples.</p>
+    <div class="pasek-cta rusz"><div><h3>See it in the working dashboard</h3><p>In the demo we walk through the dashboard and answer your questions.</p></div><a class="btn" href="index.html#pokaz">Book a demo</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="stopka">
+  <div class="wrap">
+    <div class="st-o"><a class="logo" href="index.html" aria-label="VelTik, home page"><span class="mark" aria-hidden="true"></span>VelTik</a><p>A WMS that shows your whole warehouse on one screen.</p></div>
+    <nav aria-label="Website"><h2>Website</h2><a href="index.html">Home</a><a href="funkcje.html">Features</a><a href="index.html#integracje">Integrations</a><a href="index.html#pytania">FAQ</a></nav>
+    <nav aria-label="Dashboard"><h2>Dashboard</h2><a href="funkcje.html#zamowienia">Orders</a><a href="funkcje.html#odjazdy">Departures</a><a href="funkcje.html#plan">Day plan</a><a href="funkcje.html#braki">Missing</a><a href="funkcje.html#zespol">Team</a></nav>
+    <nav class="st-j" aria-label="Languages"><h2>Languages</h2><ul><li><a lang="pl" hreflang="pl" href="../funkcje.html">Polski</a></li><li><a lang="en" hreflang="en" href="../en/funkcje.html" aria-current=true>English</a></li><li><a lang="de" hreflang="de" href="../de/funkcje.html">Deutsch</a></li><li><a lang="fr" hreflang="fr" href="../fr/funkcje.html">Français</a></li><li><a lang="es" hreflang="es" href="../es/funkcje.html">Español</a></li><li><a lang="it" hreflang="it" href="../it/funkcje.html">Italiano</a></li><li><a lang="cs" hreflang="cs" href="../cs/funkcje.html">Čeština</a></li><li><a lang="uk" hreflang="uk" href="../uk/funkcje.html">Українська</a></li><li><a lang="ru" hreflang="ru" href="../ru/funkcje.html">Русский</a></li><li><a lang="nl" hreflang="nl" href="../nl/funkcje.html">Nederlands</a></li><li><a lang="pt" hreflang="pt" href="../pt/funkcje.html">Português</a></li><li><a lang="sk" hreflang="sk" href="../sk/funkcje.html">Slovenčina</a></li><li><a lang="ro" hreflang="ro" href="../ro/funkcje.html">Română</a></li><li><a lang="hu" hreflang="hu" href="../hu/funkcje.html">Magyar</a></li></ul></nav>
+    <p class="st-d">© 2026 VelTik</p>
+  </div>
+</footer>
+
+<script src="../app.js?v=bede5d"></script>
+</body>
+</html>

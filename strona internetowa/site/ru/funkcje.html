@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Функции – VelTik</title>
+<meta name="description" content="Что показывает панель VelTik: заказы, время до отъезда транспорта, приёмку и отгрузку, нехватку и задания сотрудников.">
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(/[?&]ruch\b/.test(location.search))document.documentElement.classList.add('ruch')</script>
+<link rel="stylesheet" href="../style.css?v=895376">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="VelTik, главная страница"><span class="mark" aria-hidden="true"></span>VelTik</a>
+    <nav id="nav" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <div class="rozw"><a href="funkcje.html" aria-current="page">Функции</a><button class="strz" type="button" aria-label="Список функций" aria-expanded="false" aria-controls="lista"></button>
+        <ul id="lista">
+          <li style="--i:0"><a href="funkcje.html#zamowienia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span><b>Заказы</b><small>Заказы к выполнению</small></span></a></li>
+          <li style="--i:1"><a href="funkcje.html#odjazdy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M9.500 2.500h5"/></svg><span><b>Отъезды</b><small>Время до отъезда транспорта</small></span></a></li>
+          <li style="--i:2"><a href="funkcje.html#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 8l4-4 4 4M16 20V5M12 16l4 4 4-4"/></svg><span><b>План дня</b><small>Приёмка и отгрузка на сегодня</small></span></a></li>
+          <li style="--i:3"><a href="funkcje.html#braki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M20 3v18M4 10h16M4 18h16M7 10V6h4v4"/></svg><span><b>Нехватка</b><small>Товары, которых не хватает</small></span></a></li>
+          <li style="--i:4"><a href="funkcje.html#zespol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-4.500 3.200-6 6.500-6s5.900 1.500 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .7 3.200 2.400 3.500 5.500"/></svg><span><b>Команда</b><small>Сотрудники и их задания</small></span></a></li>
+        </ul></div>
+      <a href="index.html#integracje">Интеграции</a><a href="index.html#pytania">Вопросы</a>
+    </nav>
+    <div class="bar-cta">
+      <details class="jez"><summary aria-label="Выбрать язык"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.500"/><path d="M2.500 10h15M10 2.500c5 4.600 5 10.400 0 15M10 2.500c-5 4.600-5 10.400 0 15"/></svg>RU</summary><ul><li><a lang="pl" hreflang="pl" href="../funkcje.html">Polski</a></li><li><a lang="en" hreflang="en" href="../en/funkcje.html">English</a></li><li><a lang="de" hreflang="de" href="../de/funkcje.html">Deutsch</a></li><li><a lang="fr" hreflang="fr" href="../fr/funkcje.html">Français</a></li><li><a lang="es" hreflang="es" href="../es/funkcje.html">Español</a></li><li><a lang="it" hreflang="it" href="../it/funkcje.html">Italiano</a></li><li><a lang="cs" hreflang="cs" href="../cs/funkcje.html">Čeština</a></li><li><a lang="uk" hreflang="uk" href="../uk/funkcje.html">Українська</a></li><li><a lang="ru" hreflang="ru" href="../ru/funkcje.html" aria-current=true>Русский</a></li><li><a lang="nl" hreflang="nl" href="../nl/funkcje.html">Nederlands</a></li><li><a lang="pt" hreflang="pt" href="../pt/funkcje.html">Português</a></li><li><a lang="sk" hreflang="sk" href="../sk/funkcje.html">Slovenčina</a></li><li><a lang="ro" hreflang="ro" href="../ro/funkcje.html">Română</a></li><li><a lang="hu" hreflang="hu" href="../hu/funkcje.html">Magyar</a></li></ul></details>
+      <a class="btn ghost" href="#top">Войти</a>
+      <a class="btn" href="index.html#pokaz">Заказать показ</a>
+    </div>
+    <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="fun" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Функции</p>
+    <h1>Пять ответов без обхода склада</h1>
+    <p class="lead">Это видят руководитель и владелец, когда открывают главную панель.</p>
+    <div class="karty">
+
+      <article class="karta k-zam" id="zamowienia">
+        <h2>Заказы к выполнению</h2>
+        <p>Сколько ждёт сборки, сколько в работе и сколько уже упаковано. Одна чёрточка – один заказ.</p>
+        <ul class="paski">
+          <li style="--n:24;--i:0"><span>Ждёт сборки</span><b>24</b><i class="c1"></i></li>
+          <li style="--n:11;--i:1"><span>В работе</span><b>11</b><i class="c2"></i></li>
+          <li style="--n:38;--i:2"><span>Упаковано</span><b>38</b><i class="c3"></i></li>
+        </ul>
+      </article>
+
+      <article class="karta k-sla" id="odjazdy">
+        <h2>Время до отъезда транспорта</h2>
+        <p>Обратный отсчёт для каждого курьера. Отъезд, к которому можно не успеть, выделяется сам.</p>
+        <div class="os">
+          <div class="zn zly" style="--x:11%;--i:2"><b>DPD через 20 мин</b><span>9 посылок упаковать</span></div>
+          <div class="zn dol" style="--x:27%;--i:1"><b>DHL через 48 мин</b><span>всё упаковано</span></div>
+          <div class="zn" style="--x:72%;--i:0"><b>InPost</b><span>2 ч 10 мин</span></div>
+          <div class="skala" aria-hidden="true"><span>сейчас</span><span>1 ч</span><span>2 ч</span><span>3 ч</span></div>
+        </div>
+      </article>
+
+      <article class="karta k-plan" id="plan">
+        <h2>Приёмка и отгрузка на сегодня</h2>
+        <p>Что сегодня приезжает, что уезжает и что уже сделано.</p>
+        <ul class="plan">
+          <li class="juz" style="--i:0"><time>08:30</time><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.500 9l4.500 4.500L14.500 9M4 17h12"/></svg><span>Приёмка</span><small>готово</small></li>
+          <li class="juz" style="--i:1"><time>11:00</time><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13.500V3.500M5.500 8 10 3.500 14.500 8M4 17h12"/></svg><span>Отгрузка</span><small>готово</small></li>
+          <li class="teraz" style="--i:2"><time>13:15</time><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.500 9l4.500 4.500L14.500 9M4 17h12"/></svg><span>Приёмка</span><small>в работе</small></li>
+          <li class="" style="--i:3"><time>16:40</time><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13.500V3.500M5.500 8 10 3.500 14.500 8M4 17h12"/></svg><span>Отгрузка</span><small>в плане</small></li>
+        </ul>
+      </article>
+
+      <article class="karta k-brak" id="braki">
+        <h2>Товары, которых не хватает</h2>
+        <p>Нулевой остаток в системе и полки, о которых со склада сообщили, что они пустые.</p>
+        <div class="regal" aria-hidden="true"><i class="" style="--i:0"></i><i class="" style="--i:1"></i><i class="" style="--i:2"></i><i class="zero" style="--i:3"><b>0 шт.</b></i><i class="" style="--i:4"></i><i class="" style="--i:5"></i><i class="" style="--i:6"></i><i class="" style="--i:7"></i><i class="pusta" style="--i:8"><b>сообщено</b></i><i class="" style="--i:9"></i><i class="" style="--i:10"></i></div>
+        <ul class="leg"><li class="zero">Нулевой остаток</li><li class="pusta">Сообщили о пустой полке</li></ul>
+      </article>
+
+      <article class="karta k-lud" id="zespol">
+        <h2>Сотрудники и их задания</h2>
+        <p>Кто на смене и что сейчас делает. Человека без задания видно сразу.</p>
+        <ul class="ludzie">
+          <li style="--i:0"><span>Приёмка</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>2</b></li>
+          <li style="--i:1"><span>Сборка</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>5</b></li>
+          <li style="--i:2"><span>Погрузчик</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>1</b></li>
+          <li style="--i:3"><span>Упаковка</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>3</b></li>
+          <li class="wolny" style="--i:4"><span>Без задания</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>1</b></li>
+        </ul>
+      </article>
+
+    </div>
+    <p class="note">Данные на иллюстрациях приведены для примера.</p>
+    <div class="pasek-cta rusz"><div><h3>Посмотрите это в работающей панели</h3><p>На показе мы пройдём по панели и ответим на вопросы.</p></div><a class="btn" href="index.html#pokaz">Заказать показ</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="stopka">
+  <div class="wrap">
+    <div class="st-o"><a class="logo" href="index.html" aria-label="VelTik, главная страница"><span class="mark" aria-hidden="true"></span>VelTik</a><p>WMS-система, которая показывает весь склад на одном экране.</p></div>
+    <nav aria-label="Сайт"><h2>Сайт</h2><a href="index.html">Главная</a><a href="funkcje.html">Функции</a><a href="index.html#integracje">Интеграции</a><a href="index.html#pytania">Вопросы</a></nav>
+    <nav aria-label="Панель"><h2>Панель</h2><a href="funkcje.html#zamowienia">Заказы</a><a href="funkcje.html#odjazdy">Отъезды</a><a href="funkcje.html#plan">План дня</a><a href="funkcje.html#braki">Нехватка</a><a href="funkcje.html#zespol">Команда</a></nav>
+    <nav class="st-j" aria-label="Языки"><h2>Языки</h2><ul><li><a lang="pl" hreflang="pl" href="../funkcje.html">Polski</a></li><li><a lang="en" hreflang="en" href="../en/funkcje.html">English</a></li><li><a lang="de" hreflang="de" href="../de/funkcje.html">Deutsch</a></li><li><a lang="fr" hreflang="fr" href="../fr/funkcje.html">Français</a></li><li><a lang="es" hreflang="es" href="../es/funkcje.html">Español</a></li><li><a lang="it" hreflang="it" href="../it/funkcje.html">Italiano</a></li><li><a lang="cs" hreflang="cs" href="../cs/funkcje.html">Čeština</a></li><li><a lang="uk" hreflang="uk" href="../uk/funkcje.html">Українська</a></li><li><a lang="ru" hreflang="ru" href="../ru/funkcje.html" aria-current=true>Русский</a></li><li><a lang="nl" hreflang="nl" href="../nl/funkcje.html">Nederlands</a></li><li><a lang="pt" hreflang="pt" href="../pt/funkcje.html">Português</a></li><li><a lang="sk" hreflang="sk" href="../sk/funkcje.html">Slovenčina</a></li><li><a lang="ro" hreflang="ro" href="../ro/funkcje.html">Română</a></li><li><a lang="hu" hreflang="hu" href="../hu/funkcje.html">Magyar</a></li></ul></nav>
+    <p class="st-d">© 2026 VelTik</p>
+  </div>
+</footer>
+
+<script src="../app.js?v=bede5d"></script>
+</body>
+</html>

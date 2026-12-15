@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Funkcje – VelTik</title>
+<meta name="description" content="Co pokazuje panel VelTik: zamówienia, czas do odjazdu transportu, przyjęcia i wydania, braki oraz zadania pracowników.">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(/[?&]ruch\b/.test(location.search))document.documentElement.classList.add('ruch')</script>
+<link rel="stylesheet" href="style.css?v=@">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+{{top}}
+
+<main id="main">
+<section class="fun" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Funkcje</p>
+    <h1>Pięć odpowiedzi bez chodzenia po hali</h1>
+    <p class="lead">To widzi kierownik i właściciel po otwarciu panelu głównego.</p>
+    <div class="karty">
+
+      <article class="karta k-zam" id="zamowienia">
+        <h2>Zamówienia do realizacji</h2>
+        <p>Ile czeka na zebranie, ile jest w trakcie, a ile już spakowano. Jedna kreska to jedno zamówienie.</p>
+        {{paski}}
+      </article>
+
+      <article class="karta k-sla" id="odjazdy">
+        <h2>Czas do odjazdu transportu</h2>
+        <p>Odliczanie do każdego kuriera. Odjazd, z którym możecie nie zdążyć, podświetla się sam.</p>
+        {{os}}
+      </article>
+
+      <article class="karta k-plan" id="plan">
+        <h2>Przyjęcia i wydania na dzisiaj</h2>
+        <p>Co dziś przyjeżdża, co wyjeżdża i co jest już zrobione.</p>
+        {{plan}}
+      </article>
+
+      <article class="karta k-brak" id="braki">
+        <h2>Produkty, których brakuje</h2>
+        <p>Stan zero w systemie oraz półki, które ktoś z hali zgłosił jako puste.</p>
+        {{regal}}
+      </article>
+
+      <article class="karta k-lud" id="zespol">
+        <h2>Pracownicy i ich zadania</h2>
+        <p>Kto jest na zmianie i co teraz robi. Osobę bez zadania widać od razu.</p>
+        {{ludzie}}
+      </article>
+
+    </div>
+    <p class="note">Dane na ilustracjach są przykładowe.</p>
+    <div class="pasek-cta rusz"><div><h3>Zobacz to w działającym panelu</h3><p>Na pokazie przejdziemy przez panel i odpowiemy na pytania.</p></div><a class="btn" href="index.html#pokaz">Umów pokaz</a></div>
+  </div>
+</section>
+
+</main>
+
+{{stopka}}
+
+<script src="app.js?v=@"></script>
+</body>
+</html>

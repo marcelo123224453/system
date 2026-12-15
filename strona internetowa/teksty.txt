@@ -1,0 +1,2684 @@
+VelTik – system WMS do prowadzenia magazynu
+VelTik – WMS software for running a warehouse
+VelTik – WMS-Software für die Lagerführung
+VelTik – logiciel WMS pour gérer un entrepôt
+VelTik – software WMS para gestionar un almacén
+VelTik – software WMS per gestire il magazzino
+VelTik – systém WMS pro řízení skladu
+VelTik – система WMS для керування складом
+VelTik – WMS-система для управления складом
+VelTik – WMS-software voor het runnen van een magazijn
+VelTik – software WMS para gerir um armazém
+VelTik – systém WMS na riadenie skladu
+VelTik – sistem WMS pentru gestionarea depozitului
+VelTik – WMS rendszer raktárak irányításához
+
+VelTik to system WMS. Jeden panel pokazuje zamówienia, czas do odjazdu kuriera, dostawy, braki towaru i to, co robią pracownicy.
+VelTik is a WMS. One dashboard shows orders, time until courier departure, deliveries, missing stock and what your staff are doing.
+VelTik ist ein WMS. Ein Dashboard zeigt Aufträge, Zeit bis zur Abfahrt, Lieferungen, Fehlbestände und die Aufgaben des Teams.
+VelTik est un WMS. Un seul tableau de bord montre les commandes, le temps avant le départ, les livraisons, les ruptures et les tâches de l’équipe.
+VelTik es un WMS. Un solo panel muestra los pedidos, el tiempo hasta la salida, las entregas, las faltas y lo que hace el equipo.
+VelTik è un WMS. Un solo pannello mostra ordini, tempo alla partenza, consegne, articoli mancanti e attività del personale.
+VelTik je systém WMS. Jeden panel ukazuje objednávky, čas do odjezdu dopravce, dodávky, chybějící zboží a práci zaměstnanců.
+VelTik – це система WMS. Одна панель показує замовлення, час до від’їзду кур’єра, поставки, нестачі та завдання працівників.
+VelTik – это WMS-система. Одна панель показывает заказы, время до отъезда курьера, поставки, нехватку товара и то, чем заняты сотрудники.
+VelTik is een WMS. Eén dashboard toont bestellingen, de tijd tot het vertrek van de koerier, leveringen, ontbrekende voorraad en wat je medewerkers doen.
+O VelTik é um WMS. Um só painel mostra as encomendas, o tempo até à saída da transportadora, as entregas, as faltas de stock e o que cada pessoa está a fazer.
+VelTik je systém WMS. Jeden panel ukazuje objednávky, čas do odchodu kuriéra, dodávky, chýbajúci tovar a to, čo robia zamestnanci.
+VelTik este un sistem WMS. Un singur panou arată comenzile, timpul până la plecarea curierului, livrările, produsele lipsă și ce fac angajații.
+A VelTik egy WMS rendszer. Egyetlen panel mutatja a rendeléseket, a futár indulásáig hátralévő időt, a szállítmányokat, a hiányzó árut és azt, hogy ki mit csinál.
+
+Przejdź do treści
+Skip to content
+Zum Inhalt springen
+Aller au contenu
+Ir al contenido
+Vai al contenuto
+Přejít na obsah
+Перейти до вмісту
+Перейти к содержанию
+Naar de inhoud
+Saltar para o conteúdo
+Prejsť na obsah
+Sari la conținut
+Ugrás a tartalomra
+
+VelTik, strona główna
+VelTik, home page
+VelTik, Startseite
+VelTik, page d’accueil
+VelTik, página de inicio
+VelTik, pagina iniziale
+VelTik, úvodní stránka
+VelTik, головна сторінка
+VelTik, главная страница
+VelTik, startpagina
+VelTik, página inicial
+VelTik, hlavná stránka
+VelTik, pagina principală
+VelTik, kezdőlap
+
+Główna
+Main
+Hauptnavigation
+Principale
+Principal
+Principale
+Hlavní
+Головна
+Основное меню
+Hoofdmenu
+Principal
+Hlavné
+Principal
+Fő menü
+
+Start
+Home
+Start
+Accueil
+Inicio
+Home
+Úvod
+Головна
+Главная
+Home
+Início
+Úvod
+Acasă
+Kezdőlap
+
+Funkcje
+Features
+Funktionen
+Fonctions
+Funciones
+Funzioni
+Funkce
+Функції
+Функции
+Functies
+Funções
+Funkcie
+Funcții
+Funkciók
+
+Integracje
+Integrations
+Integrationen
+Intégrations
+Integraciones
+Integrazioni
+Integrace
+Інтеграції
+Интеграции
+Integraties
+Integrações
+Integrácie
+Integrări
+Integrációk
+
+Pytania
+FAQ
+Fragen
+Questions
+Preguntas
+Domande
+Otázky
+Питання
+Вопросы
+Vragen
+Perguntas
+Otázky
+Întrebări
+Kérdések
+
+Wybierz język
+Choose language
+Sprache wählen
+Choisir la langue
+Elegir idioma
+Scegli la lingua
+Vybrat jazyk
+Вибрати мову
+Выбрать язык
+Taal kiezen
+Escolher idioma
+Vybrať jazyk
+Alege limba
+Nyelv kiválasztása
+
+Zaloguj
+Log in
+Anmelden
+Connexion
+Entrar
+Accedi
+Přihlásit
+Увійти
+Войти
+Inloggen
+Entrar
+Prihlásiť sa
+Autentificare
+Belépés
+
+Umów pokaz
+Book a demo
+Demo buchen
+Réserver une démo
+Reservar demo
+Prenota una demo
+Domluvit ukázku
+Замовити показ
+Заказать показ
+Demo plannen
+Marcar demonstração
+Dohodnúť ukážku
+Programează un demo
+Bemutatót kérek
+
+Menu
+Menu
+Menü
+Menu
+Menú
+Menu
+Menu
+Меню
+Меню
+Menu
+Menu
+Menu
+Meniu
+Menü
+
+System WMS dla magazynów
+WMS for warehouses
+WMS für Lager
+WMS pour entrepôts
+WMS para almacenes
+WMS per magazzini
+WMS pro sklady
+WMS для складів
+WMS-система для складов
+WMS voor magazijnen
+WMS para armazéns
+Systém WMS pre sklady
+Sistem WMS pentru depozite
+WMS rendszer raktáraknak
+
+Cały magazyn
+Your whole warehouse
+Das ganze Lager
+Tout l’entrepôt
+Todo el almacén
+Tutto il magazzino
+Celý sklad
+Увесь склад
+Весь склад
+Je hele magazijn
+Todo o armazém
+Celý sklad
+Tot depozitul
+A teljes raktár
+
+na jednym ekranie
+on one screen
+auf einem Bildschirm
+sur un seul écran
+en una pantalla
+in una schermata
+na jedné obrazovce
+на одному екрані
+на одном экране
+op één scherm
+num só ecrã
+na jednej obrazovke
+pe un singur ecran
+egy képernyőn
+
+VelTik pokazuje kierownikowi i właścicielowi, co dzieje się w magazynie teraz: ile zamówień czeka, kiedy odjeżdża kurier, czego brakuje i kto czym się zajmuje.
+VelTik shows managers and owners what is happening in the warehouse right now: how many orders are waiting, when the courier leaves, what is missing and who is doing what.
+VelTik zeigt Lagerleitung und Inhabern, was gerade im Lager passiert: wie viele Aufträge warten, wann der Kurier abfährt, was fehlt und wer woran arbeitet.
+VelTik montre au responsable et au propriétaire ce qui se passe dans l’entrepôt : combien de commandes attendent, quand part le transporteur, ce qui manque et qui fait quoi.
+VelTik muestra al responsable y al propietario qué pasa ahora en el almacén: cuántos pedidos esperan, cuándo sale el transportista, qué falta y qué hace cada uno.
+VelTik mostra al responsabile e al titolare cosa succede ora in magazzino: quanti ordini attendono, quando parte il corriere, cosa manca e chi fa cosa.
+VelTik ukazuje vedoucímu i majiteli, co se ve skladu právě děje: kolik objednávek čeká, kdy odjíždí dopravce, co chybí a kdo co dělá.
+VelTik показує керівнику та власнику, що зараз відбувається на складі: скільки замовлень чекає, коли від’їжджає кур’єр, чого бракує і хто чим зайнятий.
+VelTik показывает руководителю и владельцу, что происходит на складе прямо сейчас: сколько заказов ждёт, когда уезжает курьер, чего не хватает и кто чем занят.
+VelTik laat managers en eigenaren zien wat er nu in het magazijn gebeurt: hoeveel bestellingen wachten, wanneer de koerier vertrekt, wat er ontbreekt en wie wat doet.
+O VelTik mostra ao responsável e ao proprietário o que se passa agora no armazém: quantas encomendas esperam, quando sai a transportadora, o que falta e quem está a fazer o quê.
+VelTik ukazuje vedúcemu a majiteľovi, čo sa v sklade deje práve teraz: koľko objednávok čaká, kedy odchádza kuriér, čo chýba a kto čo robí.
+VelTik le arată managerului și proprietarului ce se întâmplă acum în depozit: câte comenzi așteaptă, când pleacă curierul, ce lipsește și cine ce face.
+A VelTik megmutatja a vezetőnek és a tulajdonosnak, mi történik most a raktárban: hány rendelés vár, mikor indul a futár, mi hiányzik és ki min dolgozik.
+
+Zobacz panel
+See the dashboard
+Dashboard ansehen
+Voir le tableau de bord
+Ver el panel
+Guarda il pannello
+Zobrazit panel
+Переглянути панель
+Посмотреть панель
+Bekijk het dashboard
+Ver o painel
+Pozrieť panel
+Vezi panoul
+Panel megtekintése
+
+Na pokazie przejdziemy przez panel i odpowiemy na pytania.
+In the demo we walk through the dashboard and answer your questions.
+In der Demo gehen wir das Dashboard durch und beantworten Fragen.
+Pendant la démo, nous parcourons le tableau de bord et répondons aux questions.
+En la demo recorremos el panel y respondemos a tus preguntas.
+Nella demo vediamo insieme il pannello e rispondiamo alle domande.
+Na ukázce projdeme panel a odpovíme na otázky.
+На показі ми пройдемося панеллю та відповімо на запитання.
+На показе мы пройдём по панели и ответим на вопросы.
+In de demo lopen we door het dashboard en beantwoorden we je vragen.
+Na demonstração percorremos o painel e respondemos às perguntas.
+Na ukážke prejdeme panel a odpovieme na otázky.
+La demo parcurgem panoul și răspundem la întrebări.
+A bemutatón végigmegyünk a panelen, és válaszolunk a kérdésekre.
+
+Zamówienia, dostawy i pracownicy w jednym miejscu
+Orders, deliveries and staff in one place
+Aufträge, Lieferungen und Team an einem Ort
+Commandes, livraisons et équipe au même endroit
+Pedidos, entregas y personal en un solo lugar
+Ordini, consegne e personale in un unico posto
+Objednávky, dodávky a zaměstnanci na jednom místě
+Замовлення, поставки та працівники в одному місці
+Заказы, поставки и сотрудники в одном месте
+Bestellingen, leveringen en medewerkers op één plek
+Encomendas, entregas e equipa num só lugar
+Objednávky, dodávky a zamestnanci na jednom mieste
+Comenzi, livrări și angajați într-un singur loc
+Rendelések, szállítmányok és dolgozók egy helyen
+
+Czas do odjazdu kuriera liczony na żywo
+Live countdown to courier departure
+Countdown bis zur Abfahrt des Kuriers in Echtzeit
+Compte à rebours en direct avant le départ
+Cuenta atrás en directo hasta la salida
+Conto alla rovescia in tempo reale per la partenza
+Čas do odjezdu dopravce počítaný živě
+Відлік часу до від’їзду кур’єра наживо
+Обратный отсчёт до отъезда курьера
+Live aftellen tot het vertrek van de koerier
+Contagem em direto até à saída da transportadora
+Čas do odchodu kuriéra odpočítavaný naživo
+Timpul până la plecarea curierului, numărat în direct
+Élő visszaszámlálás a futár indulásáig
+
+Brakujące towary widać, zanim zatrzymają wysyłkę
+Missing items show up before they stop a shipment
+Fehlende Ware fällt auf, bevor sie den Versand stoppt
+Les ruptures se voient avant de bloquer une expédition
+Las faltas se ven antes de frenar un envío
+Gli articoli mancanti si vedono prima che blocchino una spedizione
+Chybějící zboží je vidět dřív, než zastaví expedici
+Нестачі видно раніше, ніж вони зупинять відправлення
+Нехватка товара видна до того, как она остановит отправку
+Ontbrekende artikelen zie je voordat ze een zending ophouden
+As faltas aparecem antes de travarem um envio
+Chýbajúci tovar vidno skôr, než zastaví expedíciu
+Produsele lipsă se văd înainte să blocheze o expediere
+A hiányzó áru kiderül, mielőtt megakasztja a szállítást
+
+Przykładowy widok panelu VelTik
+Example view of the VelTik dashboard
+Beispielansicht des VelTik-Dashboards
+Exemple de tableau de bord VelTik
+Vista de ejemplo del panel VelTik
+Esempio di pannello VelTik
+Ukázka panelu VelTik
+Приклад панелі VelTik
+Пример панели VelTik
+Voorbeeldweergave van het VelTik-dashboard
+Exemplo do painel VelTik
+Ukážka panela VelTik
+Exemplu de panou VelTik
+A VelTik panel mintanézete
+
+Panel główny
+Main dashboard
+Dashboard
+Tableau de bord
+Panel principal
+Pannello principale
+Hlavní panel
+Головна панель
+Главная панель
+Hoofddashboard
+Painel principal
+Hlavný panel
+Panou principal
+Főpanel
+
+Do zebrania
+To pick
+Offen
+À préparer
+Por preparar
+Da prelevare
+K vychystání
+До збирання
+К сборке
+Te picken
+Por recolher
+Na vychystanie
+De cules
+Szedésre vár
+
+W trakcie
+In progress
+In Arbeit
+En cours
+En curso
+In corso
+Probíhá
+У роботі
+В работе
+Bezig
+Em curso
+Prebieha
+În lucru
+Folyamatban
+
+Spakowane
+Packed
+Verpackt
+Emballées
+Empaquetados
+Imballati
+Zabaleno
+Запаковано
+Упаковано
+Ingepakt
+Embaladas
+Zabalené
+Ambalate
+Csomagolva
+
+Kurier
+Courier
+Kurier
+Transporteur
+Transportista
+Corriere
+Dopravce
+Кур’єр
+Курьер
+Koerier
+Transportadora
+Kuriér
+Curier
+Futár
+
+Odjazd za
+Leaves in
+Abfahrt in
+Départ dans
+Sale en
+Parte tra
+Odjezd za
+Від’їзд через
+Отъезд через
+Vertrek over
+Sai dentro de
+Odchod o
+Pleacă în
+Indulásig
+
+opóźniony
+delayed
+verspätet
+en retard
+con retraso
+in ritardo
+zpožděný
+запізнюється
+опаздывает
+vertraagd
+atrasada
+mešká
+întârziat
+késik
+
+20 min
+20 min
+20 Min.
+20 min
+20 min
+20 min
+20 min
+20 хв
+20 мин
+20 min
+20 min
+20 min
+20 min
+20 perc
+
+48 min
+48 min
+48 Min.
+48 min
+48 min
+48 min
+48 min
+48 хв
+48 мин
+48 min
+48 min
+48 min
+48 min
+48 perc
+
+2 h 10 min
+2 h 10 min
+2 Std. 10 Min.
+2 h 10 min
+2 h 10 min
+2 h 10 min
+2 h 10 min
+2 год 10 хв
+2 ч 10 мин
+2 u 10 min
+2 h 10 min
+2 h 10 min
+2 h 10 min
+2 ó 10 p
+
+Dane na ilustracji są przykładowe.
+The figures shown are examples.
+Die gezeigten Daten sind Beispiele.
+Les données affichées sont des exemples.
+Los datos mostrados son de ejemplo.
+I dati mostrati sono di esempio.
+Zobrazené údaje jsou ukázkové.
+Дані на ілюстрації наведено для прикладу.
+Данные на иллюстрации приведены для примера.
+De getallen in de afbeelding zijn voorbeelden.
+Os dados da ilustração são exemplos.
+Údaje na ilustrácii sú príkladové.
+Datele din ilustrație sunt exemple.
+Az ábrán látható adatok csak példák.
+
+Uwaga, DPD przyjedzie z opóźnieniem
+Heads up, DPD is running late
+Achtung, DPD kommt später
+Attention, DPD arrivera en retard
+Atención, DPD llegará con retraso
+Attenzione, DPD arriverà in ritardo
+Pozor, DPD přijede se zpožděním
+Увага, DPD запізнюється
+Внимание, DPD приедет с опозданием
+Let op, DPD komt later
+Atenção, a DPD vai chegar atrasada
+Pozor, DPD príde neskôr
+Atenție, DPD ajunge cu întârziere
+Figyelem, a DPD késni fog
+
+Nowy odjazd około 16:40
+New departure around 16:40
+Neue Abfahrt gegen 16:40 Uhr
+Nouveau départ vers 16 h 40
+Nueva salida hacia las 16:40
+Nuova partenza verso le 16:40
+Nový odjezd kolem 16:40
+Новий від’їзд близько 16:40
+Новый отъезд около 16:40
+Nieuw vertrek rond 16:40
+Nova saída por volta das 16:40
+Nový odchod okolo 16:40
+Noua plecare în jur de 16:40
+Új indulás 16:40 körül
+
+Firmy, z którymi współpracujemy
+Companies we work with
+Unternehmen, mit denen wir zusammenarbeiten
+Les entreprises avec lesquelles nous travaillons
+Empresas con las que trabajamos
+Aziende con cui collaboriamo
+Firmy, se kterými spolupracujeme
+Компанії, з якими ми співпрацюємо
+Компании, с которыми мы работаем
+Bedrijven waarmee we samenwerken
+Empresas com que trabalhamos
+Firmy, s ktorými spolupracujeme
+Firme cu care colaborăm
+Cégek, amelyekkel együttműködünk
+
+Zamiast obchodu po hali otwierasz panel
+Open the dashboard instead of walking the floor
+Dashboard öffnen statt durch die Halle laufen
+Ouvrez le tableau de bord au lieu de faire le tour
+Abre el panel en vez de recorrer la nave
+Apri il pannello invece di girare per il magazzino
+Místo obchůzky skladu otevřete panel
+Відкрийте панель замість обходу складу
+Вместо обхода склада открываете панель
+Open het dashboard in plaats van een ronde te lopen
+Em vez de percorrer o armazém, abre o painel
+Namiesto obchôdzky po hale otvoríte panel
+În loc să bați hala la pas, deschizi panoul
+Körbejárás helyett megnyitja a panelt
+
+Pięć rzeczy, o które kierownik pyta codziennie. Wybierz jedną i zobacz, jak wygląda odpowiedź.
+Five things a manager asks about every day. Pick one and see what the answer looks like.
+Fünf Dinge, nach denen die Lagerleitung täglich fragt. Wählen Sie eines und sehen Sie die Antwort.
+Cinq questions qu’un responsable pose chaque jour. Choisissez-en une et voyez la réponse.
+Cinco cosas que un responsable pregunta cada día. Elige una y mira la respuesta.
+Cinque cose che un responsabile chiede ogni giorno. Scegline una e guarda la risposta.
+Pět věcí, na které se vedoucí ptá každý den. Vyberte jednu a podívejte se na odpověď.
+П’ять речей, про які керівник питає щодня. Виберіть одну й подивіться на відповідь.
+Пять вещей, о которых руководитель спрашивает каждый день. Выберите одну и посмотрите, как выглядит ответ.
+Vijf dingen waar een manager elke dag naar vraagt. Kies er een en bekijk het antwoord.
+Cinco coisas que um responsável pergunta todos os dias. Escolha uma e veja como é a resposta.
+Päť vecí, na ktoré sa vedúci pýta každý deň. Vyberte jednu a pozrite sa, ako vyzerá odpoveď.
+Cinci lucruri despre care managerul întreabă zilnic. Alege unul și vezi cum arată răspunsul.
+Öt dolog, amit egy vezető minden nap megkérdez. Válasszon egyet, és nézze meg a választ.
+
+Części panelu
+Dashboard areas
+Bereiche des Dashboards
+Parties du tableau de bord
+Partes del panel
+Sezioni del pannello
+Části panelu
+Розділи панелі
+Разделы панели
+Onderdelen van het dashboard
+Áreas do painel
+Časti panela
+Secțiunile panoului
+A panel részei
+
+Zamówienia
+Orders
+Aufträge
+Commandes
+Pedidos
+Ordini
+Objednávky
+Замовлення
+Заказы
+Bestellingen
+Encomendas
+Objednávky
+Comenzi
+Rendelések
+
+Odjazdy
+Departures
+Abfahrten
+Départs
+Salidas
+Partenze
+Odjezdy
+Від’їзди
+Отъезды
+Vertrektijden
+Saídas
+Odchody
+Plecări
+Indulások
+
+Plan dnia
+Day plan
+Tagesplan
+Plan du jour
+Plan del día
+Piano del giorno
+Plán dne
+План дня
+План дня
+Dagplan
+Plano do dia
+Plán dňa
+Planul zilei
+Napi terv
+
+Braki
+Missing
+Fehlbestand
+Ruptures
+Faltas
+Mancanti
+Chybí
+Нестачі
+Нехватка
+Tekorten
+Faltas
+Chýba
+Lipsuri
+Hiányok
+
+Zespół
+Team
+Team
+Équipe
+Equipo
+Squadra
+Tým
+Команда
+Команда
+Team
+Equipa
+Tím
+Echipă
+Csapat
+
+Widzisz, ile zamówień czeka na zebranie, ile jest w trakcie, a ile już spakowano.
+See how many orders are waiting to be picked, how many are in progress and how many are packed.
+Sie sehen, wie viele Aufträge warten, wie viele in Arbeit und wie viele schon verpackt sind.
+Vous voyez combien de commandes attendent, combien sont en cours et combien sont emballées.
+Ves cuántos pedidos esperan, cuántos están en curso y cuántos ya están empaquetados.
+Vedi quanti ordini attendono il prelievo, quanti sono in corso e quanti già imballati.
+Vidíte, kolik objednávek čeká na vychystání, kolik se zpracovává a kolik je zabaleno.
+Ви бачите, скільки замовлень чекає на збирання, скільки в роботі та скільки вже запаковано.
+Видно, сколько заказов ждёт сборки, сколько в работе и сколько уже упаковано.
+Je ziet hoeveel bestellingen op picken wachten, hoeveel er bezig zijn en hoeveel er zijn ingepakt.
+Vê quantas encomendas esperam recolha, quantas estão em curso e quantas já foram embaladas.
+Vidíte, koľko objednávok čaká na vychystanie, koľko prebieha a koľko je už zabalených.
+Vezi câte comenzi așteaptă să fie culese, câte sunt în lucru și câte sunt deja ambalate.
+Látja, hány rendelés vár szedésre, hány van folyamatban, és hányat csomagoltak már be.
+
+Dziś
+Today
+Heute
+Aujourd’hui
+Hoy
+Oggi
+Dnes
+Сьогодні
+Сегодня
+Vandaag
+Hoje
+Dnes
+Azi
+Ma
+
+Z VelTik
+With VelTik
+Mit VelTik
+Avec VelTik
+Con VelTik
+Con VelTik
+S VelTik
+З VelTik
+С VelTik
+Met VelTik
+Com o VelTik
+S VelTik
+Cu VelTik
+A VelTikkel
+
+Żeby wiedzieć, ile zostało, trzeba pytać ludzi albo liczyć kartki.
+To know what is left, you have to ask people or count slips of paper.
+Um zu wissen, was noch offen ist, muss man Leute fragen oder Zettel zählen.
+Pour savoir ce qu’il reste, il faut demander aux gens ou compter des feuilles.
+Para saber cuánto queda hay que preguntar a la gente o contar papeles.
+Per sapere quanto resta bisogna chiedere in giro o contare i fogli.
+Abyste věděli, kolik zbývá, musíte se ptát lidí nebo počítat papíry.
+Щоб знати, скільки лишилося, треба питати людей або рахувати папірці.
+Чтобы узнать, сколько осталось, надо спрашивать людей или считать листки.
+Om te weten wat er nog ligt, moet je mensen vragen of briefjes tellen.
+Para saber quanto falta, é preciso perguntar às pessoas ou contar papéis.
+Ak chcete vedieť, koľko zostáva, musíte sa pýtať ľudí alebo počítať papieriky.
+Ca să știi cât a rămas, trebuie să întrebi oamenii sau să numeri bilețele.
+Ha tudni akarja, mennyi van hátra, embereket kell kérdezni vagy cédulákat számolni.
+
+Trzy liczby na górze panelu mówią, ile pracy zostało na dziś.
+Three numbers at the top of the dashboard tell you how much work is left today.
+Drei Zahlen oben im Dashboard zeigen, wie viel Arbeit heute noch bleibt.
+Trois chiffres en haut du tableau disent ce qu’il reste à faire aujourd’hui.
+Tres números en lo alto del panel dicen cuánto trabajo queda hoy.
+Tre numeri in cima al pannello dicono quanto lavoro resta per oggi.
+Tři čísla nahoře v panelu říkají, kolik práce dnes zbývá.
+Три числа вгорі панелі показують, скільки роботи лишилося на сьогодні.
+Три числа вверху панели говорят, сколько работы осталось на сегодня.
+Drie getallen bovenaan het dashboard zeggen hoeveel werk er vandaag nog is.
+Três números no topo do painel dizem quanto trabalho resta para hoje.
+Tri čísla hore na paneli hovoria, koľko práce zostáva na dnes.
+Trei cifre din partea de sus a panoului spun câtă muncă a rămas pentru azi.
+Három szám a panel tetején megmondja, mennyi munka maradt mára.
+
+Więcej o zamówieniach
+More about orders
+Mehr zu Aufträgen
+En savoir plus sur les commandes
+Más sobre pedidos
+Altro sugli ordini
+Více o objednávkách
+Більше про замовлення
+Подробнее о заказах
+Meer over bestellingen
+Mais sobre encomendas
+Viac o objednávkach
+Mai multe despre comenzi
+Több a rendelésekről
+
+Panel odlicza czas do odjazdu każdego kuriera i podświetla te, z którymi możecie nie zdążyć.
+The dashboard counts down to every courier departure and highlights the ones you might miss.
+Das Dashboard zählt bis zur Abfahrt jedes Kuriers und hebt die hervor, die Sie verpassen könnten.
+Le tableau décompte le temps avant chaque départ et signale ceux que vous risquez de manquer.
+El panel cuenta el tiempo hasta cada salida y resalta las que podríais perder.
+Il pannello conta il tempo fino a ogni partenza ed evidenzia quelle a rischio.
+Panel odpočítává čas do odjezdu každého dopravce a zvýrazní ty, které nemusíte stihnout.
+Панель відлічує час до від’їзду кожного кур’єра та виділяє ті, на які можна не встигнути.
+Панель отсчитывает время до отъезда каждого курьера и выделяет те, к которым можно не успеть.
+Het dashboard telt af tot het vertrek van elke koerier en markeert de ritten die je dreigt te missen.
+O painel conta o tempo até à saída de cada transportadora e destaca aquelas a que podem não chegar a tempo.
+Panel odpočítava čas do odchodu každého kuriéra a zvýrazní tie, ktoré nemusíte stihnúť.
+Panoul numără timpul până la plecarea fiecărui curier și le evidențiază pe cele pe care riști să le pierzi.
+A panel visszaszámol minden futár indulásáig, és kiemeli azokat, amelyeket lekéshetik.
+
+O spóźnionych paczkach dowiadujesz się, gdy kierowca stoi już pod bramą.
+You find out about late parcels when the driver is already at the gate.
+Von verspäteten Paketen erfahren Sie erst, wenn der Fahrer schon am Tor steht.
+Vous apprenez le retard quand le chauffeur est déjà au quai.
+Te enteras de los paquetes atrasados cuando el conductor ya está en la puerta.
+Scopri i pacchi in ritardo quando l’autista è già al cancello.
+O zpožděných balících se dozvíte, až když řidič stojí u brány.
+Про запізнілі посилки ви дізнаєтеся, коли водій уже стоїть біля воріт.
+Об опоздавших посылках вы узнаёте, когда водитель уже стоит у ворот.
+Je hoort pas van late pakketten als de chauffeur al voor de poort staat.
+Só sabe das encomendas atrasadas quando o motorista já está ao portão.
+O oneskorených balíkoch sa dozviete, až keď vodič stojí pri bráne.
+Afli de coletele întârziate când șoferul e deja la poartă.
+A késő csomagokról akkor értesül, amikor a sofőr már a kapuban áll.
+
+Zagrożony odjazd widać wcześniej, kiedy można jeszcze dołożyć ludzi do pakowania.
+You see an at-risk departure earlier, while you can still add people to packing.
+Eine gefährdete Abfahrt sehen Sie früher, solange Sie noch Leute zum Packen einteilen können.
+Un départ menacé se voit plus tôt, quand on peut encore renforcer l’emballage.
+Una salida en riesgo se ve antes, cuando aún puedes sumar gente al empaquetado.
+Una partenza a rischio si vede prima, quando puoi ancora aggiungere persone all’imballaggio.
+Ohrožený odjezd vidíte dřív, dokud lze přidat lidi na balení.
+Від’їзд під загрозою видно раніше, коли ще можна додати людей на пакування.
+Отъезд под угрозой виден раньше, пока ещё можно добавить людей на упаковку.
+Je ziet een vertrek in gevaar eerder, als je nog mensen kunt bijzetten bij het inpakken.
+A saída em risco vê-se mais cedo, quando ainda dá para pôr mais gente a embalar.
+Ohrozený odchod vidno skôr, kým sa ešte dajú pridať ľudia na balenie.
+Vezi mai devreme plecarea în pericol, cât încă mai poți aduce oameni la ambalare.
+A veszélyben lévő indulás korábban látszik, amikor még lehet embert adni a csomagoláshoz.
+
+Więcej o odjazdach
+More about departures
+Mehr zu Abfahrten
+En savoir plus sur les départs
+Más sobre salidas
+Altro sulle partenze
+Více o odjezdech
+Більше про від’їзди
+Подробнее об отъездах
+Meer over vertrektijden
+Mais sobre saídas
+Viac o odchodoch
+Mai multe despre plecări
+Több az indulásokról
+
+Przyjęcia i wydania na dzisiaj: co przyjeżdża, co wyjeżdża i co jest już zrobione.
+Today’s inbound and outbound: what is arriving, what is leaving and what is already done.
+Wareneingang und Warenausgang von heute: was kommt, was geht und was schon erledigt ist.
+Les réceptions et expéditions du jour : ce qui arrive, ce qui part et ce qui est déjà fait.
+Entradas y salidas de hoy: qué llega, qué sale y qué está ya hecho.
+Entrate e uscite di oggi: cosa arriva, cosa parte e cosa è già fatto.
+Dnešní příjmy a výdeje: co přijíždí, co odjíždí a co je hotovo.
+Приймання та видачі на сьогодні: що приїжджає, що від’їжджає і що вже зроблено.
+Приёмка и отгрузка на сегодня: что приезжает, что уезжает и что уже сделано.
+Ontvangst en verzending van vandaag: wat komt binnen, wat gaat weg en wat is al klaar.
+Receções e expedições de hoje: o que chega, o que sai e o que já está feito.
+Dnešné príjmy a výdaje: čo prichádza, čo odchádza a čo je už hotové.
+Recepțiile și expedierile de azi: ce vine, ce pleacă și ce e deja gata.
+A mai átvételek és kiadások: mi érkezik, mi megy ki, és mi van már kész.
+
+Plan jest w mailach, telefonach i czyjejś głowie.
+The plan lives in emails, phone calls and somebody’s head.
+Der Plan steckt in E-Mails, Telefonaten und im Kopf von jemandem.
+Le plan est dans des mails, des appels et la tête de quelqu’un.
+El plan está en correos, llamadas y en la cabeza de alguien.
+Il piano sta nelle mail, nelle telefonate e nella testa di qualcuno.
+Plán je v e-mailech, telefonátech a něčí hlavě.
+План розкиданий по листах, дзвінках і чиїйсь голові.
+План живёт в письмах, звонках и чьей-то голове.
+Het plan zit in mails, telefoontjes en iemands hoofd.
+O plano está em e-mails, telefonemas e na cabeça de alguém.
+Plán je v mailoch, telefonátoch a v niečej hlave.
+Planul e în mailuri, telefoane și în capul cuiva.
+A terv e-mailekben, telefonokban és valakinek a fejében van.
+
+Jeden plan dnia, a przy każdej pozycji jej aktualny stan.
+One plan for the day, with the current status next to every item.
+Ein Tagesplan mit dem aktuellen Stand bei jeder Position.
+Un seul plan du jour, avec l’état actuel de chaque ligne.
+Un solo plan del día, con el estado actual de cada línea.
+Un solo piano del giorno, con lo stato attuale di ogni voce.
+Jeden plán dne a u každé položky její aktuální stav.
+Один план дня з поточним станом кожної позиції.
+Один план на день, и у каждой позиции её текущее состояние.
+Eén dagplan, met bij elke regel de actuele status.
+Um só plano do dia, com o estado atual em cada linha.
+Jeden plán dňa a pri každej položke jej aktuálny stav.
+Un singur plan al zilei, cu starea actuală la fiecare poziție.
+Egyetlen napi terv, minden tételnél az aktuális állapottal.
+
+Więcej o planie dnia
+More about the day plan
+Mehr zum Tagesplan
+En savoir plus sur le plan du jour
+Más sobre el plan del día
+Altro sul piano del giorno
+Více o plánu dne
+Більше про план дня
+Подробнее о плане дня
+Meer over het dagplan
+Mais sobre o plano do dia
+Viac o pláne dňa
+Mai multe despre planul zilei
+Több a napi tervről
+
+Produkty ze stanem zero oraz półki, które ktoś z hali zgłosił jako puste.
+Products with zero stock and shelves that someone on the floor reported as empty.
+Produkte mit Bestand null und Fächer, die jemand aus der Halle als leer gemeldet hat.
+Les produits à stock zéro et les emplacements signalés vides par l’équipe.
+Productos con stock cero y estantes que alguien de la nave marcó como vacíos.
+Prodotti a scorta zero e scaffali segnalati vuoti da chi lavora in magazzino.
+Produkty s nulovým stavem a police, které někdo ze skladu nahlásil jako prázdné.
+Товари з нульовим залишком і полиці, які хтось зі складу позначив порожніми.
+Товары с нулевым остатком и полки, о которых со склада сообщили, что они пустые.
+Producten met voorraad nul en schappen die iemand op de vloer als leeg heeft gemeld.
+Produtos com stock zero e prateleiras que alguém no armazém indicou como vazias.
+Produkty s nulovým stavom a police, ktoré niekto z haly nahlásil ako prázdne.
+Produse cu stoc zero și rafturi pe care cineva din hală le-a raportat goale.
+Nulla készletű termékek és polcok, amelyeket valaki a raktárból üresnek jelentett.
+
+System pokazuje towar, a na półce pusto. Wychodzi to dopiero przy zbieraniu.
+The system shows stock, but the shelf is empty. You only find out while picking.
+Das System zeigt Ware, aber das Fach ist leer. Das merkt man erst beim Picken.
+Le système affiche du stock, mais l’emplacement est vide. On le découvre à la préparation.
+El sistema muestra stock, pero el estante está vacío. Se descubre al preparar el pedido.
+Il sistema mostra la merce, ma lo scaffale è vuoto. Si scopre solo al prelievo.
+Systém ukazuje zboží, ale police je prázdná. Zjistí se to až při vychystávání.
+Система показує товар, а полиця порожня. Це з’ясовується лише під час збирання.
+Система показывает товар, а полка пустая. Это выясняется только при сборке.
+Het systeem toont voorraad, maar het schap is leeg. Dat merk je pas bij het picken.
+O sistema mostra stock, mas a prateleira está vazia. Só se descobre na recolha.
+Systém ukazuje tovar, no polica je prázdna. Zistí sa to až pri vychystávaní.
+Sistemul arată marfă, dar raftul e gol. Afli abia la cules.
+A rendszer árut mutat, de a polc üres. Ez csak szedéskor derül ki.
+
+Zgłoszenie z hali trafia do panelu, więc widzisz brak przed kolejnym zbieraniem.
+Reports from the floor go to the dashboard, so you see the gap before the next pick.
+Die Meldung aus der Halle landet im Dashboard, so sehen Sie die Lücke vor dem nächsten Picken.
+Le signalement arrive dans le tableau, vous voyez le manque avant la préparation suivante.
+El aviso llega al panel, así ves la falta antes de la siguiente preparación.
+La segnalazione arriva nel pannello, così vedi la mancanza prima del prossimo prelievo.
+Hlášení ze skladu se objeví v panelu, takže vidíte chybějící zboží před dalším vychystáním.
+Повідомлення зі складу потрапляє в панель, тож ви бачите нестачу до наступного збирання.
+Сообщение со склада попадает в панель, и вы видите нехватку до следующей сборки.
+Een melding van de vloer komt in het dashboard, dus je ziet het tekort vóór de volgende pickronde.
+O aviso do armazém chega ao painel, por isso vê a falta antes da próxima recolha.
+Hlásenie z haly príde do panela, takže chýbajúci tovar vidíte pred ďalším vychystávaním.
+Semnalarea din hală ajunge în panou, așa că vezi lipsa înainte de următorul cules.
+A raktári jelzés a panelre kerül, így a következő szedés előtt látja a hiányt.
+
+Więcej o brakach
+More about missing stock
+Mehr zu Fehlbeständen
+En savoir plus sur les ruptures
+Más sobre faltas
+Altro sugli articoli mancanti
+Více o chybějícím zboží
+Більше про нестачі
+Подробнее о нехватке
+Meer over tekorten
+Mais sobre faltas
+Viac o chýbajúcom tovare
+Mai multe despre lipsuri
+Több a hiányokról
+
+Kto jest w pracy i co teraz robi: przyjęcie, zbieranie, wózek czy pakowanie.
+Who is at work and what they are doing: receiving, picking, forklift or packing.
+Wer da ist und was gerade getan wird: Annahme, Picken, Stapler oder Packen.
+Qui est présent et à quel poste : réception, préparation, chariot ou emballage.
+Quién está trabajando y en qué: recepción, preparación, carretilla o empaquetado.
+Chi è al lavoro e cosa fa: ricevimento, prelievo, muletto o imballaggio.
+Kdo je v práci a co dělá: příjem, vychystávání, vozík nebo balení.
+Хто на роботі та що робить: приймання, збирання, навантажувач чи пакування.
+Кто на работе и что сейчас делает: приёмка, сборка, погрузчик или упаковка.
+Wie er werkt en wat diegene nu doet: ontvangst, picken, heftruck of inpakken.
+Quem está a trabalhar e o que faz agora: receção, recolha, empilhador ou embalagem.
+Kto je v práci a čo práve robí: príjem, vychystávanie, vozík alebo balenie.
+Cine e la lucru și ce face acum: recepție, cules, stivuitor sau ambalare.
+Ki dolgozik, és mit csinál most: átvétel, szedés, targonca vagy csomagolás.
+
+Jedni nie nadążają, a ktoś inny czeka na zadanie i nikt o tym nie wie.
+Some people can’t keep up while someone else waits for a task and nobody knows.
+Die einen kommen nicht hinterher, jemand anderes wartet auf eine Aufgabe und keiner weiß es.
+Certains sont débordés pendant qu’une autre personne attend une tâche et nul ne le sait.
+Unos no dan abasto mientras otra persona espera tarea y nadie lo sabe.
+Alcuni non stanno al passo mentre qualcun altro aspetta un compito e nessuno lo sa.
+Jedni nestíhají, zatímco někdo jiný čeká na úkol a nikdo o tom neví.
+Одні не встигають, а хтось інший чекає на завдання, і ніхто про це не знає.
+Одни не успевают, а кто-то другой ждёт задания, и никто об этом не знает.
+De een kan het niet bijhouden, de ander wacht op een taak en niemand weet het.
+Uns não dão conta do trabalho, outro espera por uma tarefa e ninguém sabe.
+Jedni nestíhajú, niekto iný čaká na úlohu a nikto o tom nevie.
+Unii nu fac față, altcineva așteaptă o sarcină și nimeni nu știe.
+Van, aki nem győzi a munkát, más feladatra vár, és erről senki sem tud.
+
+Osobę bez zadania widać od razu. Kierujesz ją tam, gdzie brakuje rąk.
+You see anyone without a task straight away and send them where hands are needed.
+Wer keine Aufgabe hat, fällt sofort auf und kann dort helfen, wo Hände fehlen.
+Une personne sans tâche se voit tout de suite. Vous l’envoyez là où il manque des bras.
+Quien no tiene tarea se ve al instante y va donde faltan manos.
+Chi è senza compito si vede subito e va dove servono mani.
+Člověka bez úkolu vidíte hned a pošlete ho tam, kde chybí ruce.
+Людину без завдання видно одразу, і ви скеровуєте її туди, де бракує рук.
+Человека без задания видно сразу. Вы направляете его туда, где не хватает рук.
+Iemand zonder taak zie je meteen. Je stuurt die persoon naar waar handen nodig zijn.
+Quem está sem tarefa vê-se logo. Basta enviar essa pessoa para onde faltam mãos.
+Človeka bez úlohy vidno hneď. Pošlete ho tam, kde chýbajú ruky.
+Vezi imediat cine nu are sarcină și trimiți omul acolo unde e nevoie de ajutor.
+Akinek nincs feladata, azonnal látszik. Oda küldheti, ahol kell a segítség.
+
+Więcej o zespole
+More about the team
+Mehr zum Team
+En savoir plus sur l’équipe
+Más sobre el equipo
+Altro sulla squadra
+Více o týmu
+Більше про команду
+Подробнее о команде
+Meer over het team
+Mais sobre a equipa
+Viac o tíme
+Mai multe despre echipă
+Több a csapatról
+
+Dane na ilustracjach są przykładowe.
+The figures shown are examples.
+Die gezeigten Daten sind Beispiele.
+Les données affichées sont des exemples.
+Los datos mostrados son de ejemplo.
+I dati mostrati sono di esempio.
+Zobrazené údaje jsou ukázkové.
+Дані на ілюстраціях наведено для прикладу.
+Данные на иллюстрациях приведены для примера.
+De getallen in de afbeeldingen zijn voorbeelden.
+Os dados das ilustrações são exemplos.
+Údaje na ilustráciách sú príkladové.
+Datele din ilustrații sunt exemple.
+Az ábrákon látható adatok csak példák.
+
+Jeden panel na cały dzień pracy
+One dashboard for the whole working day
+Ein Dashboard für den ganzen Arbeitstag
+Un tableau de bord pour toute la journée
+Un panel para toda la jornada
+Un pannello per tutta la giornata
+Jeden panel na celý pracovní den
+Одна панель на весь робочий день
+Одна панель на весь рабочий день
+Eén dashboard voor de hele werkdag
+Um painel para todo o dia de trabalho
+Jeden panel na celý pracovný deň
+Un panou pentru toată ziua de lucru
+Egy panel az egész munkanapra
+
+O każdej porze liczy się co innego. Zobacz, na co patrzysz najpierw.
+Different things matter at different times. See what you look at first.
+Zu jeder Zeit zählt etwas anderes. Sehen Sie, worauf Sie zuerst schauen.
+À chaque moment sa priorité. Voyez ce que vous regardez en premier.
+A cada hora importa algo distinto. Mira qué consultas primero.
+A ogni ora conta qualcosa di diverso. Guarda cosa controlli per primo.
+V každou dobu je důležité něco jiného. Podívejte se, na co se díváte nejdřív.
+О кожній порі важливе щось інше. Подивіться, на що ви дивитеся спершу.
+В разное время важно разное. Посмотрите, на что вы смотрите в первую очередь.
+Op elk moment telt iets anders. Bekijk waar je eerst naar kijkt.
+Cada hora tem as suas prioridades. Veja o que olha primeiro.
+V každom čase je dôležité niečo iné. Pozrite sa, čo sledujete ako prvé.
+La fiecare oră contează altceva. Vezi la ce te uiți mai întâi.
+Minden napszakban más a fontos. Nézze meg, mire figyel először.
+
+Pora dnia
+Time of day
+Tageszeit
+Moment de la journée
+Momento del día
+Momento della giornata
+Denní doba
+Пора дня
+Время дня
+Moment van de dag
+Hora do dia
+Čas dňa
+Momentul zilei
+Napszak
+
+Rano
+Morning
+Morgens
+Le matin
+Por la mañana
+Mattina
+Ráno
+Уранці
+Утром
+’s Ochtends
+De manhã
+Ráno
+Dimineața
+Reggel
+
+W ciągu dnia
+During the day
+Tagsüber
+En journée
+Durante el día
+Durante il giorno
+Během dne
+Протягом дня
+В течение дня
+Overdag
+Durante o dia
+Počas dňa
+În timpul zilei
+Napközben
+
+Przed odjazdem
+Before departure
+Vor der Abfahrt
+Avant le départ
+Antes de la salida
+Prima della partenza
+Před odjezdem
+Перед від’їздом
+Перед отъездом
+Voor vertrek
+Antes da saída
+Pred odchodom
+Înainte de plecare
+Indulás előtt
+
+Zanim ruszy zmiana
+Before the shift starts
+Bevor die Schicht beginnt
+Avant le début du poste
+Antes de empezar el turno
+Prima che inizi il turno
+Než začne směna
+До початку зміни
+До начала смены
+Voordat de dienst begint
+Antes de começar o turno
+Skôr než začne zmena
+Înainte să înceapă tura
+Műszakkezdés előtt
+
+Kto jest w pracy i kto nie ma jeszcze zadania
+Who is at work and who has no task yet
+Wer da ist und wer noch keine Aufgabe hat
+Qui est présent et qui n’a pas encore de tâche
+Quién está y quién aún no tiene tarea
+Chi è al lavoro e chi non ha ancora un compito
+Kdo je v práci a kdo ještě nemá úkol
+Хто на роботі та хто ще не має завдання
+Кто на работе и у кого ещё нет задания
+Wie er werkt en wie nog geen taak heeft
+Quem está a trabalhar e quem ainda não tem tarefa
+Kto je v práci a kto ešte nemá úlohu
+Cine e la lucru și cine nu are încă o sarcină
+Ki dolgozik, és kinek nincs még feladata
+
+Jakie przyjęcia i wydania są w planie
+Which inbound and outbound jobs are planned
+Welche Ein- und Ausgänge geplant sind
+Quelles réceptions et expéditions sont prévues
+Qué entradas y salidas hay previstas
+Quali entrate e uscite sono previste
+Jaké příjmy a výdeje jsou v plánu
+Які приймання та видачі заплановано
+Какая приёмка и отгрузка в плане
+Welke ontvangst en verzending gepland staan
+Que receções e expedições estão previstas
+Aké príjmy a výdaje sú v pláne
+Ce recepții și expedieri sunt planificate
+Milyen átvételek és kiadások vannak tervben
+
+Czego brakuje na półkach
+What is missing from the shelves
+Was in den Regalen fehlt
+Ce qui manque dans les rayons
+Qué falta en los estantes
+Cosa manca sugli scaffali
+Co chybí na policích
+Чого бракує на полицях
+Чего не хватает на полках
+Wat er in de schappen ontbreekt
+O que falta nas prateleiras
+Čo chýba na policiach
+Ce lipsește de pe rafturi
+Mi hiányzik a polcokról
+
+Kiedy trwa zbieranie i pakowanie
+While picking and packing are under way
+Während gepickt und gepackt wird
+Pendant la préparation et l’emballage
+Mientras se prepara y se empaqueta
+Durante prelievo e imballaggio
+Když se vychystává a balí
+Поки тривають збирання та пакування
+Пока идёт сборка и упаковка
+Tijdens het picken en inpakken
+Durante a recolha e a embalagem
+Keď prebieha vychystávanie a balenie
+În timp ce se culege și se ambalează
+Szedés és csomagolás közben
+
+Ile zamówień czeka, a ile jest już spakowanych
+How many orders are waiting and how many are packed
+Wie viele Aufträge warten und wie viele verpackt sind
+Combien de commandes attendent et combien sont emballées
+Cuántos pedidos esperan y cuántos están empaquetados
+Quanti ordini attendono e quanti sono imballati
+Kolik objednávek čeká a kolik je zabaleno
+Скільки замовлень чекає, а скільки вже запаковано
+Сколько заказов ждёт, а сколько уже упаковано
+Hoeveel bestellingen wachten en hoeveel er zijn ingepakt
+Quantas encomendas esperam e quantas já estão embaladas
+Koľko objednávok čaká a koľko je už zabalených
+Câte comenzi așteaptă și câte sunt deja ambalate
+Hány rendelés vár, és hány van már becsomagolva
+
+Kto czeka na kolejne zadanie
+Who is waiting for the next task
+Wer auf die nächste Aufgabe wartet
+Qui attend la prochaine tâche
+Quién espera la siguiente tarea
+Chi aspetta il prossimo compito
+Kdo čeká na další úkol
+Хто чекає на наступне завдання
+Кто ждёт следующего задания
+Wie op de volgende taak wacht
+Quem espera pela próxima tarefa
+Kto čaká na ďalšiu úlohu
+Cine așteaptă următoarea sarcină
+Ki vár a következő feladatra
+
+Które półki hala zgłosiła jako puste
+Which shelves were reported empty
+Welche Fächer als leer gemeldet wurden
+Quels emplacements ont été signalés vides
+Qué estantes se marcaron como vacíos
+Quali scaffali sono stati segnalati vuoti
+Které police byly nahlášeny jako prázdné
+Які полиці позначено порожніми
+О каких пустых полках сообщили со склада
+Welke schappen als leeg zijn gemeld
+Que prateleiras foram indicadas como vazias
+Ktoré police hala nahlásila ako prázdne
+Ce rafturi au fost raportate goale
+Melyik polcokat jelentették üresnek
+
+Kiedy kurier jest już w drodze
+When the courier is on the way
+Wenn der Kurier schon unterwegs ist
+Quand le transporteur est en route
+Cuando el transportista está en camino
+Quando il corriere è già in viaggio
+Když je dopravce na cestě
+Коли кур’єр уже в дорозі
+Когда курьер уже в пути
+Als de koerier al onderweg is
+Quando a transportadora já vem a caminho
+Keď je kuriér už na ceste
+Când curierul e deja pe drum
+Amikor a futár már úton van
+
+Ile czasu zostało do każdego odjazdu
+How much time is left until each departure
+Wie viel Zeit bis zu jeder Abfahrt bleibt
+Le temps restant avant chaque départ
+Cuánto tiempo queda hasta cada salida
+Quanto tempo manca a ogni partenza
+Kolik času zbývá do každého odjezdu
+Скільки часу лишилося до кожного від’їзду
+Сколько времени осталось до каждого отъезда
+Hoeveel tijd er is tot elk vertrek
+Quanto tempo falta para cada saída
+Koľko času zostáva do každého odchodu
+Cât timp a rămas până la fiecare plecare
+Mennyi idő van hátra az egyes indulásokig
+
+Które odjazdy są zagrożone
+Which departures are at risk
+Welche Abfahrten gefährdet sind
+Quels départs sont menacés
+Qué salidas están en riesgo
+Quali partenze sono a rischio
+Které odjezdy jsou ohrožené
+Які від’їзди під загрозою
+Какие отъезды под угрозой
+Welke vertrekken in gevaar zijn
+Que saídas estão em risco
+Ktoré odchody sú ohrozené
+Ce plecări sunt în pericol
+Mely indulások vannak veszélyben
+
+Ile paczek trzeba jeszcze spakować
+How many parcels still need packing
+Wie viele Pakete noch zu packen sind
+Combien de colis restent à emballer
+Cuántos paquetes faltan por empaquetar
+Quanti pacchi restano da imballare
+Kolik balíků je ještě třeba zabalit
+Скільки посилок ще треба запакувати
+Сколько посылок ещё надо упаковать
+Hoeveel pakketten nog ingepakt moeten worden
+Quantas encomendas falta embalar
+Koľko balíkov treba ešte zabaliť
+Câte colete mai sunt de ambalat
+Hány csomagot kell még becsomagolni
+
+Od kliknięcia „kupuję” do odjazdu kuriera
+From the “buy” click to courier departure
+Vom Klick auf „Kaufen“ bis zur Abfahrt
+Du clic « acheter » au départ du transporteur
+Del clic en «comprar» a la salida
+Dal clic su «acquista» alla partenza
+Od kliknutí na „koupit“ po odjezd dopravce
+Від кліку «купити» до від’їзду кур’єра
+От клика «купить» до отъезда курьера
+Van de klik op ‘kopen’ tot het vertrek van de koerier
+Do clique em «comprar» à saída da transportadora
+Od kliknutia na „kúpiť“ po odchod kuriéra
+De la clicul pe „cumpăr” la plecarea curierului
+A „megveszem” kattintástól a futár indulásáig
+
+Zamówienie przechodzi przez cztery etapy i na każdym wiadomo, gdzie teraz jest. Wybierz, skąd przyszło.
+An order goes through four stages, and you always know where it is. Choose where it came from.
+Ein Auftrag durchläuft vier Schritte und Sie wissen immer, wo er steht. Wählen Sie, woher er kommt.
+Une commande passe par quatre étapes et vous savez toujours où elle en est. Choisissez son origine.
+Un pedido pasa por cuatro etapas y siempre sabes dónde está. Elige de dónde viene.
+Un ordine passa per quattro fasi e sai sempre a che punto è. Scegli da dove arriva.
+Objednávka projde čtyřmi kroky a vždy víte, kde právě je. Vyberte, odkud přišla.
+Замовлення проходить чотири етапи, і ви завжди знаєте, де воно. Виберіть, звідки воно надійшло.
+Заказ проходит четыре этапа, и на каждом известно, где он сейчас. Выберите, откуда он пришёл.
+Een bestelling doorloopt vier stappen en je weet altijd waar ze is. Kies waar ze vandaan kwam.
+A encomenda passa por quatro etapas e sabe-se sempre onde está. Escolha de onde veio.
+Objednávka prejde štyrmi etapami a v každej viete, kde práve je. Vyberte, odkiaľ prišla.
+Comanda trece prin patru etape și știi mereu unde se află. Alege de unde a venit.
+A rendelés négy szakaszon megy át, és mindig tudni, hol tart. Válassza ki, honnan érkezett.
+
+Skąd przyszło zamówienie
+Where the order came from
+Woher der Auftrag kommt
+Origine de la commande
+De dónde viene el pedido
+Da dove arriva l’ordine
+Odkud objednávka přišla
+Звідки надійшло замовлення
+Откуда пришёл заказ
+Waar de bestelling vandaan kwam
+De onde veio a encomenda
+Odkiaľ prišla objednávka
+De unde a venit comanda
+Honnan érkezett a rendelés
+
+Nowe zamówienie
+New order
+Neuer Auftrag
+Nouvelle commande
+Pedido nuevo
+Nuovo ordine
+Nová objednávka
+Нове замовлення
+Новый заказ
+Nieuwe bestelling
+Nova encomenda
+Nová objednávka
+Comandă nouă
+Új rendelés
+
+Czeka na zebranie
+Waiting to be picked
+Wartet auf Picken
+À préparer
+Por preparar
+In attesa di prelievo
+Čeká na vychystání
+Чекає на збирання
+Ждёт сборки
+Wacht op picken
+Espera recolha
+Čaká na vychystanie
+Așteaptă culesul
+Szedésre vár a rendelés
+
+Zamówienie jest w kolejce w panelu.
+The order is in the dashboard queue.
+Der Auftrag steht im Dashboard in der Warteschlange.
+La commande est dans la file du tableau.
+El pedido está en la cola del panel.
+L’ordine è in coda nel pannello.
+Objednávka je ve frontě v panelu.
+Замовлення стоїть у черзі на панелі.
+Заказ стоит в очереди на панели.
+De bestelling staat in de wachtrij in het dashboard.
+A encomenda está na fila do painel.
+Objednávka je v poradí na paneli.
+Comanda este în coada din panou.
+A rendelés a panelen várakozik a sorban.
+
+Ktoś z hali zbiera produkty z półek.
+Someone is picking the products from the shelves.
+Jemand holt die Produkte aus den Regalen.
+Quelqu’un prélève les produits en rayon.
+Alguien recoge los productos de los estantes.
+Qualcuno preleva i prodotti dagli scaffali.
+Někdo sbírá produkty z polic.
+Хтось збирає товари з полиць.
+Кто-то на складе собирает товары с полок.
+Iemand op de vloer pakt de producten uit de schappen.
+Alguém no armazém recolhe os produtos das prateleiras.
+Niekto z haly vyberá produkty z políc.
+Cineva din hală culege produsele de pe rafturi.
+Valaki a raktárban összeszedi a termékeket a polcokról.
+
+Spakowano
+Packed
+Verpackt
+Emballé
+Empaquetado
+Imballato
+Zabaleno
+Запаковано
+Упаковано
+Ingepakt
+Embalada
+Zabalené
+Ambalată
+Csomagolás kész
+
+Licznik spakowanych rośnie o jeden.
+The packed counter goes up by one.
+Der Zähler für Verpacktes steigt um eins.
+Le compteur des colis emballés augmente d’un.
+El contador de empaquetados sube en uno.
+Il contatore degli imballati sale di uno.
+Počítadlo zabalených stoupne o jednu.
+Лічильник запакованих зростає на одиницю.
+Счётчик упакованных растёт на один.
+De teller van ingepakte bestellingen gaat één omhoog.
+O contador de embaladas sobe um.
+Počítadlo zabalených stúpne o jeden.
+Contorul de comenzi ambalate crește cu una.
+A becsomagoltak számlálója eggyel nő.
+
+Czeka na odjazd
+Waiting for departure
+Wartet auf Abfahrt
+En attente de départ
+Esperando la salida
+In attesa di partenza
+Čeká na odjezd
+Чекає на від’їзд
+Ждёт отъезда
+Wacht op vertrek
+Espera a saída
+Čaká na odchod
+Așteaptă plecarea
+Indulásra vár
+
+Panel odlicza czas do kuriera:
+The dashboard counts down to the courier:
+Das Dashboard zählt bis zum Kurier:
+Le tableau décompte jusqu’au transporteur :
+El panel cuenta el tiempo hasta:
+Il pannello conta il tempo per il corriere:
+Panel odpočítává čas do dopravce:
+Панель відлічує час до кур’єра:
+Панель отсчитывает время до курьера:
+Het dashboard telt af tot de koerier:
+O painel conta o tempo até à transportadora:
+Panel odpočítava čas do kuriéra:
+Panoul numără timpul până la curier:
+A panel visszaszámol a futárig:
+
+Zobacz to w działającym panelu
+See it in the working dashboard
+Sehen Sie es im laufenden Dashboard
+Voyez-le dans le vrai tableau de bord
+Míralo en el panel real
+Guardalo nel pannello reale
+Podívejte se na to ve skutečném panelu
+Подивіться це в робочій панелі
+Посмотрите это в работающей панели
+Bekijk het in het werkende dashboard
+Veja isto no painel a funcionar
+Pozrite si to na fungujúcom paneli
+Vezi totul în panoul funcțional
+Nézze meg a működő panelen
+
+Na pokazie przejdziemy przez wszystkie etapy po kolei.
+In the demo we go through every stage in order.
+In der Demo gehen wir alle Schritte der Reihe nach durch.
+Pendant la démo, nous suivons toutes les étapes dans l’ordre.
+En la demo recorremos todas las etapas en orden.
+Nella demo vediamo tutte le fasi in ordine.
+Na ukázce projdeme všechny kroky po řadě.
+На показі ми пройдемо всі етапи по черзі.
+На показе мы по порядку пройдём все этапы.
+In de demo lopen we alle stappen na elkaar door.
+Na demonstração percorremos todas as etapas por ordem.
+Na ukážke prejdeme všetky etapy po poradí.
+La demo parcurgem toate etapele, pe rând.
+A bemutatón sorban végigmegyünk minden szakaszon.
+
+Dziś szukasz informacji. Z VelTik masz je przed sobą.
+Today you look for information. With VelTik it is in front of you.
+Heute suchen Sie Informationen. Mit VelTik liegen sie vor Ihnen.
+Aujourd’hui vous cherchez l’information. Avec VelTik, elle est devant vous.
+Hoy buscas la información. Con VelTik la tienes delante.
+Oggi cerchi le informazioni. Con VelTik le hai davanti.
+Dnes informace hledáte. S VelTik je máte před sebou.
+Сьогодні ви шукаєте інформацію. З VelTik вона перед вами.
+Сегодня вы ищете информацию. С VelTik она у вас перед глазами.
+Vandaag zoek je informatie. Met VelTik heb je die voor je.
+Hoje procura a informação. Com o VelTik, está à sua frente.
+Dnes informácie hľadáte. S VelTik ich máte pred sebou.
+Azi cauți informații. Cu VelTik le ai în față.
+Ma keresi az információt. A VelTikkel ott van Ön előtt.
+
+Dziś: każda odpowiedź gdzie indziej
+Today: every answer somewhere else
+Heute: jede Antwort woanders
+Aujourd’hui : chaque réponse ailleurs
+Hoy: cada respuesta en otro sitio
+Oggi: ogni risposta in un posto diverso
+Dnes: každá odpověď jinde
+Сьогодні: кожна відповідь деінде
+Сегодня: каждый ответ в другом месте
+Vandaag: elk antwoord ergens anders
+Hoje: cada resposta num sítio diferente
+Dnes: každá odpoveď niekde inde
+Azi: fiecare răspuns în alt loc
+Ma: minden válasz máshol van
+
+Arkusz ze stanami, który ktoś poprawia ręcznie
+A stock spreadsheet someone corrects by hand
+Eine Bestandstabelle, die jemand von Hand pflegt
+Un tableur de stock corrigé à la main
+Una hoja de stock que alguien corrige a mano
+Un foglio scorte corretto a mano
+Tabulka stavů, kterou někdo opravuje ručně
+Таблиця залишків, яку хтось виправляє вручну
+Таблица с остатками, которую кто-то правит вручную
+Een spreadsheet met voorraad die iemand met de hand bijwerkt
+Uma folha de stocks que alguém corrige à mão
+Tabuľka so stavmi, ktorú niekto opravuje ručne
+Un tabel cu stocuri pe care cineva îl corectează manual
+Készlettáblázat, amelyet valaki kézzel javít
+
+Telefon na halę z pytaniem, ile zostało
+A call to the floor to ask how much is left
+Ein Anruf in die Halle, wie viel noch offen ist
+Un appel à l’entrepôt pour savoir ce qu’il reste
+Una llamada a la nave para saber cuánto queda
+Una telefonata in magazzino per sapere quanto resta
+Telefonát do skladu, kolik ještě zbývá
+Дзвінок на склад із питанням, скільки лишилося
+Звонок на склад с вопросом, сколько осталось
+Een telefoontje naar de vloer om te vragen wat er nog ligt
+Um telefonema ao armazém a perguntar quanto resta
+Telefonát na halu s otázkou, koľko zostáva
+Un telefon în hală ca să întrebi cât a rămas
+Telefon a raktárba, hogy mennyi maradt
+
+Karteczka przy pustej półce
+A sticky note on an empty shelf
+Ein Zettel am leeren Fach
+Un post-it sur un emplacement vide
+Una nota en el estante vacío
+Un biglietto sullo scaffale vuoto
+Lístek u prázdné police
+Папірець біля порожньої полиці
+Записка у пустой полки
+Een briefje bij een leeg schap
+Um papel colado numa prateleira vazia
+Lístok pri prázdnej polici
+Un bilețel lângă un raft gol
+Cédula az üres polcnál
+
+Godziny odjazdów w głowie kierownika
+Departure times in the manager’s head
+Abfahrtszeiten im Kopf der Lagerleitung
+Les heures de départ dans la tête du responsable
+Horas de salida en la cabeza del responsable
+Orari di partenza nella testa del responsabile
+Časy odjezdů v hlavě vedoucího
+Час від’їздів у голові керівника
+Время отъездов в голове у руководителя
+Vertrektijden in het hoofd van de manager
+As horas de saída na cabeça do responsável
+Časy odchodov v hlave vedúceho
+Orele de plecare în capul managerului
+Indulási időpontok a vezető fejében
+
+Obchód, żeby sprawdzić, kto co robi
+A walk around to check who is doing what
+Ein Rundgang, um zu sehen, wer was macht
+Un tour pour voir qui fait quoi
+Una ronda para ver qué hace cada uno
+Un giro per vedere chi fa cosa
+Obchůzka, abyste zjistili, kdo co dělá
+Обхід, щоб перевірити, хто що робить
+Обход, чтобы проверить, кто что делает
+Een ronde om te zien wie wat doet
+Uma volta para ver quem faz o quê
+Obchôdzka, aby ste zistili, kto čo robí
+O tură prin hală ca să vezi cine ce face
+Körbejárás, hogy ki mit csinál
+
+Z VelTik: jeden ekran
+With VelTik: one screen
+Mit VelTik: ein Bildschirm
+Avec VelTik : un seul écran
+Con VelTik: una sola pantalla
+Con VelTik: una sola schermata
+S VelTik: jedna obrazovka
+З VelTik: один екран
+С VelTik: один экран
+Met VelTik: één scherm
+Com o VelTik: um só ecrã
+S VelTik: jedna obrazovka
+Cu VelTik: un singur ecran
+A VelTikkel: egy képernyő
+
+Produkty ze stanem zero na jednej liście
+Zero-stock products on one list
+Produkte mit Bestand null auf einer Liste
+Les produits à stock zéro sur une seule liste
+Productos con stock cero en una lista
+Prodotti a scorta zero in un unico elenco
+Produkty s nulovým stavem na jednom seznamu
+Товари з нульовим залишком в одному списку
+Товары с нулевым остатком в одном списке
+Producten met voorraad nul in één lijst
+Produtos com stock zero numa só lista
+Produkty s nulovým stavom v jednom zozname
+Produsele cu stoc zero într-o singură listă
+Nulla készletű termékek egy listán
+
+Zamówienia w trzech liczbach
+Orders in three numbers
+Aufträge in drei Zahlen
+Les commandes en trois chiffres
+Los pedidos en tres números
+Gli ordini in tre numeri
+Objednávky ve třech číslech
+Замовлення у трьох числах
+Заказы в трёх числах
+Bestellingen in drie getallen
+Encomendas em três números
+Objednávky v troch číslach
+Comenzile în trei cifre
+Rendelések három számban
+
+Zgłoszone puste półki w panelu
+Reported empty shelves in the dashboard
+Gemeldete leere Fächer im Dashboard
+Les emplacements vides signalés dans le tableau
+Estantes vacíos avisados en el panel
+Scaffali vuoti segnalati nel pannello
+Nahlášené prázdné police v panelu
+Позначені порожні полиці в панелі
+Пустые полки, о которых сообщили, в панели
+Gemelde lege schappen in het dashboard
+Prateleiras vazias comunicadas no painel
+Nahlásené prázdne police na paneli
+Rafturile goale raportate, în panou
+Üresnek jelentett polcok a panelen
+
+Odliczanie do odjazdu każdego kuriera
+A countdown to every courier departure
+Countdown bis zur Abfahrt jedes Kuriers
+Un compte à rebours pour chaque départ
+Cuenta atrás hasta cada salida
+Conto alla rovescia per ogni partenza
+Odpočet do odjezdu každého dopravce
+Відлік до від’їзду кожного кур’єра
+Обратный отсчёт до отъезда каждого курьера
+Aftellen tot het vertrek van elke koerier
+Contagem até à saída de cada transportadora
+Odpočet do odchodu každého kuriéra
+Numărătoare inversă până la plecarea fiecărui curier
+Visszaszámlálás minden futár indulásáig
+
+Lista obecnych i ich zadań
+A list of who is in and their tasks
+Liste der Anwesenden und ihrer Aufgaben
+La liste des présents et de leurs tâches
+Lista de presentes y sus tareas
+Elenco dei presenti e dei loro compiti
+Seznam přítomných a jejich úkolů
+Список присутніх та їхніх завдань
+Список присутствующих и их заданий
+Een lijst van wie er is en hun taken
+Lista de quem está e das suas tarefas
+Zoznam prítomných a ich úloh
+Lista celor prezenți și a sarcinilor lor
+A jelenlévők és feladataik listája
+
+Tam, gdzie sprzedajesz, i tym, czym wysyłasz
+Where you sell and how you ship
+Wo Sie verkaufen und womit Sie versenden
+Là où vous vendez, avec qui vous expédiez
+Donde vendes y con quien envías
+Dove vendi e con chi spedisci
+Kde prodáváte a čím posíláte
+Де ви продаєте і чим надсилаєте
+Там, где вы продаёте, и то, чем отправляете
+Waar je verkoopt en waarmee je verzendt
+Onde vende e com quem envia
+Tam, kde predávate, a tým, čím posielate
+Acolo unde vinzi și cu ce expediezi
+Ahol elad, és amivel szállít
+
+Współpracujemy z platformami sprzedaży i firmami kurierskimi, które już znasz.
+We work with the sales platforms and couriers you already know.
+Wir arbeiten mit Verkaufsplattformen und Kurierdiensten, die Sie bereits kennen.
+Nous travaillons avec les plateformes de vente et les transporteurs que vous connaissez déjà.
+Trabajamos con plataformas de venta y transportistas que ya conoces.
+Collaboriamo con piattaforme di vendita e corrieri che già conosci.
+Spolupracujeme s prodejními platformami a dopravci, které už znáte.
+Ми співпрацюємо з платформами продажу та кур’єрськими службами, які ви вже знаєте.
+Мы работаем с торговыми площадками и курьерскими службами, которые вы уже знаете.
+We werken samen met verkoopplatforms en koeriers die je al kent.
+Trabalhamos com plataformas de venda e transportadoras que já conhece.
+Spolupracujeme s predajnými platformami a kuriérmi, ktorých už poznáte.
+Colaborăm cu platforme de vânzare și firme de curierat pe care le știi deja.
+Olyan értékesítési platformokkal és futárcégekkel működünk együtt, amelyeket már ismer.
+
+Marketplace’y
+Marketplaces
+Marktplätze
+Places de marché
+Marketplaces
+Marketplace
+Tržiště
+Маркетплейси
+Маркетплейсы
+Marktplaatsen
+Marketplaces
+Marketplaces
+Marketplace-uri
+Piacterek
+
+Sklepy internetowe
+Online stores
+Onlineshops
+Boutiques en ligne
+Tiendas online
+Negozi online
+E-shopy
+Інтернет-магазини
+Интернет-магазины
+Webshops
+Lojas online
+Internetové obchody
+Magazine online
+Webáruházak
+
+Firmy kurierskie
+Couriers
+Kurierdienste
+Transporteurs
+Transportistas
+Corrieri
+Dopravci
+Кур’єрські служби
+Курьерские службы
+Koeriersdiensten
+Transportadoras
+Kuriérske firmy
+Firme de curierat
+Futárcégek
+
+Jak wygląda pokaz
+How the demo works
+So läuft die Demo ab
+Comment se passe la démo
+Cómo es la demo
+Come si svolge la demo
+Jak ukázka probíhá
+Як проходить показ
+Как проходит показ
+Hoe de demo verloopt
+Como é a demonstração
+Ako prebieha ukážka
+Cum decurge demo-ul
+Hogyan zajlik a bemutató
+
+Najpierw Twój magazyn
+First, your warehouse
+Zuerst Ihr Lager
+D’abord votre entrepôt
+Primero, tu almacén
+Prima il tuo magazzino
+Nejdřív váš sklad
+Спершу ваш склад
+Сначала ваш склад
+Eerst jouw magazijn
+Primeiro, o seu armazém
+Najprv váš sklad
+Mai întâi, depozitul tău
+Először az Ön raktára
+
+Opowiadasz, jak dziś wygląda praca i co zajmuje najwięcej czasu.
+You tell us how work looks today and what takes the most time.
+Sie erzählen, wie die Arbeit heute läuft und was am meisten Zeit kostet.
+Vous racontez comment se passe le travail et ce qui prend le plus de temps.
+Nos cuentas cómo trabajáis hoy y qué lleva más tiempo.
+Ci racconti come si lavora oggi e cosa richiede più tempo.
+Řeknete nám, jak práce vypadá dnes a co zabírá nejvíc času.
+Ви розповідаєте, як працюєте зараз і що забирає найбільше часу.
+Вы рассказываете, как работа устроена сегодня и что отнимает больше всего времени.
+Je vertelt hoe het werk nu gaat en wat de meeste tijd kost.
+Conta-nos como se trabalha hoje e o que ocupa mais tempo.
+Poviete nám, ako dnes vyzerá práca a čo zaberá najviac času.
+Ne spui cum se lucrează azi și ce ia cel mai mult timp.
+Elmondja, hogyan folyik ma a munka, és mi viszi el a legtöbb időt.
+
+Potem panel
+Then the dashboard
+Dann das Dashboard
+Puis le tableau de bord
+Después, el panel
+Poi il pannello
+Potom panel
+Потім панель
+Потом панель
+Dan het dashboard
+Depois, o painel
+Potom panel
+Apoi panoul
+Aztán a panel
+
+Przechodzimy przez zamówienia, odjazdy, plan dnia, braki i zespół.
+We go through orders, departures, the day plan, missing stock and the team.
+Wir gehen Aufträge, Abfahrten, Tagesplan, Fehlbestände und Team durch.
+Nous parcourons commandes, départs, plan du jour, ruptures et équipe.
+Vemos pedidos, salidas, plan del día, faltas y equipo.
+Vediamo ordini, partenze, piano del giorno, mancanti e squadra.
+Projdeme objednávky, odjezdy, plán dne, chybějící zboží a tým.
+Проходимо замовлення, від’їзди, план дня, нестачі та команду.
+Проходим по заказам, отъездам, плану дня, нехватке и команде.
+We lopen door bestellingen, vertrektijden, dagplan, tekorten en team.
+Percorremos encomendas, saídas, plano do dia, faltas e equipa.
+Prejdeme objednávky, odchody, plán dňa, chýbajúci tovar a tím.
+Parcurgem comenzile, plecările, planul zilei, lipsurile și echipa.
+Végigmegyünk a rendeléseken, az indulásokon, a napi terven, a hiányokon és a csapaton.
+
+Na końcu pytania
+Finally, your questions
+Zum Schluss Ihre Fragen
+Enfin, vos questions
+Al final, tus preguntas
+Infine le domande
+Nakonec otázky
+Наприкінці запитання
+В конце вопросы
+Tot slot je vragen
+No fim, as perguntas
+Nakoniec otázky
+La final, întrebările
+Végül a kérdések
+
+Odpowiadamy na to, co chcesz wiedzieć, zanim podejmiesz decyzję.
+We answer what you want to know before you decide.
+Wir beantworten, was Sie vor einer Entscheidung wissen möchten.
+Nous répondons à ce que vous voulez savoir avant de décider.
+Respondemos a lo que quieras saber antes de decidir.
+Rispondiamo a ciò che vuoi sapere prima di decidere.
+Odpovíme na to, co chcete vědět, než se rozhodnete.
+Відповідаємо на все, що ви хочете знати до рішення.
+Отвечаем на всё, что вы хотите узнать до принятия решения.
+We beantwoorden wat je wilt weten voordat je beslist.
+Respondemos ao que quiser saber antes de decidir.
+Odpovieme na to, čo chcete vedieť, skôr než sa rozhodnete.
+Răspundem la tot ce vrei să știi înainte să iei o decizie.
+Válaszolunk arra, amit a döntés előtt tudni szeretne.
+
+Pytania przed pokazem
+Questions before the demo
+Fragen vor der Demo
+Questions avant la démo
+Preguntas antes de la demo
+Domande prima della demo
+Otázky před ukázkou
+Запитання перед показом
+Вопросы перед показом
+Vragen vóór de demo
+Perguntas antes da demonstração
+Otázky pred ukážkou
+Întrebări înainte de demo
+Kérdések a bemutató előtt
+
+Nie ma tu Twojego? Zadaj je na pokazie.
+Yours isn’t here? Ask it in the demo.
+Ihre ist nicht dabei? Stellen Sie sie in der Demo.
+La vôtre n’y est pas ? Posez-la pendant la démo.
+¿No está la tuya? Hazla en la demo.
+Manca la tua? Falla durante la demo.
+Vaše tu není? Zeptejte se na ukázce.
+Немає вашого? Поставте його на показі.
+Нет вашего вопроса? Задайте его на показе.
+Staat jouw vraag er niet bij? Stel hem in de demo.
+A sua não está aqui? Faça-a na demonstração.
+Nenašli ste tú svoju? Položte ju na ukážke.
+Nu o găsești pe a ta? Pune-o la demo.
+Nincs itt az Öné? Tegye fel a bemutatón.
+
+Co to jest WMS i czy go potrzebuję?
+What is a WMS and do I need one?
+Was ist ein WMS und brauche ich eins?
+Qu’est-ce qu’un WMS et en ai-je besoin ?
+¿Qué es un WMS y lo necesito?
+Cos’è un WMS e mi serve?
+Co je WMS a potřebuji ho?
+Що таке WMS і чи потрібна вона мені?
+Что такое WMS и нужна ли она мне?
+Wat is een WMS en heb ik er een nodig?
+O que é um WMS e preciso de um?
+Čo je WMS a potrebujem ho?
+Ce este un WMS și am nevoie de el?
+Mi az a WMS, és szükségem van rá?
+
+WMS to program do prowadzenia magazynu. Przydaje się, gdy zamówień, towaru i ludzi jest tyle, że nie da się tego pilnować z pamięci ani w arkuszu.
+A WMS is software for running a warehouse. It helps when there are too many orders, products and people to track from memory or in a spreadsheet.
+Ein WMS ist Software für die Lagerführung. Es hilft, wenn Aufträge, Ware und Team zu viel werden, um alles im Kopf oder in einer Tabelle zu verfolgen.
+Un WMS est un logiciel de gestion d’entrepôt. Il est utile quand il y a trop de commandes, de produits et de personnes pour tout suivre de mémoire ou dans un tableur.
+Un WMS es un programa para gestionar el almacén. Ayuda cuando hay demasiados pedidos, productos y personas para llevarlo de memoria o en una hoja de cálculo.
+Un WMS è un software per gestire il magazzino. Serve quando ordini, merce e persone sono troppi per seguirli a memoria o in un foglio di calcolo.
+WMS je program pro řízení skladu. Hodí se, když je objednávek, zboží a lidí tolik, že to nejde hlídat z paměti ani v tabulce.
+WMS – це програма для керування складом. Вона потрібна, коли замовлень, товару й людей стільки, що за цим не встежити з пам’яті чи в таблиці.
+WMS – это программа для управления складом. Она нужна, когда заказов, товара и людей столько, что за ними не уследить по памяти или в таблице.
+Een WMS is software voor het runnen van een magazijn. Het helpt als er te veel bestellingen, producten en mensen zijn om uit het hoofd of in een spreadsheet bij te houden.
+Um WMS é um programa para gerir um armazém. É útil quando há encomendas, produtos e pessoas a mais para controlar de memória ou numa folha de cálculo.
+WMS je program na riadenie skladu. Hodí sa, keď je objednávok, tovaru a ľudí toľko, že sa to nedá ustrážiť z hlavy ani v tabuľke.
+Un WMS este un program pentru gestionarea depozitului. E util când ai prea multe comenzi, produse și oameni ca să ții evidența din memorie sau într-un tabel.
+A WMS raktárirányító program. Akkor hasznos, ha már túl sok a rendelés, az áru és az ember ahhoz, hogy fejben vagy táblázatban kövesse.
+
+Dla kogo jest panel główny?
+Who is the main dashboard for?
+Für wen ist das Dashboard?
+À qui s’adresse le tableau de bord ?
+¿Para quién es el panel principal?
+Per chi è il pannello principale?
+Pro koho je hlavní panel?
+Для кого головна панель?
+Для кого главная панель?
+Voor wie is het hoofddashboard?
+Para quem é o painel principal?
+Pre koho je hlavný panel?
+Pentru cine este panoul principal?
+Kinek szól a főpanel?
+
+Dla kierownika magazynu i właściciela. Kierownik układa z niego pracę na zmianie, a właściciel sprawdza, jak idzie dzień.
+For the warehouse manager and the owner. The manager plans the shift with it, and the owner checks how the day is going.
+Für Lagerleitung und Inhaber. Die Lagerleitung plant damit die Schicht, die Inhaber sehen, wie der Tag läuft.
+Pour le responsable d’entrepôt et le propriétaire. Le premier organise l’équipe, le second voit comment se passe la journée.
+Para el responsable del almacén y el propietario. El primero organiza el turno y el segundo ve cómo va el día.
+Per il responsabile del magazzino e il titolare. Il primo organizza il turno, il secondo vede come procede la giornata.
+Pro vedoucího skladu a majitele. Vedoucí podle něj řídí směnu a majitel vidí, jak den probíhá.
+Для керівника складу та власника. Керівник планує за нею зміну, а власник бачить, як минає день.
+Для руководителя склада и владельца. Руководитель планирует по ней смену, а владелец смотрит, как идёт день.
+Voor de magazijnmanager en de eigenaar. De manager plant er de dienst mee en de eigenaar kijkt hoe de dag verloopt.
+Para o responsável do armazém e o proprietário. O responsável organiza o turno e o proprietário vê como corre o dia.
+Pre vedúceho skladu a majiteľa. Vedúci podľa neho plánuje zmenu a majiteľ sleduje, ako ide deň.
+Pentru managerul de depozit și proprietar. Managerul organizează tura cu el, iar proprietarul vede cum merge ziua.
+A raktárvezetőnek és a tulajdonosnak. A vezető ez alapján osztja be a műszakot, a tulajdonos pedig látja, hogyan halad a nap.
+
+Skąd wiem, że możemy nie zdążyć na kuriera?
+How do I know we might miss the courier?
+Woher weiß ich, dass wir den Kurier verpassen könnten?
+Comment savoir si nous risquons de manquer le départ ?
+¿Cómo sé que podemos perder la salida?
+Come faccio a sapere se rischiamo di perdere il corriere?
+Jak poznám, že dopravce nemusíme stihnout?
+Як дізнатися, що ми можемо не встигнути до кур’єра?
+Как я узнаю, что мы можем не успеть к курьеру?
+Hoe weet ik dat we de koerier kunnen missen?
+Como sei que podemos não chegar a tempo da transportadora?
+Ako zistím, že kuriéra nemusíme stihnúť?
+De unde știu că riscăm să pierdem curierul?
+Honnan tudom, hogy lekéshetjük a futárt?
+
+Panel odlicza czas do każdego odjazdu. Odjazd, przy którym zostało mało czasu, a paczki nie są gotowe, podświetla się na czerwono.
+The dashboard counts down to every departure. If little time is left and the parcels are not ready, the departure turns red.
+Das Dashboard zählt bis zu jeder Abfahrt. Ist wenig Zeit übrig und sind die Pakete nicht fertig, wird die Abfahrt rot markiert.
+Le tableau décompte le temps avant chaque départ. S’il reste peu de temps et que les colis ne sont pas prêts, le départ passe en rouge.
+El panel cuenta el tiempo hasta cada salida. Si queda poco y los paquetes no están listos, la salida se marca en rojo.
+Il pannello conta il tempo fino a ogni partenza. Se ne resta poco e i pacchi non sono pronti, la partenza diventa rossa.
+Panel odpočítává čas do každého odjezdu. Když zbývá málo času a balíky nejsou hotové, odjezd se zvýrazní červeně.
+Панель відлічує час до кожного від’їзду. Якщо часу мало, а посилки не готові, від’їзд підсвічується червоним.
+Панель отсчитывает время до каждого отъезда. Если времени осталось мало, а посылки не готовы, отъезд выделяется красным.
+Het dashboard telt af tot elk vertrek. Is er weinig tijd over en zijn de pakketten niet klaar, dan kleurt het vertrek rood.
+O painel conta o tempo até cada saída. Se resta pouco tempo e as encomendas não estão prontas, a saída fica a vermelho.
+Panel odpočítava čas do každého odchodu. Keď zostáva málo času a balíky nie sú hotové, odchod sa zvýrazní načerveno.
+Panoul numără timpul până la fiecare plecare. Dacă a rămas puțin timp și coletele nu sunt gata, plecarea apare cu roșu.
+A panel minden indulásig visszaszámol. Ha kevés az idő, és a csomagok nincsenek készen, az indulás pirosra vált.
+
+Co, jeśli system pokazuje towar, a półka jest pusta?
+What if the system shows stock but the shelf is empty?
+Was, wenn das System Ware zeigt, das Fach aber leer ist?
+Et si le système affiche du stock mais que l’emplacement est vide ?
+¿Y si el sistema muestra stock pero el estante está vacío?
+E se il sistema mostra la merce ma lo scaffale è vuoto?
+Co když systém ukazuje zboží, ale police je prázdná?
+Що робити, якщо система показує товар, а полиця порожня?
+Что, если система показывает товар, а полка пустая?
+Wat als het systeem voorraad toont, maar het schap leeg is?
+E se o sistema mostra stock, mas a prateleira está vazia?
+Čo ak systém ukazuje tovar, no polica je prázdna?
+Ce se întâmplă dacă sistemul arată marfă, dar raftul e gol?
+Mi történik, ha a rendszer árut mutat, de a polc üres?
+
+Pracownik z hali zgłasza pustą półkę. Trafia ona na listę braków obok produktów ze stanem zero.
+A worker on the floor reports the empty shelf. It goes on the missing list next to zero-stock products.
+Jemand aus der Halle meldet das leere Fach. Es erscheint in der Fehlliste neben Produkten mit Bestand null.
+Un membre de l’équipe signale l’emplacement vide. Il rejoint la liste des ruptures avec les produits à stock zéro.
+Alguien de la nave avisa del estante vacío. Aparece en la lista de faltas junto a los productos con stock cero.
+Chi lavora in magazzino segnala lo scaffale vuoto. Finisce nell’elenco dei mancanti accanto ai prodotti a scorta zero.
+Pracovník skladu nahlásí prázdnou polici. Objeví se v seznamu chybějícího zboží vedle produktů s nulovým stavem.
+Працівник складу позначає порожню полицю. Вона потрапляє до списку нестач поруч із товарами з нульовим залишком.
+Сотрудник на складе сообщает о пустой полке. Она попадает в список нехватки рядом с товарами с нулевым остатком.
+Een medewerker op de vloer meldt het lege schap. Het komt op de lijst met tekorten, naast producten met voorraad nul.
+Alguém no armazém comunica a prateleira vazia. Ela entra na lista de faltas, ao lado dos produtos com stock zero.
+Zamestnanec z haly prázdnu policu nahlási. Dostane sa do zoznamu chýbajúcich vedľa produktov s nulovým stavom.
+Un angajat din hală raportează raftul gol. Acesta ajunge pe lista de lipsuri, lângă produsele cu stoc zero.
+A raktári dolgozó jelenti az üres polcot. Ez a hiánylistára kerül a nulla készletű termékek mellé.
+
+Czy zobaczę, kto nie ma zadania?
+Will I see who has no task?
+Sehe ich, wer keine Aufgabe hat?
+Verrai-je qui n’a pas de tâche ?
+¿Veré quién no tiene tarea?
+Vedrò chi non ha un compito?
+Uvidím, kdo nemá úkol?
+Чи побачу я, хто не має завдання?
+Увижу ли я, у кого нет задания?
+Zie ik wie geen taak heeft?
+Vou ver quem não tem tarefa?
+Uvidím, kto nemá úlohu?
+Văd cine nu are sarcină?
+Látom majd, kinek nincs feladata?
+
+Tak. Panel pokazuje obecnych i ich zadania: przyjęcie, zbieranie, wózek, pakowanie. Osoby bez zadania są wyróżnione.
+Yes. The dashboard shows who is in and their tasks: receiving, picking, forklift, packing. People without a task are highlighted.
+Ja. Das Dashboard zeigt Anwesende und ihre Aufgaben: Annahme, Picken, Stapler, Packen. Wer keine Aufgabe hat, ist hervorgehoben.
+Oui. Le tableau montre les présents et leurs tâches : réception, préparation, chariot, emballage. Les personnes sans tâche sont mises en évidence.
+Sí. El panel muestra quién está y sus tareas: recepción, preparación, carretilla, empaquetado. Quien no tiene tarea aparece resaltado.
+Sì. Il pannello mostra i presenti e i loro compiti: ricevimento, prelievo, muletto, imballaggio. Chi è senza compito è evidenziato.
+Ano. Panel ukazuje přítomné a jejich úkoly: příjem, vychystávání, vozík, balení. Lidé bez úkolu jsou zvýraznění.
+Так. Панель показує присутніх та їхні завдання: приймання, збирання, навантажувач, пакування. Людей без завдання виділено.
+Да. Панель показывает присутствующих и их задания: приёмка, сборка, погрузчик, упаковка. Люди без задания выделены.
+Ja. Het dashboard toont wie er is en welke taak diegene heeft: ontvangst, picken, heftruck, inpakken. Mensen zonder taak zijn gemarkeerd.
+Sim. O painel mostra quem está e as suas tarefas: receção, recolha, empilhador, embalagem. Quem não tem tarefa aparece destacado.
+Áno. Panel ukazuje prítomných a ich úlohy: príjem, vychystávanie, vozík, balenie. Ľudia bez úlohy sú zvýraznení.
+Da. Panoul arată cine este prezent și ce sarcină are: recepție, cules, stivuitor, ambalare. Oamenii fără sarcină sunt evidențiați.
+Igen. A panel mutatja a jelenlévőket és a feladataikat: átvétel, szedés, targonca, csomagolás. Akinek nincs feladata, azt kiemeli.
+
+Zobacz magazyn na jednym ekranie
+See your warehouse on one screen
+Sehen Sie Ihr Lager auf einem Bildschirm
+Voyez votre entrepôt sur un seul écran
+Mira tu almacén en una pantalla
+Guarda il magazzino in una schermata
+Podívejte se na sklad na jedné obrazovce
+Побачте склад на одному екрані
+Посмотрите на склад на одном экране
+Zie je magazijn op één scherm
+Veja o armazém num só ecrã
+Pozrite si sklad na jednej obrazovke
+Vezi depozitul pe un singur ecran
+Nézze meg raktárát egy képernyőn
+
+Pokażemy Ci panel i odpowiemy na pytania.
+We will show you the dashboard and answer your questions.
+Wir zeigen Ihnen das Dashboard und beantworten Ihre Fragen.
+Nous vous montrons le tableau de bord et répondons à vos questions.
+Te enseñamos el panel y respondemos a tus preguntas.
+Ti mostriamo il pannello e rispondiamo alle domande.
+Ukážeme vám panel a odpovíme na otázky.
+Ми покажемо вам панель і відповімо на запитання.
+Мы покажем вам панель и ответим на вопросы.
+We laten je het dashboard zien en beantwoorden je vragen.
+Mostramos-lhe o painel e respondemos às perguntas.
+Ukážeme vám panel a odpovieme na otázky.
+Îți arătăm panoul și răspundem la întrebări.
+Megmutatjuk a panelt, és válaszolunk a kérdésekre.
+
+System WMS, który pokazuje cały magazyn na jednym ekranie.
+A WMS that shows your whole warehouse on one screen.
+Ein WMS, das Ihr ganzes Lager auf einem Bildschirm zeigt.
+Un WMS qui montre tout l’entrepôt sur un seul écran.
+Un WMS que muestra todo el almacén en una pantalla.
+Un WMS che mostra tutto il magazzino in una schermata.
+Systém WMS, který ukazuje celý sklad na jedné obrazovce.
+Система WMS, що показує весь склад на одному екрані.
+WMS-система, которая показывает весь склад на одном экране.
+Een WMS dat je hele magazijn op één scherm toont.
+Um WMS que mostra todo o armazém num só ecrã.
+Systém WMS, ktorý ukazuje celý sklad na jednej obrazovke.
+Un sistem WMS care arată tot depozitul pe un singur ecran.
+WMS rendszer, amely az egész raktárat egy képernyőn mutatja.
+
+Strona
+Website
+Website
+Site
+Sitio
+Sito
+Web
+Сайт
+Сайт
+Website
+Site
+Stránka
+Site
+Weboldal
+
+Panel
+Dashboard
+Dashboard
+Tableau de bord
+Panel
+Pannello
+Panel
+Панель
+Панель
+Dashboard
+Painel
+Panel
+Panou
+Panel
+
+Języki
+Languages
+Sprachen
+Langues
+Idiomas
+Lingue
+Jazyky
+Мови
+Языки
+Talen
+Idiomas
+Jazyky
+Limbi
+Nyelvek
+
+DPD za 20 min
+DPD in 20 min
+DPD in 20 Min.
+DPD dans 20 min
+DPD en 20 min
+DPD tra 20 min
+DPD za 20 min
+DPD через 20 хв
+DPD через 20 мин
+DPD over 20 min
+DPD em 20 min
+DPD o 20 min
+DPD în 20 min
+DPD 20 perc múlva
+
+9 paczek do spakowania
+9 parcels to pack
+9 Pakete zu packen
+9 colis à emballer
+9 paquetes por hacer
+9 pacchi da imballare
+9 balíků k zabalení
+9 посилок запакувати
+9 посылок упаковать
+9 pakketten in te pakken
+9 encomendas por embalar
+9 balíkov na zabalenie
+9 colete de ambalat
+9 csomag vár csomagolásra
+
+DHL za 48 min
+DHL in 48 min
+DHL in 48 Min.
+DHL dans 48 min
+DHL en 48 min
+DHL tra 48 min
+DHL za 48 min
+DHL через 48 хв
+DHL через 48 мин
+DHL over 48 min
+DHL em 48 min
+DHL o 48 min
+DHL în 48 min
+DHL 48 perc múlva
+
+wszystko spakowane
+everything packed
+alles verpackt
+tout est emballé
+todo empaquetado
+tutto imballato
+vše zabaleno
+усе запаковано
+всё упаковано
+alles ingepakt
+tudo embalado
+všetko zabalené
+totul ambalat
+minden becsomagolva
+
+teraz
+now
+jetzt
+maintenant
+ahora
+adesso
+teď
+зараз
+сейчас
+nu
+agora
+teraz
+acum
+most
+
+1 h
+1 h
+1 Std.
+1 h
+1 h
+1 h
+1 h
+1 год
+1 ч
+1 u
+1 h
+1 h
+1 h
+1 ó
+
+2 h
+2 h
+2 Std.
+2 h
+2 h
+2 h
+2 h
+2 год
+2 ч
+2 u
+2 h
+2 h
+2 h
+2 ó
+
+3 h
+3 h
+3 Std.
+3 h
+3 h
+3 h
+3 h
+3 год
+3 ч
+3 u
+3 h
+3 h
+3 h
+3 ó
+
+Przyjęcie
+Receiving
+Annahme
+Réception
+Recepción
+Ricevimento
+Příjem
+Приймання
+Приёмка
+Ontvangst
+Receção
+Príjem
+Recepție
+Átvétel
+
+Wydanie
+Dispatch
+Ausgang
+Expédition
+Salida
+Uscita
+Výdej
+Видача
+Отгрузка
+Verzending
+Expedição
+Výdaj
+Expediere
+Kiadás
+
+gotowe
+done
+fertig
+fait
+hecho
+fatto
+hotovo
+готово
+готово
+klaar
+feito
+hotové
+gata
+kész
+
+w trakcie
+in progress
+in Arbeit
+en cours
+en curso
+in corso
+probíhá
+у роботі
+в работе
+bezig
+em curso
+prebieha
+în lucru
+folyamatban
+
+zaplanowane
+planned
+geplant
+prévu
+previsto
+previsto
+v plánu
+заплановано
+в плане
+gepland
+previsto
+v pláne
+planificat
+tervezett
+
+0 szt.
+0 pcs
+0 Stk.
+0 pc
+0 uds
+0 pz
+0 ks
+0 шт.
+0 шт.
+0 st.
+0 un.
+0 ks
+0 buc.
+0 db
+
+zgłoszona
+reported
+gemeldet
+signalé
+avisado
+segnalato
+nahlášeno
+позначена
+сообщено
+gemeld
+avisada
+nahlásená
+raportat
+jelentve
+
+Stan zero
+Zero stock
+Bestand null
+Stock zéro
+Stock cero
+Scorta zero
+Nulový stav
+Нульовий залишок
+Нулевой остаток
+Voorraad nul
+Stock zero
+Nulový stav
+Stoc zero
+Nulla készlet
+
+Zgłoszona pusta półka
+Shelf reported empty
+Als leer gemeldetes Fach
+Emplacement signalé vide
+Estante marcado vacío
+Scaffale segnalato vuoto
+Nahlášená prázdná police
+Полиця позначена порожньою
+Сообщили о пустой полке
+Leeg schap gemeld
+Prateleira vazia comunicada
+Nahlásená prázdna polica
+Raft gol raportat
+Üresnek jelentett polc
+
+Zbieranie
+Picking
+Picken
+Préparation
+Preparación
+Prelievo
+Vychystání
+Збирання
+Сборка
+Picken
+Recolha
+Vychystávanie
+Cules
+Szedés
+
+Wózek
+Forklift
+Stapler
+Chariot
+Carretilla
+Muletto
+Vozík
+Навантажувач
+Погрузчик
+Heftruck
+Empilhador
+Vozík
+Stivuitor
+Targonca
+
+Pakowanie
+Packing
+Packen
+Emballage
+Empaquetado
+Imballaggio
+Balení
+Пакування
+Упаковка
+Inpakken
+Embalagem
+Balenie
+Ambalare
+Csomagolás
+
+Bez zadania
+No task
+Ohne Aufgabe
+Sans tâche
+Sin tarea
+Senza compito
+Bez úkolu
+Без завдання
+Без задания
+Zonder taak
+Sem tarefa
+Bez úlohy
+Fără sarcină
+Nincs feladat
+
+Funkcje – VelTik
+Features – VelTik
+Funktionen – VelTik
+Fonctions – VelTik
+Funciones – VelTik
+Funzioni – VelTik
+Funkce – VelTik
+Функції – VelTik
+Функции – VelTik
+Functies – VelTik
+Funções – VelTik
+Funkcie – VelTik
+Funcții – VelTik
+Funkciók – VelTik
+
+Co pokazuje panel VelTik: zamówienia, czas do odjazdu transportu, przyjęcia i wydania, braki oraz zadania pracowników.
+What the VelTik dashboard shows: orders, time until departure, inbound and outbound, missing stock and staff tasks.
+Was das VelTik-Dashboard zeigt: Aufträge, Zeit bis zur Abfahrt, Ein- und Ausgänge, Fehlbestände und Aufgaben des Teams.
+Ce que montre le tableau VelTik : commandes, temps avant le départ, réceptions et expéditions, ruptures et tâches de l’équipe.
+Qué muestra el panel VelTik: pedidos, tiempo hasta la salida, entradas y salidas, faltas y tareas del personal.
+Cosa mostra il pannello VelTik: ordini, tempo alla partenza, entrate e uscite, mancanti e compiti del personale.
+Co ukazuje panel VelTik: objednávky, čas do odjezdu, příjmy a výdeje, chybějící zboží a úkoly zaměstnanců.
+Що показує панель VelTik: замовлення, час до від’їзду, приймання та видачі, нестачі й завдання працівників.
+Что показывает панель VelTik: заказы, время до отъезда транспорта, приёмку и отгрузку, нехватку и задания сотрудников.
+Wat het VelTik-dashboard toont: bestellingen, tijd tot vertrek, ontvangst en verzending, tekorten en taken van medewerkers.
+O que mostra o painel VelTik: encomendas, tempo até à saída, receções e expedições, faltas e tarefas da equipa.
+Čo ukazuje panel VelTik: objednávky, čas do odchodu, príjmy a výdaje, chýbajúci tovar a úlohy zamestnancov.
+Ce arată panoul VelTik: comenzi, timpul până la plecare, recepții și expedieri, lipsuri și sarcinile angajaților.
+Mit mutat a VelTik panel: rendelések, indulásig hátralévő idő, átvételek és kiadások, hiányok és a dolgozók feladatai.
+
+Pięć odpowiedzi bez chodzenia po hali
+Five answers without walking the floor
+Fünf Antworten ohne Gang durch die Halle
+Cinq réponses sans faire le tour de l’entrepôt
+Cinco respuestas sin recorrer la nave
+Cinque risposte senza girare per il magazzino
+Pět odpovědí bez chození po skladu
+П’ять відповідей без обходу складу
+Пять ответов без обхода склада
+Vijf antwoorden zonder een ronde te lopen
+Cinco respostas sem percorrer o armazém
+Päť odpovedí bez chodenia po hale
+Cinci răspunsuri fără drumuri prin hală
+Öt válasz a raktár körbejárása nélkül
+
+To widzi kierownik i właściciel po otwarciu panelu głównego.
+This is what the manager and the owner see when they open the dashboard.
+Das sehen Lagerleitung und Inhaber, wenn sie das Dashboard öffnen.
+Voici ce que voient le responsable et le propriétaire en ouvrant le tableau de bord.
+Esto ven el responsable y el propietario al abrir el panel.
+Ecco cosa vedono il responsabile e il titolare aprendo il pannello.
+Tohle vidí vedoucí a majitel po otevření hlavního panelu.
+Це бачать керівник і власник, коли відкривають головну панель.
+Это видят руководитель и владелец, когда открывают главную панель.
+Dit zien de manager en de eigenaar als ze het hoofddashboard openen.
+É isto que o responsável e o proprietário veem ao abrir o painel principal.
+Toto vidí vedúci a majiteľ po otvorení hlavného panela.
+Asta văd managerul și proprietarul când deschid panoul principal.
+Ezt látja a vezető és a tulajdonos, amikor megnyitja a főpanelt.
+
+Zamówienia do realizacji
+Orders to fulfil
+Offene Aufträge
+Commandes à traiter
+Pedidos por completar
+Ordini da evadere
+Objednávky k vyřízení
+Замовлення до виконання
+Заказы к выполнению
+Te verwerken bestellingen
+Encomendas por preparar
+Objednávky na vybavenie
+Comenzi de pregătit
+Teljesítendő rendelések
+
+Ile czeka na zebranie, ile jest w trakcie, a ile już spakowano. Jedna kreska to jedno zamówienie.
+How many are waiting, in progress and packed. One bar is one order.
+Wie viele warten, in Arbeit und verpackt sind. Ein Strich ist ein Auftrag.
+Combien attendent, sont en cours ou emballées. Une barre, c’est une commande.
+Cuántos esperan, están en curso o empaquetados. Una barra es un pedido.
+Quanti attendono, sono in corso o imballati. Una barra è un ordine.
+Kolik čeká, kolik se zpracovává a kolik je zabaleno. Jedna čárka je jedna objednávka.
+Скільки чекає, скільки в роботі та скільки запаковано. Одна риска – одне замовлення.
+Сколько ждёт сборки, сколько в работе и сколько уже упаковано. Одна чёрточка – один заказ.
+Hoeveel er wachten, bezig zijn en al zijn ingepakt. Eén streepje is één bestelling.
+Quantas esperam recolha, quantas estão em curso e quantas já foram embaladas. Um traço é uma encomenda.
+Koľko čaká na vychystanie, koľko prebieha a koľko je už zabalených. Jedna čiarka je jedna objednávka.
+Câte așteaptă culesul, câte sunt în lucru și câte sunt deja ambalate. O liniuță este o comandă.
+Hány vár szedésre, hány van folyamatban, és hány van már becsomagolva. Egy vonal egy rendelés.
+
+Czas do odjazdu transportu
+Time until departure
+Zeit bis zur Abfahrt
+Temps avant le départ
+Tiempo hasta la salida
+Tempo alla partenza
+Čas do odjezdu
+Час до від’їзду
+Время до отъезда транспорта
+Tijd tot vertrek
+Tempo até à saída
+Čas do odchodu
+Timpul până la plecare
+Indulásig hátralévő idő
+
+Odliczanie do każdego kuriera. Odjazd, z którym możecie nie zdążyć, podświetla się sam.
+A countdown for every courier. A departure you might miss is highlighted automatically.
+Ein Countdown für jeden Kurier. Eine gefährdete Abfahrt wird automatisch hervorgehoben.
+Un compte à rebours par transporteur. Un départ menacé est signalé automatiquement.
+Cuenta atrás para cada transportista. La salida en riesgo se resalta sola.
+Conto alla rovescia per ogni corriere. La partenza a rischio si evidenzia da sola.
+Odpočet pro každého dopravce. Odjezd, který nemusíte stihnout, se zvýrazní sám.
+Відлік до кожного кур’єра. Від’їзд, на який можна не встигнути, виділяється сам.
+Обратный отсчёт для каждого курьера. Отъезд, к которому можно не успеть, выделяется сам.
+Aftellen voor elke koerier. Een vertrek dat je dreigt te missen, wordt vanzelf gemarkeerd.
+Contagem para cada transportadora. A saída a que podem não chegar a tempo destaca-se sozinha.
+Odpočet pre každého kuriéra. Odchod, ktorý nemusíte stihnúť, sa zvýrazní sám.
+Numărătoare inversă pentru fiecare curier. Plecarea pe care riști să o pierzi se evidențiază singură.
+Visszaszámlálás minden futárhoz. A lekéshető indulás magától kiemelődik.
+
+Przyjęcia i wydania na dzisiaj
+Today’s inbound and outbound
+Ein- und Ausgänge heute
+Réceptions et expéditions du jour
+Entradas y salidas de hoy
+Entrate e uscite di oggi
+Dnešní příjmy a výdeje
+Приймання та видачі на сьогодні
+Приёмка и отгрузка на сегодня
+Ontvangst en verzending van vandaag
+Receções e expedições de hoje
+Dnešné príjmy a výdaje
+Recepții și expedieri azi
+Mai átvételek és kiadások
+
+Co dziś przyjeżdża, co wyjeżdża i co jest już zrobione.
+What arrives today, what leaves and what is already done.
+Was heute kommt, was geht und was schon erledigt ist.
+Ce qui arrive, ce qui part et ce qui est déjà fait.
+Qué llega hoy, qué sale y qué está ya hecho.
+Cosa arriva oggi, cosa parte e cosa è già fatto.
+Co dnes přijíždí, co odjíždí a co je hotovo.
+Що сьогодні приїжджає, що від’їжджає і що вже зроблено.
+Что сегодня приезжает, что уезжает и что уже сделано.
+Wat vandaag binnenkomt, wat weggaat en wat al klaar is.
+O que chega hoje, o que sai e o que já está feito.
+Čo dnes prichádza, čo odchádza a čo je už hotové.
+Ce vine azi, ce pleacă și ce e deja gata.
+Mi érkezik ma, mi megy ki, és mi van már kész.
+
+Produkty, których brakuje
+Missing products
+Fehlende Produkte
+Produits manquants
+Productos que faltan
+Prodotti mancanti
+Chybějící produkty
+Товари, яких бракує
+Товары, которых не хватает
+Producten die ontbreken
+Produtos em falta
+Produkty, ktoré chýbajú
+Produse care lipsesc
+Hiányzó termékek
+
+Stan zero w systemie oraz półki, które ktoś z hali zgłosił jako puste.
+Zero stock in the system and shelves reported empty from the floor.
+Bestand null im System und Fächer, die aus der Halle als leer gemeldet wurden.
+Stock zéro dans le système et emplacements signalés vides par l’équipe.
+Stock cero en el sistema y estantes que la nave marcó como vacíos.
+Scorta zero nel sistema e scaffali segnalati vuoti dal magazzino.
+Nulový stav v systému a police nahlášené jako prázdné.
+Нульовий залишок у системі та полиці, позначені на складі порожніми.
+Нулевой остаток в системе и полки, о которых со склада сообщили, что они пустые.
+Voorraad nul in het systeem en schappen die iemand op de vloer als leeg heeft gemeld.
+Stock zero no sistema e prateleiras que alguém no armazém indicou como vazias.
+Nulový stav v systéme a police, ktoré niekto z haly nahlásil ako prázdne.
+Stoc zero în sistem și rafturi pe care cineva din hală le-a raportat goale.
+Nulla készlet a rendszerben és polcok, amelyeket valaki a raktárból üresnek jelentett.
+
+Pracownicy i ich zadania
+Staff and their tasks
+Team und Aufgaben
+L’équipe et ses tâches
+El equipo y sus tareas
+Il personale e i suoi compiti
+Zaměstnanci a jejich úkoly
+Працівники та їхні завдання
+Сотрудники и их задания
+Medewerkers en hun taken
+A equipa e as suas tarefas
+Zamestnanci a ich úlohy
+Angajații și sarcinile lor
+Dolgozók és feladataik
+
+Kto jest na zmianie i co teraz robi. Osobę bez zadania widać od razu.
+Who is on shift and what they are doing. Anyone without a task stands out.
+Wer in der Schicht ist und was gerade getan wird. Wer keine Aufgabe hat, fällt sofort auf.
+Qui est en poste et ce que chacun fait. Une personne sans tâche se voit tout de suite.
+Quién está de turno y qué hace. Quien no tiene tarea se ve al instante.
+Chi è in turno e cosa sta facendo. Chi è senza compito si vede subito.
+Kdo je na směně a co právě dělá. Člověka bez úkolu vidíte hned.
+Хто на зміні та що зараз робить. Людину без завдання видно одразу.
+Кто на смене и что сейчас делает. Человека без задания видно сразу.
+Wie dienst heeft en wat diegene nu doet. Iemand zonder taak zie je meteen.
+Quem está no turno e o que faz agora. Quem está sem tarefa vê-se logo.
+Kto je na zmene a čo práve robí. Človeka bez úlohy vidno hneď.
+Cine e în tură și ce face acum. Cine nu are sarcină se vede imediat.
+Ki van műszakban, és mit csinál most. Akinek nincs feladata, azonnal látszik.
+
+Pomiń
+Skip
+Überspringen
+Passer
+Saltar
+Salta
+Přeskočit
+Пропустити
+Пропустить
+Overslaan
+Saltar
+Preskočiť
+Sari peste
+Kihagyás
+
+Lista funkcji
+Feature list
+Funktionsliste
+Liste des fonctions
+Lista de funciones
+Elenco delle funzioni
+Seznam funkcí
+Список функцій
+Список функций
+Lijst met functies
+Lista de funções
+Zoznam funkcií
+Lista funcțiilor
+Funkciók listája

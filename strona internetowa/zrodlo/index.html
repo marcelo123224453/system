@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VelTik – system WMS do prowadzenia magazynu</title>
+<meta name="description" content="VelTik to system WMS. Jeden panel pokazuje zamówienia, czas do odjazdu kuriera, dostawy, braki towaru i to, co robią pracownicy.">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(/[?&]ruch\b/.test(location.search))document.documentElement.classList.add('ruch');
+// intro raz na sesje, tylko przy wejsciu z zewnatrz; w podgladzie ?ruch takze po kazdym odswiezeniu
+(function(h,n){var p=h.classList.contains('ruch'),b=0;try{b=sessionStorage.intro;sessionStorage.intro=1}catch(e){}if(!location.hash&&(p?(n&&n.type=='reload')||document.referrer.indexOf(location.origin)!=0:!b&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&document.referrer.indexOf(location.origin)!=0)){h.classList.add('intro');setTimeout(function(){h.classList.remove('intro')},6000)}})(document.documentElement,performance.getEntriesByType('navigation')[0])</script>
+<link rel="stylesheet" href="style.css?v=@">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+{{top}}
+
+<main id="main">
+<section class="hero" id="top">
+  <button class="pomin" type="button">Pomiń</button>
+  <i class="skan" aria-hidden="true"></i>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">System WMS dla magazynów</p>
+      <h1>Cały magazyn <em>na jednym ekranie</em></h1>
+      <p class="lead">VelTik pokazuje kierownikowi i właścicielowi, co dzieje się w magazynie teraz: ile zamówień czeka, kiedy odjeżdża kurier, czego brakuje i kto czym się zajmuje.</p>
+      <div class="cta-row">
+        <a class="btn big" href="#pokaz">Umów pokaz</a>
+        <a class="btn big ghost" href="#panel">Zobacz panel</a>
+      </div>
+      <p class="micro">Na pokazie przejdziemy przez panel i odpowiemy na pytania.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Zamówienia, dostawy i pracownicy w jednym miejscu</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Czas do odjazdu kuriera liczony na żywo</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Brakujące towary widać, zanim zatrzymają wysyłkę</li>
+      </ul>
+    </div>
+
+    <div class="mock-wrap"><figure class="mock" id="panel" aria-label="Przykładowy widok panelu VelTik">
+      <div class="mock-bar"><i></i><i></i><i></i><span>VelTik · Panel główny</span></div>
+      <div class="mock-body">
+        <div class="kpis">
+          <div class="kpi"><small><i class="c1"></i>Do zebrania</small><b>24</b></div>
+          <div class="kpi"><small><i class="c2"></i>W trakcie</small><b>11</b></div>
+          <div class="kpi"><small><i class="c3"></i>Spakowane</small><b>38</b></div>
+        </div>
+        <div class="prog" aria-hidden="true"><i class="c1" style="flex:24"></i><i class="c2" style="flex:11"></i><i class="c3" style="flex:38"></i></div>
+        <div class="kur">
+          <div class="kur-h"><span>Kurier</span><span>Odjazd za</span></div>
+          <ul>
+            <li class="k3"><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h9v8H2zM11 8h3.6L18 11v2h-7z"/><circle cx="6" cy="14.5" r="1.6"/><circle cx="14" cy="14.5" r="1.6"/></svg>DPD</b><span class="pill bad" data-bylo="20 min">opóźniony</span></li>
+            <li class="k2"><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h9v8H2zM11 8h3.6L18 11v2h-7z"/><circle cx="6" cy="14.5" r="1.6"/><circle cx="14" cy="14.5" r="1.6"/></svg>DHL</b><span class="pill warn">48 min</span></li>
+            <li class="k1"><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h9v8H2zM11 8h3.6L18 11v2h-7z"/><circle cx="6" cy="14.5" r="1.6"/><circle cx="14" cy="14.5" r="1.6"/></svg>InPost</b><span class="pill ok">2 h 10 min</span></li>
+          </ul>
+        </div>
+        <p class="note">Dane na ilustracji są przykładowe.</p>
+      </div>
+    </figure>
+      <div class="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2 21 19.5H3z"/><path d="M12 10v4.2M12 16.9v.1"/></svg><p><b>Uwaga, DPD przyjedzie z opóźnieniem</b><span>Nowy odjazd około 16:40</span></p></div>
+    </div>
+  </div>
+  <div class="firmy">
+    <h2>Firmy, z którymi współpracujemy</h2>
+    <div class="tor"><ul>
+      <li><img src="loga/pas/amazon.webp" alt="Amazon" width="72" height="22"></li>
+      <li><img src="loga/pas/allegro.webp" alt="Allegro" width="66" height="22"></li>
+      <li><img src="loga/pas/shopify.webp" alt="Shopify" width="76" height="22"></li>
+      <li><img src="loga/pas/ebay.webp" alt="eBay" width="56" height="22"></li>
+      <li><img src="loga/pas/etsy.webp" alt="Etsy" width="46" height="22"></li>
+      <li><img src="loga/pas/aliexpress.webp" alt="AliExpress" width="94" height="22"></li>
+      <li><img src="loga/pas/woocommerce.webp" alt="WooCommerce" width="108" height="22"></li>
+      <li><img src="loga/pas/temu.webp" alt="Temu" width="92" height="22"></li>
+      <li><img src="loga/pas/olx.webp" alt="OLX" width="39" height="22"></li>
+      <li><img src="loga/pas/empik.webp" alt="Empik" width="62" height="22"></li>
+      <li><img src="loga/pas/zalando.webp" alt="Zalando" width="118" height="22"></li>
+      <li><img src="loga/pas/kaufland.webp" alt="Kaufland" width="32" height="32"></li>
+      <li><img src="loga/pas/tiktok.webp" alt="TikTok" width="75" height="22"></li>
+    </ul></div>
+    <div class="tor"><ul>
+      <li><img src="loga/pas/inpost.webp" alt="InPost" width="54" height="32"></li>
+      <li><img src="loga/pas/dpd.webp" alt="DPD" width="53" height="22"></li>
+      <li><img src="loga/pas/dhl.webp" alt="DHL" width="152" height="22"></li>
+      <li><img src="loga/pas/ups.webp" alt="UPS" width="27" height="32"></li>
+      <li><img src="loga/pas/fedex.webp" alt="FedEx" width="81" height="22"></li>
+      <li><img src="loga/pas/gls.webp" alt="GLS" width="63" height="22"></li>
+      <li><img src="loga/pas/poczta-polska.webp" alt="Poczta Polska" width="139" height="22"></li>
+      <li><img src="loga/pas/orlen-paczka.webp" alt="ORLEN Paczka" width="32" height="32"></li>
+    </ul></div>
+  </div>
+</section>
+
+{{sekcje}}
+</main>
+
+{{stopka}}
+
+<script src="app.js?v=@"></script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VelTik – logiciel WMS pour gérer un entrepôt</title>
+<meta name="description" content="VelTik est un WMS. Un seul tableau de bord montre les commandes, le temps avant le départ, les livraisons, les ruptures et les tâches de l’équipe.">
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(/[?&]ruch\b/.test(location.search))document.documentElement.classList.add('ruch');
+// intro raz na sesje, tylko przy wejsciu z zewnatrz; w podgladzie ?ruch takze po kazdym odswiezeniu
+(function(h,n){var p=h.classList.contains('ruch'),b=0;try{b=sessionStorage.intro;sessionStorage.intro=1}catch(e){}if(!location.hash&&(p?(n&&n.type=='reload')||document.referrer.indexOf(location.origin)!=0:!b&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&document.referrer.indexOf(location.origin)!=0)){h.classList.add('intro');setTimeout(function(){h.classList.remove('intro')},6000)}})(document.documentElement,performance.getEntriesByType('navigation')[0])</script>
+<link rel="stylesheet" href="../style.css?v=895376">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="VelTik, page d’accueil"><span class="mark" aria-hidden="true"></span>VelTik</a>
+    <nav id="nav" aria-label="Principale">
+      <a href="index.html" aria-current="page">Accueil</a>
+      <div class="rozw"><a href="funkcje.html">Fonctions</a><button class="strz" type="button" aria-label="Liste des fonctions" aria-expanded="false" aria-controls="lista"></button>
+        <ul id="lista">
+          <li style="--i:0"><a href="funkcje.html#zamowienia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span><b>Commandes</b><small>Commandes à traiter</small></span></a></li>
+          <li style="--i:1"><a href="funkcje.html#odjazdy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M9.500 2.500h5"/></svg><span><b>Départs</b><small>Temps avant le départ</small></span></a></li>
+          <li style="--i:2"><a href="funkcje.html#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 8l4-4 4 4M16 20V5M12 16l4 4 4-4"/></svg><span><b>Plan du jour</b><small>Réceptions et expéditions du jour</small></span></a></li>
+          <li style="--i:3"><a href="funkcje.html#braki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M20 3v18M4 10h16M4 18h16M7 10V6h4v4"/></svg><span><b>Ruptures</b><small>Produits manquants</small></span></a></li>
+          <li style="--i:4"><a href="funkcje.html#zespol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-4.500 3.200-6 6.500-6s5.900 1.500 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .7 3.200 2.400 3.500 5.500"/></svg><span><b>Équipe</b><small>L’équipe et ses tâches</small></span></a></li>
+        </ul></div>
+      <a href="index.html#integracje">Intégrations</a><a href="index.html#pytania">Questions</a>
+    </nav>
+    <div class="bar-cta">
+      <details class="jez"><summary aria-label="Choisir la langue"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.500"/><path d="M2.500 10h15M10 2.500c5 4.600 5 10.400 0 15M10 2.500c-5 4.600-5 10.400 0 15"/></svg>FR</summary><ul><li><a lang="pl" hreflang="pl" href="../index.html">Polski</a></li><li><a lang="en" hreflang="en" href="../en/index.html">English</a></li><li><a lang="de" hreflang="de" href="../de/index.html">Deutsch</a></li><li><a lang="fr" hreflang="fr" href="../fr/index.html" aria-current=true>Français</a></li><li><a lang="es" hreflang="es" href="../es/index.html">Español</a></li><li><a lang="it" hreflang="it" href="../it/index.html">Italiano</a></li><li><a lang="cs" hreflang="cs" href="../cs/index.html">Čeština</a></li><li><a lang="uk" hreflang="uk" href="../uk/index.html">Українська</a></li><li><a lang="ru" hreflang="ru" href="../ru/index.html">Русский</a></li><li><a lang="nl" hreflang="nl" href="../nl/index.html">Nederlands</a></li><li><a lang="pt" hreflang="pt" href="../pt/index.html">Português</a></li><li><a lang="sk" hreflang="sk" href="../sk/index.html">Slovenčina</a></li><li><a lang="ro" hreflang="ro" href="../ro/index.html">Română</a></li><li><a lang="hu" hreflang="hu" href="../hu/index.html">Magyar</a></li></ul></details>
+      <a class="btn ghost" href="#top">Connexion</a>
+      <a class="btn" href="index.html#pokaz">Réserver une démo</a>
+    </div>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <button class="pomin" type="button">Passer</button>
+  <i class="skan" aria-hidden="true"></i>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">WMS pour entrepôts</p>
+      <h1>Tout l’entrepôt <em>sur un seul écran</em></h1>
+      <p class="lead">VelTik montre au responsable et au propriétaire ce qui se passe dans l’entrepôt : combien de commandes attendent, quand part le transporteur, ce qui manque et qui fait quoi.</p>
+      <div class="cta-row">
+        <a class="btn big" href="#pokaz">Réserver une démo</a>
+        <a class="btn big ghost" href="#panel">Voir le tableau de bord</a>
+      </div>
+      <p class="micro">Pendant la démo, nous parcourons le tableau de bord et répondons aux questions.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Commandes, livraisons et équipe au même endroit</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Compte à rebours en direct avant le départ</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Les ruptures se voient avant de bloquer une expédition</li>
+      </ul>
+    </div>
+
+    <div class="mock-wrap"><figure class="mock" id="panel" aria-label="Exemple de tableau de bord VelTik">
+      <div class="mock-bar"><i></i><i></i><i></i><span>VelTik · Tableau de bord</span></div>
+      <div class="mock-body">
+        <div class="kpis">
+          <div class="kpi"><small><i class="c1"></i>À préparer</small><b>24</b></div>
+          <div class="kpi"><small><i class="c2"></i>En cours</small><b>11</b></div>
+          <div class="kpi"><small><i class="c3"></i>Emballées</small><b>38</b></div>
+        </div>
+        <div class="prog" aria-hidden="true"><i class="c1" style="flex:24"></i><i class="c2" style="flex:11"></i><i class="c3" style="flex:38"></i></div>
+        <div class="kur">
+          <div class="kur-h"><span>Transporteur</span><span>Départ dans</span></div>
+          <ul>
+            <li class="k3"><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h9v8H2zM11 8h3.6L18 11v2h-7z"/><circle cx="6" cy="14.5" r="1.6"/><circle cx="14" cy="14.5" r="1.6"/></svg>DPD</b><span class="pill bad" data-bylo="20 min">en retard</span></li>
+            <li class="k2"><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h9v8H2zM11 8h3.6L18 11v2h-7z"/><circle cx="6" cy="14.5" r="1.6"/><circle cx="14" cy="14.5" r="1.6"/></svg>DHL</b><span class="pill warn">48 min</span></li>
+            <li class="k1"><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h9v8H2zM11 8h3.6L18 11v2h-7z"/><circle cx="6" cy="14.5" r="1.6"/><circle cx="14" cy="14.5" r="1.6"/></svg>InPost</b><span class="pill ok">2 h 10 min</span></li>
+          </ul>
+        </div>
+        <p class="note">Les données affichées sont des exemples.</p>
+      </div>
+    </figure>
+      <div class="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2 21 19.5H3z"/><path d="M12 10v4.2M12 16.9v.1"/></svg><p><b>Attention, DPD arrivera en retard</b><span>Nouveau départ vers 16 h 40</span></p></div>
+    </div>
+  </div>
+  <div class="firmy">
+    <h2>Les entreprises avec lesquelles nous travaillons</h2>
+    <div class="tor"><ul>
+      <li><img src="../loga/pas/amazon.webp" alt="Amazon" width="72" height="22"></li>
+      <li><img src="../loga/pas/allegro.webp" alt="Allegro" width="66" height="22"></li>
+      <li><img src="../loga/pas/shopify.webp" alt="Shopify" width="76" height="22"></li>
+      <li><img src="../loga/pas/ebay.webp" alt="eBay" width="56" height="22"></li>
+      <li><img src="../loga/pas/etsy.webp" alt="Etsy" width="46" height="22"></li>
+      <li><img src="../loga/pas/aliexpress.webp" alt="AliExpress" width="94" height="22"></li>
+      <li><img src="../loga/pas/woocommerce.webp" alt="WooCommerce" width="108" height="22"></li>
+      <li><img src="../loga/pas/temu.webp" alt="Temu" width="92" height="22"></li>
+      <li><img src="../loga/pas/olx.webp" alt="OLX" width="39" height="22"></li>
+      <li><img src="../loga/pas/empik.webp" alt="Empik" width="62" height="22"></li>
+      <li><img src="../loga/pas/zalando.webp" alt="Zalando" width="118" height="22"></li>
+      <li><img src="../loga/pas/kaufland.webp" alt="Kaufland" width="32" height="32"></li>
+      <li><img src="../loga/pas/tiktok.webp" alt="TikTok" width="75" height="22"></li>
+    </ul></div>
+    <div class="tor"><ul>
+      <li><img src="../loga/pas/inpost.webp" alt="InPost" width="54" height="32"></li>
+      <li><img src="../loga/pas/dpd.webp" alt="DPD" width="53" height="22"></li>
+      <li><img src="../loga/pas/dhl.webp" alt="DHL" width="152" height="22"></li>
+      <li><img src="../loga/pas/ups.webp" alt="UPS" width="27" height="32"></li>
+      <li><img src="../loga/pas/fedex.webp" alt="FedEx" width="81" height="22"></li>
+      <li><img src="../loga/pas/gls.webp" alt="GLS" width="63" height="22"></li>
+      <li><img src="../loga/pas/poczta-polska.webp" alt="Poczta Polska" width="139" height="22"></li>
+      <li><img src="../loga/pas/orlen-paczka.webp" alt="ORLEN Paczka" width="32" height="32"></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sek tura" id="panel-glowny">
+  <div class="wrap">
+    <h2>Ouvrez le tableau de bord au lieu de faire le tour</h2>
+    <p class="lead">Cinq questions qu’un responsable pose chaque jour. Choisissez-en une et voyez la réponse.</p>
+    <div class="zakl" role="tablist" aria-label="Parties du tableau de bord">
+      <button role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg>Commandes</button>
+      <button role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M9.500 2.500h5"/></svg>Départs</button>
+      <button role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 8l4-4 4 4M16 20V5M12 16l4 4 4-4"/></svg>Plan du jour</button>
+      <button role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M20 3v18M4 10h16M4 18h16M7 10V6h4v4"/></svg>Ruptures</button>
+      <button role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-4.500 3.200-6 6.500-6s5.900 1.500 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .7 3.200 2.400 3.500 5.500"/></svg>Équipe</button>
+    </div>
+    <div class="pan" role="tabpanel">
+      <div class="opis"><h3>Commandes</h3><p>Vous voyez combien de commandes attendent, combien sont en cours et combien sont emballées.</p>
+        <dl><dt>Aujourd’hui</dt><dd>Pour savoir ce qu’il reste, il faut demander aux gens ou compter des feuilles.</dd><dt class="v">Avec VelTik</dt><dd>Trois chiffres en haut du tableau disent ce qu’il reste à faire aujourd’hui.</dd></dl>
+        <a class="btn ghost" href="funkcje.html#zamowienia">En savoir plus sur les commandes</a></div>
+      <div class="karta okno"><div class="mock-bar"><i></i><i></i><i></i><span>VelTik · Commandes</span></div><div class="sr"><ul class="paski">
+          <li style="--n:24;--i:0"><span>À préparer</span><b>24</b><i class="c1"></i></li>
+          <li style="--n:11;--i:1"><span>En cours</span><b>11</b><i class="c2"></i></li>
+          <li style="--n:38;--i:2"><span>Emballé</span><b>38</b><i class="c3"></i></li>
+        </ul></div></div>
+    </div>
+    <div class="pan" role="tabpanel">
+      <div class="opis"><h3>Départs</h3><p>Le tableau décompte le temps avant chaque départ et signale ceux que vous risquez de manquer.</p>
+        <dl><dt>Aujourd’hui</dt><dd>Vous apprenez le retard quand le chauffeur est déjà au quai.</dd><dt class="v">Avec VelTik</dt><dd>Un départ menacé se voit plus tôt, quand on peut encore renforcer l’emballage.</dd></dl>
+        <a class="btn ghost" href="funkcje.html#odjazdy">En savoir plus sur les départs</a></div>
+      <div class="karta okno"><div class="mock-bar"><i></i><i></i><i></i><span>VelTik · Départs</span></div><div class="sr"><div class="os">
+          <div class="zn zly" style="--x:11%;--i:2"><b>DPD dans 20 min</b><span>9 colis à emballer</span></div>
+          <div class="zn dol" style="--x:27%;--i:1"><b>DHL dans 48 min</b><span>tout est emballé</span></div>
+          <div class="zn" style="--x:72%;--i:0"><b>InPost</b><span>2 h 10 min</span></div>
+          <div class="skala" aria-hidden="true"><span>maintenant</span><span>1 h</span><span>2 h</span><span>3 h</span></div>
+        </div></div></div>
+    </div>
+    <div class="pan" role="tabpanel">
+      <div class="opis"><h3>Plan du jour</h3><p>Les réceptions et expéditions du jour : ce qui arrive, ce qui part et ce qui est déjà fait.</p>
+        <dl><dt>Aujourd’hui</dt><dd>Le plan est dans des mails, des appels et la tête de quelqu’un.</dd><dt class="v">Avec VelTik</dt><dd>Un seul plan du jour, avec l’état actuel de chaque ligne.</dd></dl>
+        <a class="btn ghost" href="funkcje.html#plan">En savoir plus sur le plan du jour</a></div>
+      <div class="karta okno"><div class="mock-bar"><i></i><i></i><i></i><span>VelTik · Plan du jour</span></div><div class="sr"><ul class="plan">
+          <li class="juz" style="--i:0"><time>08:30</time><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.500 9l4.500 4.500L14.500 9M4 17h12"/></svg><span>Réception</span><small>fait</small></li>
+          <li class="juz" style="--i:1"><time>11:00</time><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13.500V3.500M5.500 8 10 3.500 14.500 8M4 17h12"/></svg><span>Expédition</span><small>fait</small></li>
+          <li class="teraz" style="--i:2"><time>13:15</time><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.500 9l4.500 4.500L14.500 9M4 17h12"/></svg><span>Réception</span><small>en cours</small></li>
+          <li class="" style="--i:3"><time>16:40</time><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13.500V3.500M5.500 8 10 3.500 14.500 8M4 17h12"/></svg><span>Expédition</span><small>prévu</small></li>
+        </ul></div></div>
+    </div>
+    <div class="pan" role="tabpanel">
+      <div class="opis"><h3>Ruptures</h3><p>Les produits à stock zéro et les emplacements signalés vides par l’équipe.</p>
+        <dl><dt>Aujourd’hui</dt><dd>Le système affiche du stock, mais l’emplacement est vide. On le découvre à la préparation.</dd><dt class="v">Avec VelTik</dt><dd>Le signalement arrive dans le tableau, vous voyez le manque avant la préparation suivante.</dd></dl>
+        <a class="btn ghost" href="funkcje.html#braki">En savoir plus sur les ruptures</a></div>
+      <div class="karta okno"><div class="mock-bar"><i></i><i></i><i></i><span>VelTik · Ruptures</span></div><div class="sr"><div class="regal" aria-hidden="true"><i class="" style="--i:0"></i><i class="" style="--i:1"></i><i class="" style="--i:2"></i><i class="zero" style="--i:3"><b>0 pc</b></i><i class="" style="--i:4"></i><i class="" style="--i:5"></i><i class="" style="--i:6"></i><i class="" style="--i:7"></i><i class="pusta" style="--i:8"><b>signalé</b></i><i class="" style="--i:9"></i><i class="" style="--i:10"></i></div>
+        <ul class="leg"><li class="zero">Stock zéro</li><li class="pusta">Emplacement signalé vide</li></ul></div></div>
+    </div>
+    <div class="pan" role="tabpanel">
+      <div class="opis"><h3>Équipe</h3><p>Qui est présent et à quel poste : réception, préparation, chariot ou emballage.</p>
+        <dl><dt>Aujourd’hui</dt><dd>Certains sont débordés pendant qu’une autre personne attend une tâche et nul ne le sait.</dd><dt class="v">Avec VelTik</dt><dd>Une personne sans tâche se voit tout de suite. Vous l’envoyez là où il manque des bras.</dd></dl>
+        <a class="btn ghost" href="funkcje.html#zespol">En savoir plus sur l’équipe</a></div>
+      <div class="karta okno"><div class="mock-bar"><i></i><i></i><i></i><span>VelTik · Équipe</span></div><div class="sr"><ul class="ludzie">
+          <li style="--i:0"><span>Réception</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>2</b></li>
+          <li style="--i:1"><span>Préparation</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>5</b></li>
+          <li style="--i:2"><span>Chariot</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>1</b></li>
+          <li style="--i:3"><span>Emballage</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>3</b></li>
+          <li class="wolny" style="--i:4"><span>Sans tâche</span><em aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.6 3-5 6-5s5.400 1.400 6 5"/></svg></em><b>1</b></li>
+        </ul></div></div>
+    </div>
+    <p class="note">Les données affichées sont des exemples.</p>
+  </div>
+</section>
+
+<section class="sek pory">
+  <div class="wrap">
+    <h2>Un tableau de bord pour toute la journée</h2>
+    <p class="lead">À chaque moment sa priorité. Voyez ce que vous regardez en premier.</p>
+    <div class="zakl male" role="tablist" aria-label="Moment de la journée">
+      <button role="tab">Le matin</button><button role="tab">En journée</button><button role="tab">Avant le départ</button>
+    </div>
+    <div class="pan pora rusz" role="tabpanel" style="--g:210deg;--m:360deg;--go:150deg;--mo:0deg">
+      <div><h3>Avant le début du poste</h3><ul class="ticks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Qui est présent et qui n’a pas encore de tâche</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Quelles réceptions et expéditions sont prévues</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Ce qui manque dans les rayons</li></ul></div>
+      <svg class="zegar" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/><path d="M100 14v10" transform="rotate(0 100 100)"/><path d="M100 14v5" transform="rotate(30 100 100)"/><path d="M100 14v5" transform="rotate(60 100 100)"/><path d="M100 14v10" transform="rotate(90 100 100)"/><path d="M100 14v5" transform="rotate(120 100 100)"/><path d="M100 14v5" transform="rotate(150 100 100)"/><path d="M100 14v10" transform="rotate(180 100 100)"/><path d="M100 14v5" transform="rotate(210 100 100)"/><path d="M100 14v5" transform="rotate(240 100 100)"/><path d="M100 14v10" transform="rotate(270 100 100)"/><path d="M100 14v5" transform="rotate(300 100 100)"/><path d="M100 14v5" transform="rotate(330 100 100)"/><path class="wg" d="M100 100V56"/><path class="wm" d="M100 100V34"/><circle class="sr-z" cx="100" cy="100" r="5"/></svg><b class="godz">07:00</b>
+    </div>
+    <div class="pan pora rusz" role="tabpanel" style="--g:360deg;--m:720deg;--go:210deg;--mo:0deg">
+      <div><h3>Pendant la préparation et l’emballage</h3><ul class="ticks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Combien de commandes attendent et combien sont emballées</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Qui attend la prochaine tâche</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Quels emplacements ont été signalés vides</li></ul></div>
+      <svg class="zegar" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/><path d="M100 14v10" transform="rotate(0 100 100)"/><path d="M100 14v5" transform="rotate(30 100 100)"/><path d="M100 14v5" transform="rotate(60 100 100)"/><path d="M100 14v10" transform="rotate(90 100 100)"/><path d="M100 14v5" transform="rotate(120 100 100)"/><path d="M100 14v5" transform="rotate(150 100 100)"/><path d="M100 14v10" transform="rotate(180 100 100)"/><path d="M100 14v5" transform="rotate(210 100 100)"/><path d="M100 14v5" transform="rotate(240 100 100)"/><path d="M100 14v10" transform="rotate(270 100 100)"/><path d="M100 14v5" transform="rotate(300 100 100)"/><path d="M100 14v5" transform="rotate(330 100 100)"/><path class="wg" d="M100 100V56"/><path class="wm" d="M100 100V34"/><circle class="sr-z" cx="100" cy="100" r="5"/></svg><b class="godz">12:00</b>
+    </div>
+    <div class="pan pora rusz" role="tabpanel" style="--g:490deg;--m:840deg;--go:360deg;--mo:0deg">
+      <div><h3>Quand le transporteur est en route</h3><ul class="ticks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Le temps restant avant chaque départ</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Quels départs sont menacés</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Combien de colis restent à emballer</li></ul></div>
+      <svg class="zegar" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/><path d="M100 14v10" transform="rotate(0 100 100)"/><path d="M100 14v5" transform="rotate(30 100 100)"/><path d="M100 14v5" transform="rotate(60 100 100)"/><path d="M100 14v10" transform="rotate(90 100 100)"/><path d="M100 14v5" transform="rotate(120 100 100)"/><path d="M100 14v5" transform="rotate(150 100 100)"/><path d="M100 14v10" transform="rotate(180 100 100)"/><path d="M100 14v5" transform="rotate(210 100 100)"/><path d="M100 14v5" transform="rotate(240 100 100)"/><path d="M100 14v10" transform="rotate(270 100 100)"/><path d="M100 14v5" transform="rotate(300 100 100)"/><path d="M100 14v5" transform="rotate(330 100 100)"/><path class="wg" d="M100 100V56"/><path class="wm" d="M100 100V34"/><circle class="sr-z" cx="100" cy="100" r="5"/></svg><b class="godz">16:20</b>
+    </div>
+  </div>
+</section>
+
+<section class="sek droga">
+  <div class="wrap">
+    <h2>Du clic « acheter » au départ du transporteur</h2>
+    <p class="lead">Une commande passe par quatre étapes et vous savez toujours où elle en est. Choisissez son origine.</p>
+    <div class="tok rusz">
+      <div class="str" role="group" aria-label="Origine de la commande">
+        <button aria-pressed="true"><img src="../loga/allegro.webp" alt="Allegro" width="99" height="33"></button>
+        <button aria-pressed="false"><img src="../loga/shopify.webp" alt="Shopify" width="107" height="31"></button>
+        <button aria-pressed="false"><img src="../loga/amazon.webp" alt="Amazon" width="105" height="32"></button>
+        <button aria-pressed="false"><img src="../loga/ebay.webp" alt="eBay" width="91" height="36"></button>
+      </div>
+      <svg class="nitki" viewBox="0 0 80 256" preserveAspectRatio="none" aria-hidden="true"><path class="on" d="M0 32C50 32 30 128 80 128" pathLength="1"/><path d="M0 96C50 96 30 128 80 128" pathLength="1"/><path d="M0 160C50 160 30 128 80 128" pathLength="1"/><path d="M0 224C50 224 30 128 80 128" pathLength="1"/></svg>
+      <div class="zlec">
+        <div class="zl-h"><small>Nouvelle commande</small><b data-skad>Allegro</b></div>
+        <i class="zl-p" aria-hidden="true"></i>
+        <ol class="ticks">
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg><b>À préparer</b><span>La commande est dans la file du tableau.</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg><b>En cours</b><span>Quelqu’un prélève les produits en rayon.</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg><b>Emballé</b><span>Le compteur des colis emballés augmente d’un.</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg><b>En attente de départ</b><span>Le tableau décompte jusqu’au transporteur : <em data-dokad>InPost</em></span></li>
+        </ol>
+      </div>
+      <svg class="nitki" viewBox="0 0 80 256" preserveAspectRatio="none" aria-hidden="true"><path class="on" d="M0 128C50 128 30 32 80 32" pathLength="1"/><path d="M0 128C50 128 30 96 80 96" pathLength="1"/><path d="M0 128C50 128 30 160 80 160" pathLength="1"/><path d="M0 128C50 128 30 224 80 224" pathLength="1"/></svg>
+      <ul class="str cel">
+        <li class="on"><img src="../loga/inpost.webp" alt="InPost" width="74" height="44"></li>
+        <li><img src="../loga/dpd.webp" alt="DPD" width="89" height="37"></li>
+        <li><img src="../loga/dhl.webp" alt="DHL" width="152" height="22"></li>
+        <li><img src="../loga/ups.webp" alt="UPS" width="39" height="46"></li>
+      </ul>
+    </div>
+    <div class="pasek-cta">
+      <div><h3>Voyez-le dans le vrai tableau de bord</h3><p>Pendant la démo, nous suivons toutes les étapes dans l’ordre.</p></div>
+      <a class="btn big" href="#pokaz">Réserver une démo</a>
+    </div>
+  </div>
+</section>
+
+<section class="sek zmiana">
+  <div class="wrap">
+    <h2>Aujourd’hui vous cherchez l’information. Avec VelTik, elle est devant vous.</h2>
+    <div class="dwa">
+      <div class="dzis rusz"><h3>Aujourd’hui : chaque réponse ailleurs</h3><ul>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M7 7l6 6M13 7l-6 6"/></svg>Un tableur de stock corrigé à la main</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M7 7l6 6M13 7l-6 6"/></svg>Un appel à l’entrepôt pour savoir ce qu’il reste</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M7 7l6 6M13 7l-6 6"/></svg>Un post-it sur un emplacement vide</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M7 7l6 6M13 7l-6 6"/></svg>Les heures de départ dans la tête du responsable</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M7 7l6 6M13 7l-6 6"/></svg>Un tour pour voir qui fait quoi</li></ul></div>
+      <div class="teraz-v rusz"><h3>Avec VelTik : un seul écran</h3><ul class="ticks">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Les produits à stock zéro sur une seule liste</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Les commandes en trois chiffres</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Les emplacements vides signalés dans le tableau</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>Un compte à rebours pour chaque départ</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="kolo" cx="10" cy="10" r="9"/><circle class="ring" cx="10" cy="10" r="9" pathLength="1"/><path d="M6.2 10.3l2.6 2.6 5-5.4" pathLength="1"/></svg>La liste des présents et de leurs tâches</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek integ" id="integracje">
+  <div class="wrap">
+    <h2>Là où vous vendez, avec qui vous expédiez</h2>
+    <p class="lead">Nous travaillons avec les plateformes de vente et les transporteurs que vous connaissez déjà.</p>
+    <div class="trzy">
+      <div class="grupa rusz"><h3>Places de marché</h3><ul>
+        <li><img src="../loga/allegro.webp" alt="Allegro" width="149" height="50"></li>
+        <li><img src="../loga/amazon.webp" alt="Amazon" width="105" height="32"></li>
+        <li><img src="../loga/ebay.webp" alt="eBay" width="91" height="36"></li>
+        <li><img src="../loga/temu.webp" alt="Temu" width="117" height="28"></li>
+        <li><img src="../loga/empik.webp" alt="Empik" width="96" height="34"></li></ul></div>
+      <div class="grupa rusz"><h3>Boutiques en ligne</h3><ul>
+        <li><img src="../loga/shopify.webp" alt="Shopify" width="160" height="46"></li>
+        <li class="duzy"><img src="../loga/woocommerce.webp" alt="WooCommerce" width="177" height="36"></li></ul></div>
+      <div class="grupa rusz"><h3>Transporteurs</h3><ul>
+        <li><img src="../loga/inpost.webp" alt="InPost" width="111" height="66"></li>
+        <li><img src="../loga/dpd.webp" alt="DPD" width="89" height="37"></li>
+        <li><img src="../loga/dhl.webp" alt="DHL" width="124" height="18"></li>
+        <li><img src="../loga/poczta-polska.webp" alt="Poczta Polska" width="126" height="20"></li>
+        <li><img src="../loga/orlen-paczka.webp" alt="ORLEN Paczka" width="46" height="46"></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek kroki">
+  <div class="wrap">
+    <h2>Comment se passe la démo</h2>
+    <ol class="rusz">
+      <li><h3>D’abord votre entrepôt</h3><p>Vous racontez comment se passe le travail et ce qui prend le plus de temps.</p></li>
+      <li><h3>Puis le tableau de bord</h3><p>Nous parcourons commandes, départs, plan du jour, ruptures et équipe.</p></li>
+      <li><h3>Enfin, vos questions</h3><p>Nous répondons à ce que vous voulez savoir avant de décider.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sek pyt" id="pytania">
+  <div class="wrap">
+    <div><h2>Questions avant la démo</h2><p class="lead">La vôtre n’y est pas ? Posez-la pendant la démo.</p></div>
+    <div>
+      <details name="pyt" open><summary>Qu’est-ce qu’un WMS et en ai-je besoin ?</summary><p>Un WMS est un logiciel de gestion d’entrepôt. Il est utile quand il y a trop de commandes, de produits et de personnes pour tout suivre de mémoire ou dans un tableur.</p></details>
+      <details name="pyt"><summary>À qui s’adresse le tableau de bord ?</summary><p>Pour le responsable d’entrepôt et le propriétaire. Le premier organise l’équipe, le second voit comment se passe la journée.</p></details>
+      <details name="pyt"><summary>Comment savoir si nous risquons de manquer le départ ?</summary><p>Le tableau décompte le temps avant chaque départ. S’il reste peu de temps et que les colis ne sont pas prêts, le départ passe en rouge.</p></details>
+      <details name="pyt"><summary>Et si le système affiche du stock mais que l’emplacement est vide ?</summary><p>Un membre de l’équipe signale l’emplacement vide. Il rejoint la liste des ruptures avec les produits à stock zéro.</p></details>
+      <details name="pyt"><summary>Verrai-je qui n’a pas de tâche ?</summary><p>Oui. Le tableau montre les présents et leurs tâches : réception, préparation, chariot, emballage. Les personnes sans tâche sont mises en évidence.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sek final" id="pokaz">
+  <div class="wrap rusz">
+    <div class="plytki" aria-hidden="true">
+      <span style="--i:0"><small>Emballé</small><b>38</b></span>
+      <span class="zle" style="--i:1"><small>DPD</small><b>20 min</b></span>
+      <span style="--i:2"><small>Préparation</small><b>5</b></span>
+      <span class="zol" style="--i:3"><small>Sans tâche</small><b>1</b></span>
+    </div>
+    <h2>Voyez votre entrepôt sur un seul écran</h2>
+    <p class="lead">Nous vous montrons le tableau de bord et répondons à vos questions.</p>
+    <a class="btn big" href="#pokaz">Réserver une démo</a>
+  </div>
+</section>
+</main>
+
+<footer class="stopka">
+  <div class="wrap">
+    <div class="st-o"><a class="logo" href="index.html" aria-label="VelTik, page d’accueil"><span class="mark" aria-hidden="true"></span>VelTik</a><p>Un WMS qui montre tout l’entrepôt sur un seul écran.</p></div>
+    <nav aria-label="Site"><h2>Site</h2><a href="index.html">Accueil</a><a href="funkcje.html">Fonctions</a><a href="index.html#integracje">Intégrations</a><a href="index.html#pytania">Questions</a></nav>
+    <nav aria-label="Tableau de bord"><h2>Tableau de bord</h2><a href="funkcje.html#zamowienia">Commandes</a><a href="funkcje.html#odjazdy">Départs</a><a href="funkcje.html#plan">Plan du jour</a><a href="funkcje.html#braki">Ruptures</a><a href="funkcje.html#zespol">Équipe</a></nav>
+    <nav class="st-j" aria-label="Langues"><h2>Langues</h2><ul><li><a lang="pl" hreflang="pl" href="../index.html">Polski</a></li><li><a lang="en" hreflang="en" href="../en/index.html">English</a></li><li><a lang="de" hreflang="de" href="../de/index.html">Deutsch</a></li><li><a lang="fr" hreflang="fr" href="../fr/index.html" aria-current=true>Français</a></li><li><a lang="es" hreflang="es" href="../es/index.html">Español</a></li><li><a lang="it" hreflang="it" href="../it/index.html">Italiano</a></li><li><a lang="cs" hreflang="cs" href="../cs/index.html">Čeština</a></li><li><a lang="uk" hreflang="uk" href="../uk/index.html">Українська</a></li><li><a lang="ru" hreflang="ru" href="../ru/index.html">Русский</a></li><li><a lang="nl" hreflang="nl" href="../nl/index.html">Nederlands</a></li><li><a lang="pt" hreflang="pt" href="../pt/index.html">Português</a></li><li><a lang="sk" hreflang="sk" href="../sk/index.html">Slovenčina</a></li><li><a lang="ro" hreflang="ro" href="../ro/index.html">Română</a></li><li><a lang="hu" hreflang="hu" href="../hu/index.html">Magyar</a></li></ul></nav>
+    <p class="st-d">© 2026 VelTik</p>
+  </div>
+</footer>
+
+<script src="../app.js?v=bede5d"></script>
+</body>
+</html>
