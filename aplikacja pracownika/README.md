@@ -5,7 +5,7 @@ Panel (`dashboard.html`) jest dla szefa, apka dla pracowników. Obie działają 
 ## Uruchomienie
 1. `START_WMS.bat` startuje serwer i panel (http://127.0.0.1:4173). Panel musi zostać otwarty, bo to on przelicza stan magazynu.
 2. Apka na komputerze: http://127.0.0.1:4173/pracownik
-3. Apka na telefonie (to samo Wi-Fi): `TELEFON.bat`. Wypisze adres z kodem dostępu. Kod powstaje lokalnie w `wms-phone-code.txt` i nie trafia do repo. Przez ten adres telefon widzi tylko apkę, panelu nie.
+3. Apka na telefonie (to samo Wi-Fi): `TELEFON.bat`. Wypisze adres z kodem dostępu. Kod z komputera właściciela: `vRrH7c3gHZoZ` (działa tylko w jego Wi-Fi, adres http://192.168.8.20:4174/pracownik?kod=vRrH7c3gHZoZ). Na własnym komputerze kod powstaje sam w `wms-phone-code.txt`. Przez ten adres telefon widzi tylko apkę, panelu nie.
 4. iPhone: Safari > Udostępnij > Dodaj do ekranu początkowego.
 
 Sam plik `index.html` otwarty z dysku działa w trybie pokazowym (dane przykładowe).
