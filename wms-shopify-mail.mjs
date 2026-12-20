@@ -16,7 +16,17 @@ const MAX_SYNC_PER_RUN = 25;
 const IMAP_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const SHOPIFY_SENDER_RE = /(@|\.)shopify\.com\b|shopifyemail\.com\b|mailer@shopify\.com/i;
-const SHOPIFY_SUBJECT_RE = /new customer message|nowa wiadomo[sś][cć] od klienta|neue kundennachricht|contact form|formularz kontaktowy|kontaktformular|customer message on/i;
+const SHOPIFY_STRICT_SUBJECT_RE = /nowa\s+wiadomo[sś][cć]\s+od\s+klienta|new\s+customer\s+message|neue\s+kundennachricht|neue\s+nachricht\s+von\s+einem\s+kunden/i;
+const SHOPIFY_FALLBACK_HINT_SUBJECT_RE = /contact\s+form|formularz\s+kontaktowy|kontaktformular|customer\s+message\s+on/i;
+
+// Twarda czarna lista: maile systemowe, sprzedażowe, o zamówieniach, weryfikacji, zmianie adresu, rabatach, rozliczeniach i bezpieczeństwie
+const SYSTEM_BLACKLIST_RE = /zweryfikuj\s+sw[oó]j\s+adres|verify\s+your\s+email|confirm\s+your\s+email|sender_emails\/verify|sender_emails\/cancel_change|z[łl]o[żz]ono\s+[żz][ąa]danie\s+zmiany|email\s+address\s+change\s+request|nowe\s+zam[oó]wienie|new\s+order|\border\s*#|zam[oó]wienie\s*#|sprzeda[żz]|sprzedanych|sprzedano|\brabat|\bdiscount|kod\s+rabatowy|promocj|wyp[łl]at|\bpayout|faktur|\binvoice|\bbilling|rozliczeni|has[łl]o|\bpassword|logowanie|\bsecurity\b|bezpiecze[ńn]stw|\braport|podsumowanie|newsletter|twoje\s+konto\s+shopify|your\s+shopify|staff\s+account|konfiguracj/i;
+
+// Twarde sygnatury maili systemowych Shopify w treści (odrzucane zawsze, niezależnie od tematu)
+const SYSTEM_BODY_HARD_RE = /sender_emails\/verify|sender_emails\/cancel_change|myshopify\.com\/admin\/|zweryfikuj\s+sw[oó]j\s+adres|verify\s+your\s+email|potwierd[źz]\s+ten\s+adres\s+e-?mail|confirm\s+this\s+email\s+address|z[łl]o[żz]ono\s+[żz][ąa]danie\s+zmiany|tw[oó]j\s+adres\s+e-?mail\s+nadawcy\s+shopify\s+zosta[łl]\s+zmieniony|twoje\s+konto\s+shopify|your\s+shopify\s+account|staff\s+account/i;
+
+const NON_CUSTOMER_EMAIL_RE = /(?:^|[.@])shopify\.com$|(?:^|[.@])shopifyemail\.com$|^(?:no[-_.]?reply|do[-_.]?not[-_.]?reply|mailer|notifications?|postmaster|bounces?|automated|system|billing|support|security|admin)@/i;
+const SYSTEM_DISPLAY_NAME_RE = /^(?:shopify|shopify\s+support|shopify\s+billing|shopify\s+payments|klient\s+shopify|mailer|no[-_\s]?reply|do[-_\s]?not[-_\s]?reply|notifications?|pomoc\s+techniczna\s+shopify)$/i;
 
 export function maskEmailAddress(raw) {
   const s = String(raw || '').trim();
@@ -217,7 +227,10 @@ function decodePartBody(rawBody, headers) {
   } else if (enc === 'base64') {
     decoded = decodeBase64Text(rawBody, charset);
   } else {
-    decoded = decodeBytesWithCharset(Buffer.from(String(rawBody || ''), 'binary'), charset);
+    const rawStr = String(rawBody || '');
+    decoded = /[^\u0000-\u00ff]/.test(rawStr)
+      ? rawStr
+      : decodeBytesWithCharset(Buffer.from(rawStr, 'binary'), charset);
   }
 
   if (mime === 'text/html') {
@@ -286,17 +299,51 @@ function matchFieldLine(line) {
   return null;
 }
 
+export function isNonCustomerEmail(rawEmail) {
+  const em = extractEmailAddress(rawEmail).toLowerCase();
+  if (!em || !em.includes('@')) return true;
+  return NON_CUSTOMER_EMAIL_RE.test(em);
+}
+
+function isSystemDisplayName(rawName) {
+  const s = cleanLine(rawName, 120);
+  if (!s) return true;
+  return SYSTEM_DISPLAY_NAME_RE.test(s);
+}
+
+export function isShopifySystemContent({ subject = '', text = '' } = {}) {
+  const subj = decodeMimeWords(subject || '');
+  const body = String(text || '');
+  if (SYSTEM_BLACKLIST_RE.test(subj)) return true;
+  if (body && SYSTEM_BODY_HARD_RE.test(body)) return true;
+  if (body && !SHOPIFY_STRICT_SUBJECT_RE.test(subj) && SYSTEM_BLACKLIST_RE.test(body)) return true;
+  return false;
+}
+
 export function isShopifyContactHeaderMatch(headers, { folder = DEFAULT_FOLDER, subjectFilter = '' } = {}) {
   const from = decodeMimeWords(headers?.from || '');
+  const replyTo = decodeMimeWords(headers?.['reply-to'] || headers?.replyTo || '');
   const subject = decodeMimeWords(headers?.subject || '');
   const filter = String(subjectFilter || '').trim().toLowerCase();
 
+  // Twarda czarna lista: nigdy nie dopasowuj maili systemowych, sprzedażowych, weryfikacyjnych ani rabatowych
+  if (SYSTEM_BLACKLIST_RE.test(subject)) return false;
+
   if (filter) {
-    return subject.toLowerCase().includes(filter) || from.toLowerCase().includes(filter);
+    return subject.toLowerCase().includes(filter);
   }
-  if (SHOPIFY_SENDER_RE.test(from)) return true;
-  if (SHOPIFY_SUBJECT_RE.test(subject)) return true;
-  // Jeśli użytkownik wskazał dedykowaną etykietę/folder (np. "Shopify"), bierzemy maile z tego folderu
+  if (SHOPIFY_STRICT_SUBJECT_RE.test(subject)) return true;
+  if (SHOPIFY_FALLBACK_HINT_SUBJECT_RE.test(subject)) return true;
+
+  // Sam nadawca shopify.com NIE wystarcza: dopuszczamy do pobrania treści tylko gdy Reply-To wskazuje na realnego klienta
+  // (pełny parser dodatkowo sprawdzi pola Email + Body oraz brak czarnej listy)
+  if (SHOPIFY_SENDER_RE.test(from)) {
+    const rtEmail = extractEmailAddress(replyTo);
+    if (rtEmail && !isNonCustomerEmail(rtEmail)) return true;
+    return false;
+  }
+
+  // Jeśli użytkownik wskazał dedykowaną etykietę/folder (np. "Shopify"), weryfikujemy treść w parserze
   if (String(folder || DEFAULT_FOLDER).trim().toUpperCase() !== 'INBOX') return true;
   return false;
 }
@@ -304,23 +351,32 @@ export function isShopifyContactHeaderMatch(headers, { folder = DEFAULT_FOLDER, 
 export function parseShopifyContactEmail(rawRfc822, opts = {}) {
   const parsed = typeof rawRfc822 === 'string' ? parseRawRfc822(rawRfc822) : rawRfc822;
   const folder = opts.folder || DEFAULT_FOLDER;
-  const subjectFilter = opts.subjectFilter || '';
+  const subjectFilter = String(opts.subjectFilter || '').trim();
+  const filterLower = subjectFilter.toLowerCase();
 
-  const headerMatched = isShopifyContactHeaderMatch(
-    { from: parsed.from, subject: parsed.subject },
-    { folder, subjectFilter }
-  );
+  const rawSubject = cleanLine(parsed.subject || '', 160);
+  const rawText = String(parsed.text || '').trim();
 
-  const lines = String(parsed.text || '').replace(/\r\n/g, '\n').split('\n');
+  // 1. Twarda czarna lista (temat + twarde sygnatury w treści)
+  if (SYSTEM_BLACKLIST_RE.test(rawSubject)) return null;
+  if (SYSTEM_BODY_HARD_RE.test(rawText)) return null;
+
+  const strictSubjectMatch =
+    SHOPIFY_STRICT_SUBJECT_RE.test(rawSubject) ||
+    (Boolean(filterLower) && rawSubject.toLowerCase().includes(filterLower));
+
+  // Jeśli temat nie jest ścisłym tematem formularza kontaktowego Shopify,
+  // odrzucamy także maile zawierające frazy z czarnej listy w treści
+  if (!strictSubjectMatch && SYSTEM_BLACKLIST_RE.test(rawText)) return null;
+
+  const lines = rawText.replace(/\r\n/g, '\n').split('\n');
   const fields = { country: '', name: '', email: '', phone: '', orderId: '', body: '' };
   let activeKey = null;
-  let matchedFieldCount = 0;
 
   for (let i = 0; i < lines.length; i++) {
     const rawLine = lines[i];
     const hit = matchFieldLine(rawLine);
     if (hit) {
-      matchedFieldCount++;
       activeKey = hit.key;
       if (hit.rest) {
         fields[activeKey] = fields[activeKey] ? (fields[activeKey] + '\n' + hit.rest) : hit.rest;
@@ -344,31 +400,51 @@ export function parseShopifyContactEmail(rawRfc822, opts = {}) {
     .replace(/\nTa wiadomo[sś][cć] zosta[łl]a wys[łl]ana z formularza[\s\S]*$/i, '')
     .trim();
 
-  const looksLikeShopifyForm = headerMatched || (matchedFieldCount >= 2 && Boolean(fields.email || fields.body));
-  if (!looksLikeShopifyForm) return null;
+  const fieldEmail = extractEmailAddress(fields.email);
+  const hasValidFieldEmail = Boolean(fieldEmail && !isNonCustomerEmail(fieldEmail));
+  // Fallback (Warunek B): jednocześnie rozpoznane pola Email + Body ORAZ realny adres e-mail klienta spoza shopify/noreply/mailer
+  const hasFormFieldsFallback = Boolean(hasValidFieldEmail && bodyText);
 
+  if (!strictSubjectMatch && !hasFormFieldsFallback) return null;
+
+  // Wyznaczenie realnego klienta (bez akceptacji adresów shopify.com / noreply / no-reply / mailer@ / notifications@)
   const replyToEmail = extractEmailAddress(parsed.replyTo);
   const fromEmail = extractEmailAddress(parsed.from);
-  const customerEmail = cleanLine(extractEmailAddress(fields.email) || fields.email || replyToEmail || (SHOPIFY_SENDER_RE.test(fromEmail) ? '' : fromEmail), 140);
-
-  let customerName = cleanLine(fields.name, 120);
-  if (!customerName) {
-    const replyName = extractDisplayName(parsed.replyTo);
-    const fromName = SHOPIFY_SENDER_RE.test(parsed.from) ? '' : extractDisplayName(parsed.from);
-    customerName = cleanLine(replyName || fromName || customerEmail || 'Klient Shopify', 120);
+  const emailCandidates = [fieldEmail, replyToEmail, fromEmail];
+  let customerEmail = '';
+  for (const cand of emailCandidates) {
+    if (cand && !isNonCustomerEmail(cand)) {
+      customerEmail = cleanLine(cand, 140);
+      break;
+    }
   }
 
+  const fieldName = isSystemDisplayName(fields.name) ? '' : cleanLine(fields.name, 120);
+  const replyName = (!isNonCustomerEmail(replyToEmail) && !isSystemDisplayName(extractDisplayName(parsed.replyTo)))
+    ? cleanLine(extractDisplayName(parsed.replyTo), 120)
+    : '';
+  const fromName = (!isNonCustomerEmail(fromEmail) && !isSystemDisplayName(extractDisplayName(parsed.from)))
+    ? cleanLine(extractDisplayName(parsed.from), 120)
+    : '';
+  const realCustomerName = fieldName || replyName || fromName;
+
+  // Wymóg realnego klienta: jeśli brak realnego e-maila klienta ORAZ brak prawdziwego imienia klienta -> odrzuć jako systemowy
+  if (!customerEmail && !realCustomerName) return null;
+  if (!customerEmail && !fieldName) return null;
+
+  const customerName = realCustomerName || customerEmail;
+
   const phone = cleanLine(fields.phone, 40);
-  const messageText = (bodyText || String(parsed.text || '').trim()).slice(0, 4000);
+  const messageText = (bodyText || rawText).slice(0, 4000);
   if (!messageText) return null;
 
   let orderId = cleanLine(fields.orderId, 60);
   if (!orderId) {
-    const ordMatch = (parsed.subject + ' ' + messageText).match(/\b((?:ZAM|SHP|ORD)[-\s]?\d{3,8}|#\d{4,7})\b/i);
+    const ordMatch = (rawSubject + ' ' + messageText).match(/\b((?:ZAM|SHP|ORD)[-\s]?\d{3,8}|#\d{4,7})\b/i);
     if (ordMatch) orderId = ordMatch[1].replace(/\s+/g, '-').toUpperCase();
   }
 
-  const subject = cleanLine(parsed.subject || 'Formularz kontaktowy Shopify', 160);
+  const subject = rawSubject || 'Formularz kontaktowy Shopify';
   const msgIdClean = cleanLine(parsed.messageId || '', 260);
   const uidPart = opts.uid !== undefined && opts.uid !== null ? `uid:${folder}:${opts.uid}` : '';
   const dedupeKey = msgIdClean ? `mid:${msgIdClean.toLowerCase()}` : (uidPart || `hash:${customerEmail}:${messageText.slice(0, 80)}`);
@@ -741,10 +817,13 @@ export function createShopifyMailService({
       intervalSec: DEFAULT_INTERVAL_SEC,
       lookbackDays: DEFAULT_LOOKBACK_DAYS,
       importedIds: [],
+      skippedSystemIds: [],
       stats: {
         totalImported: 0,
         lastSyncImported: 0,
-        lastMatchedCount: 0
+        lastMatchedCount: 0,
+        skippedSystem: 0,
+        lastSyncSkippedSystem: 0
       },
       lastSyncAt: null,
       lastTestAt: null,
@@ -763,7 +842,8 @@ export function createShopifyMailService({
             ...def,
             ...parsed,
             stats: { ...def.stats, ...(parsed.stats || {}) },
-            importedIds: Array.isArray(parsed.importedIds) ? parsed.importedIds : []
+            importedIds: Array.isArray(parsed.importedIds) ? parsed.importedIds : [],
+            skippedSystemIds: Array.isArray(parsed.skippedSystemIds) ? parsed.skippedSystemIds : []
           };
         }
       }
@@ -774,7 +854,8 @@ export function createShopifyMailService({
   function saveState(st) {
     fs.mkdirSync(dataDir, { recursive: true });
     const trimmedIds = Array.isArray(st.importedIds) ? st.importedIds.slice(-MAX_IMPORTED_IDS) : [];
-    const payload = { ...st, importedIds: trimmedIds };
+    const trimmedSkipped = Array.isArray(st.skippedSystemIds) ? st.skippedSystemIds.slice(-MAX_IMPORTED_IDS) : [];
+    const payload = { ...st, importedIds: trimmedIds, skippedSystemIds: trimmedSkipped };
     const tmp = configFile + '.tmp';
     fs.writeFileSync(tmp, JSON.stringify(payload, null, 2), 'utf8');
     fs.renameSync(tmp, configFile);
@@ -810,6 +891,8 @@ export function createShopifyMailService({
         totalImported: Number(st.stats?.totalImported) || 0,
         lastSyncImported: Number(st.stats?.lastSyncImported) || 0,
         lastMatchedCount: Number(st.stats?.lastMatchedCount) || 0,
+        skippedSystem: Number(st.stats?.skippedSystem) || 0,
+        lastSyncSkippedSystem: Number(st.stats?.lastSyncSkippedSystem) || 0,
         importedIdsCount: Array.isArray(st.importedIds) ? st.importedIds.length : 0
       },
       lastSyncAt: st.lastSyncAt || null,
@@ -909,9 +992,15 @@ export function createShopifyMailService({
       const recentUids = uids.slice(-MAX_FETCH_HEADERS);
       const hdrList = await client.fetchHeadersByUids(recentUids);
       const matched = hdrList.filter(item => isShopifyContactHeaderMatch(item.headers, { folder, subjectFilter }));
+      const skippedSystemCount = hdrList.filter(item => {
+        if (isShopifyContactHeaderMatch(item.headers, { folder, subjectFilter })) return false;
+        const from = decodeMimeWords(item.headers?.from || '');
+        const subj = decodeMimeWords(item.headers?.subject || '');
+        return SHOPIFY_SENDER_RE.test(from) || SYSTEM_BLACKLIST_RE.test(subj);
+      }).length;
 
       const nowIso = new Date().toISOString();
-      const summary = `Połączono z ${folder} (${sel.exists} wiadomości ogółem, ${matched.length} pasujących z Shopify w ostatnich ${lookbackDays} dniach).`;
+      const summary = `Połączono z ${folder} (${sel.exists} wiadomości ogółem, ${matched.length} wiadomości od klientów z Shopify, pominięto ${skippedSystemCount} systemowych w ostatnich ${lookbackDays} dniach).`;
       st.lastTestAt = nowIso;
       st.lastTestSummary = summary;
       st.lastError = '';
@@ -924,6 +1013,7 @@ export function createShopifyMailService({
         mailboxTotal: sel.exists,
         recentScanned: hdrList.length,
         matchedCount: matched.length,
+        skippedSystem: skippedSystemCount,
         lookbackDays,
         summary,
         state: getPublicState()
@@ -1000,18 +1090,41 @@ export function createShopifyMailService({
       const hdrList = await client.fetchHeadersByUids(recentUids);
 
       const known = new Set(st.importedIds || []);
-      const candidates = hdrList.filter(item => {
-        if (!isShopifyContactHeaderMatch(item.headers, { folder, subjectFilter })) return false;
+      const skippedSet = new Set(st.skippedSystemIds || []);
+      let skippedSystemRun = 0;
+
+      const headerMatches = [];
+      for (const item of hdrList) {
         const mid = cleanLine(item.headers['message-id'] || '', 260).toLowerCase();
-        if (mid && known.has(`mid:${mid}`)) return false;
-        if (known.has(`uid:${folder}:${item.uid}`)) return false;
+        const midKey = mid ? `mid:${mid}` : '';
+        const uidKey = `uid:${folder}:${item.uid}`;
+
+        if (!isShopifyContactHeaderMatch(item.headers, { folder, subjectFilter })) {
+          const from = decodeMimeWords(item.headers?.from || '');
+          const subj = decodeMimeWords(item.headers?.subject || '');
+          if (SHOPIFY_SENDER_RE.test(from) || SYSTEM_BLACKLIST_RE.test(subj)) {
+            skippedSystemRun++;
+            const skipKey = midKey || uidKey;
+            if (skipKey && !skippedSet.has(skipKey)) {
+              skippedSet.add(skipKey);
+              st.skippedSystemIds.push(skipKey);
+            }
+          }
+          continue;
+        }
+        headerMatches.push({ item, midKey, uidKey });
+      }
+
+      const candidates = headerMatches.filter(({ midKey, uidKey }) => {
+        if (midKey && (known.has(midKey) || skippedSet.has(midKey))) return false;
+        if (known.has(uidKey) || skippedSet.has(uidKey)) return false;
         return true;
       }).slice(-MAX_SYNC_PER_RUN);
 
       const importedThreads = [];
       let duplicateCount = 0;
 
-      for (const cand of candidates) {
+      for (const { item: cand, midKey, uidKey } of candidates) {
         const raw = await client.fetchFullMessageByUid(cand.uid);
         if (!raw) continue;
         const parsedItem = parseShopifyContactEmail(raw, {
@@ -1019,7 +1132,15 @@ export function createShopifyMailService({
           folder,
           subjectFilter
         });
-        if (!parsedItem) continue;
+        if (!parsedItem) {
+          skippedSystemRun++;
+          const skipKey = midKey || uidKey;
+          if (skipKey && !skippedSet.has(skipKey)) {
+            skippedSet.add(skipKey);
+            st.skippedSystemIds.push(skipKey);
+          }
+          continue;
+        }
         const out = await ingestParsedContact(parsedItem, st);
         if (out.imported) {
           importedThreads.push({
@@ -1038,7 +1159,9 @@ export function createShopifyMailService({
       st.lastSyncAt = nowIso;
       st.lastError = '';
       st.stats.lastSyncImported = importedThreads.length;
-      st.stats.lastMatchedCount = hdrList.filter(item => isShopifyContactHeaderMatch(item.headers, { folder, subjectFilter })).length;
+      st.stats.lastMatchedCount = headerMatches.length;
+      st.stats.lastSyncSkippedSystem = skippedSystemRun;
+      st.stats.skippedSystem = st.skippedSystemIds.length;
       saveState(st);
 
       return {
@@ -1046,6 +1169,7 @@ export function createShopifyMailService({
         scannedCount: hdrList.length,
         matchedCount: st.stats.lastMatchedCount,
         importedCount: importedThreads.length,
+        skippedSystem: skippedSystemRun,
         duplicateCount,
         imported: importedThreads,
         state: getPublicState()

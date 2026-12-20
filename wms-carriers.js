@@ -278,7 +278,8 @@
       .sort((a, b) => (a.cutMin ?? 9999) - (b.cutMin ?? 9999));
 
     if (!openToday.length) {
-      return { empty: true, main: 'Wszystkie odebrane', sub: 'Brak otwartych odbiorów na dziś', tone: 'ok' };
+      const next=wmsDispatchPlan().find(r=>r.minutesLeft>0);
+      return { empty:true, main: next?next.carrier+' '+next.clock:'Po terminie',sub:'Plan WMS · brak otwartych rezerwacji',tone:'ok' };
     }
     const upcoming = openToday.find(x => x.diff > 0);
     if (upcoming) {
@@ -416,7 +417,7 @@
       </div>
       <div class="strip">
         <div class="kpi">
-          <div class="lbl">Odbiory dzisiaj</div>
+          <div class="lbl">Rezerwacje dzisiaj</div>
           <div class="val">${todayPickups.length}</div>
           <div class="hint">${plannedN} zaplanowane · ${collectedN} odebrane${delayedN ? ` · <b style="color:var(--rd)">${delayedN} ${delayedWord}</b>` : ''}</div>
         </div>
@@ -477,9 +478,11 @@
 
     const cardsHtml = sorted.length
       ? `<div class="car-grid">${sorted.map(p => renderPickupCard(p)).join('')}</div>`
-      : `<div class="card"><p class="muted">Brak zaplanowanych odbiorów na dzisiaj dla firmy <b>${e(st.company.name)}</b>. Kliknij „+ Nowy odbiór”, aby zamówić podjazd.</p></div>`;
+      : `<div class="card"><p class="muted">Brak rezerwacji podjazdów na dzisiaj dla firmy <b>${e(st.company.name)}</b>. Kliknij „+ Nowy odbiór”, aby zamówić podjazd.</p></div>`;
 
-    return kpiHtml + (alertsHtml || proposalsHtml ? `<div class="car-banners">${alertsHtml}${proposalsHtml}</div>` : '') + cardsHtml;
+    const plan=wmsDispatchPlan();
+    const dispatch='<div class="card"><h3>Odbiory dzisiaj · plan WMS ('+plan.length+')</h3><div class="strip">'+plan.map(r=>'<div class="kpi"><b>'+e(r.carrier)+' · '+e(r.clock)+'</b><div class="hint">'+r.count+' otwartych zamówień</div></div>').join('')+'</div></div>';
+    return dispatch + kpiHtml + (alertsHtml || proposalsHtml ? `<div class="car-banners">${alertsHtml}${proposalsHtml}</div>` : '') + cardsHtml;
   }
 
   function renderPickupCard(p) {
@@ -1611,6 +1614,17 @@
         if (typeof log === 'function') {
           log('Kurier', `${p.providerName}: wydano ${ho.pickup.collectedCount}/${ho.pickup.declaredCount} ${unit}${ho.uncollectedCount ? ` (nieodebrane: ${ho.uncollectedCount})` : ''}`);
         }
+        window.wmsOpsLog?.({
+          eventType: 'CARRIER_HANDOVER',
+          entityType: 'carrier',
+          entityId: p.id || p.providerName,
+          title: `Wydano kurierowi ${p.providerName}: ${ho.pickup.collectedCount}/${ho.pickup.declaredCount} ${unit}`,
+          fromLoc: p.ramp || 'RAMPA',
+          toLoc: p.providerName,
+          qtyDelta: -(Number(ho.pickup.collectedCount) || 0),
+          carrier: p.providerName,
+          severity: ho.uncollectedCount > 0 ? 'warn' : 'info'
+        });
         if (typeof toast === 'function') {
           toast(ho.uncollectedCount > 0
             ? `Zapisano odbiór z brakiem ${ho.uncollectedCount} ${unit} (Nieodebrane${ho.carriedToPickup ? ` → przeniesiono na ${ho.carriedToPickup.date}` : ''})`

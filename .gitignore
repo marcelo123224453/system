@@ -23,3 +23,8 @@ dashboard.original.html
 
 wms-phone-code.txt
 wms-shared-state.json
+wms-shared-state.json.tmp
+ops-activity-data.json
+hall-layout-data.json
+*-data.json.tmp
+shopify-mail-config.json.tmp

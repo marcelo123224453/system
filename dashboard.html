@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Magazyn WMS • Panel operacyjny</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20fill%3D%22%23106452%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%2F%3E%3Cpath%20transform%3D%22translate(4%204)%20scale(.75)%22%20fill%3D%22white%22%20d%3D%22M1%207%2016%201l15%206v20l-5%203V10L16%206%206%2010v20l-5-3ZM9%2013h6v6H9zm8%200h6v6h-6zM9%2021h14v6H9z%22%2F%3E%3C%2Fsvg%3E">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23106452'/%3E%3Cpath d='M12 4.5 19.5 8.5 12 12 4.5 8.5Z' fill='%23fff'/%3E%3Cpath d='M4.5 10.1 11.2 13.4V20L4.5 16.6Z' fill='%23fff' fill-opacity='.82'/%3E%3Cpath d='M19.5 10.1 12.8 13.4V20L19.5 16.6Z' fill='%23fff' fill-opacity='.48'/%3E%3C/svg%3E">
+
 <style>
 :root{
  --bg:#f4f7fb;--surface:#ffffff;--surface2:#f8fafc;--card:#ffffff;--ink:#0f172a;--tx:#0f172a;--mut:#64748b;--ln:#e6ebf2;--ln2:#d5dde8;
@@ -1222,7 +1222,7 @@ select.car-ramp-sel{font:600 12.5px inherit;padding:3px 7px;border-radius:7px;bo
 @media print{body.manifestprint{background:#fff}body.manifestprint .modal{position:static;display:block;padding:0;background:none}body.manifestprint .sheet{max-height:none;box-shadow:none;padding:0;width:100%;max-width:none}body.manifestprint .sheet .act{display:none}body.manifestprint .car-manifest,body.manifestprint .car-manifest *{visibility:visible!important}body.manifestprint .car-manifest{position:static;border:0;padding:0}}
 @media(max-width:720px){.car-grid,.car-acc-list,.car-acc-grid,.car-op-grid,.car-inb-item-row{grid-template-columns:1fr}}
 
-/* === AI Labor Control Tower (wms-labor-dispatch.js) === */
+/* === AI Labor Control Tower (wms-labor-dispatch.js?v=2.15.3) === */
 @keyframes ldFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes ldPulseCrit{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(220,38,38,.48)}60%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(220,38,38,0)}}
 @keyframes ldShimmer{0%{background-position:-180% 0}100%{background-position:180% 0}}
@@ -1604,6 +1604,8 @@ select.car-ramp-sel{font:600 12.5px inherit;padding:3px 7px;border-radius:7px;bo
 <link rel="stylesheet" href="wms-automations.css?v=2.15.3">
 <link rel="stylesheet" href="wms-themes.css?v=2.14.6">
 <link rel="stylesheet" href="wms-reorder.css?v=2.15.4">
+<link rel="stylesheet" href="wms-hall-builder.css?v=2.17.0">
+<link rel="stylesheet" href="wms-ops.css?v=2.15.0">
 <script>
 (()=>{
  const SKINS=[
@@ -1797,10 +1799,11 @@ select.car-ramp-sel{font:600 12.5px inherit;padding:3px 7px;border-radius:7px;bo
 <div id="toast" role="status"></div>
 <div class="ai-lightbox" id="ai-lightbox" role="dialog" aria-modal="true" aria-label="Podgląd zdjęcia" hidden></div>
 
-<script src="wms-inbound.js?v=2.15.2"></script>
-<script src="wms-carriers.js?v=2.15.2"></script>
+<script src="wms-inbound.js?v=2.15.3"></script>
+<script src="wms-carriers.js?v=2.15.3"></script>
 <script src="wms-automations.js?v=2.15.1"></script>
-<script src="wms-reorder.js?v=2.15.3"></script>
+<script src="wms-reorder.js?v=2.15.4"></script>
+<script src="wms-ops.js?v=2.15.0"></script>
 <script>
 /* ================= dane przykładowe (deterministyczne) ================= */
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -2733,7 +2736,7 @@ const carrierN=CAR.map((c,i)=>[c,orders.filter(o=>o.carrier==c).length+[18,12,9,
 /* ================= pomocnicze ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const now=()=>new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
-const log=(type,txt,d='')=>moves.unshift({t:now(),type,txt,d,who:user.n});
+const log=(type,txt,d='')=>{moves.unshift({t:now(),type,txt,d,who:user.n});window.wmsOpsLogFromLegacy?.(type,txt,d,user?.n);};
 let tt;const toast=(m,undo)=>{const t=$('#toast'),off=()=>t.classList.remove('on');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Cofnij';b.onclick=()=>{off();undo()};t.append(b);}t.classList.add('on');clearTimeout(tt);tt=setTimeout(off,undo?7000:(window.wmsPrefs?.toast||3500))};
 const cnt=s=>orders.filter(o=>o.status==s).length;
 const low=()=>{const re=window.WMS_REORDER;if(re?.getState?.()?.items?.length){const u=new Map(re.getUrgentItems().map(x=>[x.sku,x]));return prods.filter(p=>u.has(p.sku)).sort((a,b)=>(u.get(a.sku).daysOfCover)-(u.get(b.sku).daysOfCover));}return prods.filter(p=>p.qty<=p.min).sort((a,b)=>a.qty/a.min-b.qty/b.min);};
@@ -2995,10 +2998,10 @@ const view={};
 function advance(o,refresh=true){
  if(!o||o.status==='sent')return;
  if(!canFulfil(o))return toast('Brak towaru na '+o.id);
- if(o.status=='new'){o.status='pack';log('Pakowanie','Rozpoczęto '+o.id);}
+ if(o.status=='new'){o.status='pack';window.wmsOpsLog?.({eventType:'PICK_SCAN',entityType:'order',entityId:o.id,title:'Rozpoczęto pakowanie '+o.id+' ('+o.cust+')',carrier:o.carrier||'',fromLoc:'KOMPLETACJA',toLoc:'PAKOWANIE'});log('Pakowanie','Rozpoczęto '+o.id);}
  else{
   o.taken=[];o.items.forEach(i=>{const p=bySku[i.sku];if(!p)return;let left=i.qty;for(const l of p.locs.filter(okLoc).sort((a,b)=>(a.exp||0)-(b.exp||0))){const t=Math.min(left,l.qty);l.qty-=t;left-=t;if(t)o.taken.push([l,t]);}log('Wydanie',p.name+' · '+o.id,'-'+i.qty);});
-  o.status='sent';o.track=o.track||mkTrack(o);perf[user.n].packs++;perf[user.n].lines+=o.items.length;rebuild();}
+  o.status='sent';o.track=o.track||mkTrack(o);perf[user.n].packs++;perf[user.n].lines+=o.items.length;window.wmsOpsLog?.({eventType:'PACK_COMPLETE',entityType:'order',entityId:o.id,title:'Spakowano i nadano '+o.id+' ('+o.carrier+')',carrier:o.carrier||'',fromLoc:'PAKOWANIE',toLoc:'RAMPA',qtyDelta:-o.items.reduce((s,x)=>s+(Number(x.qty)||0),0)});rebuild();}
  if(refresh)render();toast(o.id+(o.status=='sent'?' wysłane':' w pakowaniu'),()=>backOrder(o.id));}
 
 view.picking=box=>{const open=orders.filter(o=>o.status=='new');
@@ -3064,6 +3067,18 @@ const PRODUCT_DEFAULT_META={
  'SKU-1024':{img:'products/sku-1024.jpg',description:'Regenerująca maska do włosów w słoiku z proteinami jedwabiu i naturalnymi olejkami dla gładkości i połysku.'}
 };
 
+const missingPhoto='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#e2e8f0"/><path d="M12 48l15-19 10 12 6-7 9 14Z" fill="#64748b"/><circle cx="42" cy="21" r="6" fill="#64748b"/></svg>');
+const failedPhotos=new Set();
+document.addEventListener('error',({target:i})=>{
+ if(!(i instanceof HTMLImageElement)||i.src===missingPhoto)return;
+ failedPhotos.add(i.src);
+ i.removeAttribute('srcset');
+ i.src=missingPhoto;
+},true);
+function wmsDisplayPhoto(p){
+ const src=wmsResolveProductImg(p);
+ return failedPhotos.has(src)?missingPhoto:src;
+}
 function wmsResolveProductImg(p){
  if(!p)return'';
  if(Array.isArray(p.gallery))return p.gallery[0]?.src||'';
@@ -3074,7 +3089,7 @@ function wmsResolveProductImg(p){
 }
 
 function wmsProductThumbHtml(p,size='md'){
- const src=wmsResolveProductImg(p);
+ const src=wmsDisplayPhoto(p);
  const cls=size==='sm'?'prod-thumb prod-thumb-sm':'prod-thumb';
  if(src)return`<span class="${cls}"><img src="${esc(src)}" alt="${esc(p?.name||'')}" loading="lazy"></span>`;
  return`<span class="${cls} prod-thumb-empty" aria-hidden="true">${uiIco('image')}</span>`;
@@ -4122,8 +4137,8 @@ function openPutawayRouteOnMap(viewMode='3d',strategyOverride=null){
  toast(`Mapa ${mode.toUpperCase()}: trasa odkładania AI (${plan.stops.length} przystanków · ${plan.meters} m · ${plan.strategyLabel})`);
  return true;
 }
-view.map=box=>{if(sel&&!bySku[sel])sel=null;const activePutaway=putawayRoute&&putawayRoute.stops?.length?putawayRoute:null;const r=activePutaway?null:(showRoute&&pick);const mapRoute=activePutaway||r||null;
- box.innerHTML=`<div class="tools" style="--i:0"><select id="msel" aria-label="Produkt"><option value="">Wybierz produkt…</option>${prods.filter(p=>p.locs.some(l=>l.qty)).map(p=>`<option value="${esc(p.sku)}" ${p.sku==sel?'selected':''}>${esc(p.name)}</option>`).join('')}</select><div class="seg"><button data-m="3d" class="${mode=='3d'?'on':''}">3D</button><button data-m="2d" class="${mode=='2d'?'on':''}">2D</button></div>${r?`<b>Trasa zbiórki ${Math.round(pick.len)} m</b><button class="btn ghost" id="noroute">Ukryj trasę</button>`:''}<button class="btn dark" data-act="fork">Wyślij wózek widłowy</button><span class="muted">${sel?`<b style="color:var(--tx)">${bySku[sel].qty} szt.</b> w ${bySku[sel].locs.filter(l=>l.qty).map(l=>tag(l.loc)).join('')}`:(activePutaway?'Aktywna trasa odkładania AI — przełączaj swobodnie 3D / 2D':'Kliknij pudło na półce albo wybierz z listy')}</span></div>
+view.map=box=>{if(window.WmsHall?.mount(box))return;if(sel&&!bySku[sel])sel=null;const activePutaway=putawayRoute&&putawayRoute.stops?.length?putawayRoute:null;const r=activePutaway?null:(showRoute&&pick);const mapRoute=activePutaway||r||null;
+ box.innerHTML=`<div class="tools" style="--i:0"><select id="msel" aria-label="Produkt"><option value="">Wybierz produkt…</option>${prods.filter(p=>p.locs.some(l=>l.qty)).map(p=>`<option value="${esc(p.sku)}" ${p.sku==sel?'selected':''}>${esc(p.name)}</option>`).join('')}</select>${window.WmsHall?.tabs()||'<div class="seg"><button data-m="3d">3D</button><button data-m="2d">2D</button></div>'}${r?`<b>Trasa zbiórki ${Math.round(pick.len)} m</b><button class="btn ghost" id="noroute">Ukryj trasę</button>`:''}<button class="btn dark" data-act="fork">Wyślij wózek widłowy</button><span class="muted">${sel?`<b style="color:var(--tx)">${bySku[sel].qty} szt.</b> w ${bySku[sel].locs.filter(l=>l.qty).map(l=>tag(l.loc)).join('')}`:(activePutaway?'Aktywna trasa odkładania AI — przełączaj swobodnie 3D / 2D':'Kliknij pudło na półce albo wybierz z listy')}</span></div>
  ${activePutaway?`<div class="map-putaway-bar" id="map-putaway-bar"><div><b>Trasa odkładania AI · ${activePutaway.stops.length} przystanków · ${activePutaway.meters} m · strategia ${esc(activePutaway.strategyLabel)}</b><div class="map-putaway-stops">${activePutaway.stops.map(s=>`<span><b>${s.stop}. ${esc(s.loc)}</b> (CD: ${esc(s.checkDigit||wmsLocCheckDigit(s.loc))} · ${s.tasks.map(t=>esc(t.lpnCode)).join(', ')})</span>`).join(' → ')}</div></div><div class="act"><button type="button" class="btn" data-go="inbound">Wróć do Przyjęć</button><button type="button" class="btn ghost" id="noputaway">Ukryj trasę</button></div></div>`:''}
  ${sel&&bySku[sel]?(()=>{const sp=bySku[sel],sls=sp.locs.filter(l=>l.qty);const hiLevel=sls.some(l=>l.loc.endsWith('3'));return`<div class="map-hi-bar"><div><b>Podświetlono: ${esc(sp.name)}</b> (${esc(sp.sku)}) · ${sp.qty} szt. · ${sls.map(l=>{const[rk,by,lv]=l.loc.split('-');return`Regał <b>${rk}</b>, sekcja ${by}, piętro ${lv} (${l.qty} szt.)`}).join(' · ')}${hiLevel?' · <span class="pill p-o">Wysokie piętro (UDT)</span>':''}</div><div class="act"><button class="btn ghost" data-act="card:${esc(sp.sku)}">Karta towaru</button><button class="btn ghost" id="clear-sel">Wyczyść wybór</button></div></div>`})():''}
  <div class="stage big ${mode=='2d'?'is-2d':''}" id="stage" style="--i:1">${mode=='3d'?'<div class="camtools"><button class="btn" data-cam="in" aria-label="Przybliż">+</button><button class="btn" data-cam="out" aria-label="Oddal">−</button><button class="btn" data-cam="top">Z góry</button><button class="btn" data-cam="fit">Cały magazyn</button></div><div class="corner">Przeciągnij, aby obrócić · kółko, aby przybliżyć</div>':'<div id="map2d-root" class="m2d-root"></div><div class="tip" id="tip"></div>'}</div>
@@ -4345,9 +4360,9 @@ function backCount(i){const c=counts[i],l=c.p.locs.find(q=>q.loc==c.loc);if(!l||
 const undoBtn=(act,txt='Cofnij')=>`<button class="btn ghost" data-act="${act}">${txt}</button>`;
 
 /* ================= przesunięcia i zamówienia do dostawców ================= */
-function moveDialog(sku,fork){const p=bySku[sku],from=p.locs.filter(l=>l.qty),to=[...from.map(l=>l.loc),...ALL.filter(l=>!locMap[l]&&!jobs.some(j=>open(j)&&j.b==l&&j.sku!=sku))];
+function moveDialog(sku,fork,sourceLoc){const p=bySku[sku],from=p.locs.filter(l=>l.qty),to=[...from.map(l=>l.loc),...ALL.filter(l=>!locMap[l]&&!jobs.some(j=>open(j)&&j.b==l&&j.sku!=sku))];
  modal(`<form class="form" id="mf"><h2>${fork?'Wózek widłowy':'Przesuń towar'}</h2><p class="muted">${p.name}</p><label>Z półki<select name="a">${from.map(l=>`<option value="${l.loc}">${l.loc} (${l.qty} szt.)</option>`).join('')}</select></label><label>Na półkę<select name="b">${to.map(l=>`<option value="${l}">${l}${locMap[l]?' (ten sam towar)':' (wolna)'}</option>`).join('')}</select></label><label>Ile sztuk<input type="number" name="n" min="1" value="1" required></label>${fork?`<label>Pracownik (z uprawnieniami UDT)<select name="w"><option value="">Wybierz automatycznie</option>${drivers().map(e=>`<option value="${e.id}">${e.name} (otwarte zlecenia: ${load_(e.id)})</option>`).join('')}</select></label><label>Wózek<select name="t"><option value="">Wybierz automatycznie</option>${trucks().map(g=>`<option value="${g.i}">${g.name}</option>`).join('')}</select></label>`:''}<div class="act"><button class="btn dark">${fork?'Utwórz zlecenie':'Przesuń'}</button><button type="button" class="btn ghost" onclick="close_()">Anuluj</button></div></form>`);
- const f=$('#mf');f.b.value=to.find(l=>l!=f.a.value);
+ const f=$('#mf');if(sourceLoc&&from.some(l=>l.loc===sourceLoc))f.a.value=sourceLoc;f.b.value=to.find(l=>l!=f.a.value);
  f.onsubmit=e=>{e.preventDefault();const a=f.a.value,b=f.b.value,n=+f.n.value,l=from.find(q=>q.loc==a);
   if(a==b)return toast('Wybierz inną półkę docelową');if(!Number.isInteger(n)||n<1||n>l.qty)return toast('Na tej półce jest '+l.qty+' szt.');
   const held=onFork(sku,a);if(n>l.qty-held)return toast(`Na ${a} wolne jest ${l.qty-held} szt., reszta czeka na wózek`);
@@ -4596,7 +4611,7 @@ function printSlabs(){document.body.classList.add('slabprint');window.print();do
 
 /* kartoteka produktu */
 function productCard(sku){const p=bySku[sku];if(!p)return;
- const imgSrc=wmsResolveProductImg(p);
+ const imgSrc=wmsDisplayPhoto(p);
  const plats=wmsGetProductPlatforms(p);
  const descTxt=p.description||PRODUCT_DEFAULT_META[p.sku]?.description||'';
  const marginTxt=boss()&&p.price>0?`Zakup ${zl(p.cost||0)} · marża ${Math.round(((p.price-(p.cost||0))/p.price)*100)}%`:`Dom. karton: ${p.cartonCap||24} szt.`;
@@ -4883,10 +4898,26 @@ function returnScan(code){const c=code.trim().toUpperCase(),o=c&&orders.find(o=>
 
 /* ================= dopiski do istniejących widoków ================= */
 const wrap=(k,fn)=>{const base=view[k];view[k]=box=>{base(box);fn(box)}};
+// Local display exclusion only. Never remove these records from the shop.
+function wmsHiddenSample(p){
+ const id=String(p.externalId||'');
+ return (p.sku==='SKU-1028'&&p.name==='kurwa'&&(!id||id==='64995218293066'))||
+ (p.sku==='SKU-1030'&&p.name==='piesek ktory da tobie kiełbaskę'&&(!id||id==='64995952886090'));
+}
+function wmsDispatchPlan(){
+ const now=new Date(),pending=openO();
+ return CAR.map(carrier=>{
+  const clock=CUT[carrier], [h,m]=clock.split(':').map(Number);
+  const items=pending.filter(o=>o.carrier===carrier);
+  const minutesLeft=h*60+m-now.getHours()*60-now.getMinutes();
+  return {carrier,clock,minutesLeft,count:items.length,available:items.filter(o=>o.status==='new').length,
+   cutoffAt:new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m).toISOString()};
+ }).sort((a,b)=>a.minutesLeft-b.minutesLeft);
+}
 const CUT={InPost:'13:00',DHL:'15:00',DPD:'16:00',UPS:'17:00'};
 
 
-wrap('picking',box=>{box.insertAdjacentHTML('afterbegin',`<div class="wave-bar">${CAR.map(c=>{const n=orders.filter(o=>o.status=='new'&&o.carrier==c).length;return`<button class="btn wave-btn ${n?'':'is-empty'}" data-act="wave:${esc(c)}"><span class="wave-logo">${LOGO.car(c)}</span><span>Fala ${c} do ${CUT[c]}</span><em class="wave-cnt">${n}</em></button>`}).join('')}</div>`);});
+wrap('picking',box=>{box.insertAdjacentHTML('afterbegin',`<div class="wave-bar">${wmsDispatchPlan().map(({carrier:c,count:n,available})=>{return`<button class="btn wave-btn ${n?'':'is-empty'}" title="Do kompletacji: ${available}" data-act="wave:${esc(c)}"><span class="wave-logo">${LOGO.car(c)}</span><span>Fala ${c} do ${CUT[c]}</span><em class="wave-cnt">${n}</em></button>`}).join('')}</div>`);});
 function wave(c){const ids=orders.filter(o=>o.status=='new'&&o.carrier==c).slice(0,24).map(o=>o.id);if(!ids.length)return toast('Brak nowych zamówień dla '+c);makePick(ids);render();toast(`Fala ${c}: ${ids.length} zam.`);}
 /* która kuweta dostaje ile sztuk z danej linii */
 function totes(){const q={};pick.orders.forEach((id,i)=>orders.find(o=>o.id==id)?.items.forEach(it=>(q[it.sku]=q[it.sku]||[]).push([i+1,it.qty])));
@@ -4947,18 +4978,19 @@ Object.assign(ACT,{
  wmsInboundCloseShortAsk:wmsInboundCloseShortAsk,wmsInboundCloseShort:wmsInboundCloseShort
 });
 /* ================= nawigacja i zdarzenia ================= */
-const ICON={pack:'<path d="M4 7h16v13H4z"/><path d="M4 7l2-4h12l2 4M10 11h4"/>',carriers:'<rect x="1.5" y="5" width="13.5" height="11" rx="1.5"/><path d="M15 9h4l3 3v4h-7V9z"/><circle cx="6.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/>',locations:'<path d="M4 3v18M20 3v18M4 9h16M4 16h16"/>',sales:'<path d="M4 8h16l-1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',docs:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',clients:'<path d="M4 21V5l8-2v18M12 9h8v12H4"/>',rules:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',equipment:'<path d="M14 6a4 4 0 0 0 5 5l-9 9a2.5 2.5 0 0 1-4-4l9-9z"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',orders:'<path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',picking:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',inbound:'<path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/>',stock:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',map:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',count:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',returns:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',reorder:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
-const VIEWS=[["home","Przegląd","Stan magazynu i wysyłek w jednym miejscu"],["orders","Zamówienia","Do wysyłki, w trakcie, wysłane"],["picking","Kompletacja","Zbiórka wielu zamówień jedną trasą"],["pack","Pakowanie","Skanuj, zważ, wyślij"],["carriers","Centrum Kurierów","Odbiory wysyłek, awizacje dostaw, rampy i konta przewoźników"],["inbound","Przyjęcia","Dostawy, rampy i rozlokowanie towaru"],["returns","Zwroty","Obsługa towaru, który wrócił"],["stock","Magazyn","Stany, lokalizacje, terminy i klasy ABC"],["reorder","Domawianie","Inteligentne prognozy, niski stan i plan zakupów"],["map","Mapa","Gdzie leży towar, w 3D i 2D"],["locations","Lokalizacje","Adresy, strefy, uzupełnianie i palety"],["count","Inwentaryzacja","Liczenie cykliczne bez zamykania magazynu"],["staff","Pracownicy","AI Dyspozytor, zadania krok po kroku, zmiany i podgląd pracowników"],["calendar","Kalendarz","Dostawy, urlopy, przeglądy i inne terminy"],["equipment","Sprzęt","Wózki, skanery, drukarki"],["sales","Allegro","Konta, dyskusje, rezerwacje i hurtownie"],["docs","Dokumenty","Paragony, faktury i korekty"],["clients","Klienci 3PL","Towar i rozliczenia firm zewnętrznych"],["rules","Automatyzacje","Reguły jeśli → to"],["history","Historia","Każdy ruch towaru"],["stats","Statystyki","Wyniki i analizy"]];
+const ICON={pack:'<path d="M4 7h16v13H4z"/><path d="M4 7l2-4h12l2 4M10 11h4"/>',carriers:'<rect x="1.5" y="5" width="13.5" height="11" rx="1.5"/><path d="M15 9h4l3 3v4h-7V9z"/><circle cx="6.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/>',locations:'<path d="M4 3v18M20 3v18M4 9h16M4 16h16"/>',sales:'<path d="M4 8h16l-1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',docs:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',clients:'<path d="M4 21V5l8-2v18M12 9h8v12H4"/>',rules:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',equipment:'<path d="M14 6a4 4 0 0 0 5 5l-9 9a2.5 2.5 0 0 1-4-4l9-9z"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',orders:'<path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',picking:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',inbound:'<path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/>',stock:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',map:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',count:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',returns:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',reorder:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',ops:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+const VIEWS=[["home","Przegląd","Stan magazynu i wysyłek w jednym miejscu"],["orders","Zamówienia","Do wysyłki, w trakcie, wysłane"],["ops","Operacje na żywo","Strumień operacji, alerty SLA i odjazdy kurierów"],["picking","Kompletacja","Zbiórka wielu zamówień jedną trasą"],["pack","Pakowanie","Skanuj, zważ, wyślij"],["carriers","Centrum Kurierów","Odbiory wysyłek, awizacje dostaw, rampy i konta przewoźników"],["inbound","Przyjęcia","Dostawy, rampy i rozlokowanie towaru"],["returns","Zwroty","Obsługa towaru, który wrócił"],["stock","Magazyn","Stany, lokalizacje, terminy i klasy ABC"],["reorder","Domawianie","Inteligentne prognozy, niski stan i plan zakupów"],["map","Mapa","Gdzie leży towar, w 3D i 2D"],["locations","Lokalizacje","Adresy, strefy, uzupełnianie i palety"],["count","Inwentaryzacja","Liczenie cykliczne bez zamykania magazynu"],["staff","Pracownicy","AI Dyspozytor, zadania krok po kroku, zmiany i podgląd pracowników"],["calendar","Kalendarz","Dostawy, urlopy, przeglądy i inne terminy"],["equipment","Sprzęt","Wózki, skanery, drukarki"],["sales","Allegro","Konta, dyskusje, rezerwacje i hurtownie"],["docs","Dokumenty","Paragony, faktury i korekty"],["clients","Klienci 3PL","Towar i rozliczenia firm zewnętrznych"],["rules","Automatyzacje","Reguły jeśli → to"],["history","Historia","Każdy ruch towaru"],["stats","Statystyki","Wyniki i analizy"]];
 view.carriers=box=>window.WMS_CARRIERS?.render?.(box);
 view.reorder=box=>window.WMS_REORDER?.render?.(box);
+view.ops=box=>window.WMS_OPS?.render?.(box);
 
 const GROUP={orders:'Praca na dziś',stock:'Towar',staff:'Zespół i plan',sales:'Sprzedaż',history:'Wgląd',messages:'Obsługa klienta'};
 
 let cur='home';
-const badge={map:()=>jobs.filter(open).length,orders:()=>cnt('new'),carriers:()=>window.WMS_CARRIERS?.getBadgeCount?.()||0,reorder:()=>window.WMS_REORDER?.getBadgeCount?.()||0,rules:()=>window.WMS_AUTOMATIONS?.getBadgeCount?.()||0,inbound:()=>wmsInboundState.receipts.filter(r=>r.status==='arrived').length+wmsInboundState.putawayTasks.filter(t=>t.status==='open').length,returns:()=>returns.filter(r=>!r.st).length,count:()=>counts.filter(c=>c.got==null).length,staff:()=>leaves.filter(l=>!l.st).length,equipment:gearDue,locations:()=>replTasks().length,sales:()=>disputes.filter(d=>d.open).length};
+const badge={map:()=>jobs.filter(open).length,orders:()=>cnt('new'),carriers:()=>window.WMS_CARRIERS?.getBadgeCount?.()||0,ops:()=>window.WMS_OPS?.getBadgeCount?.()||0,reorder:()=>window.WMS_REORDER?.getBadgeCount?.()||0,rules:()=>window.WMS_AUTOMATIONS?.getBadgeCount?.()||0,inbound:()=>wmsInboundState.receipts.filter(r=>r.status==='arrived').length+wmsInboundState.putawayTasks.filter(t=>t.status==='open').length,returns:()=>returns.filter(r=>!r.st).length,count:()=>counts.filter(c=>c.got==null).length,staff:()=>leaves.filter(l=>!l.st).length,equipment:gearDue,locations:()=>replTasks().length,sales:()=>disputes.filter(d=>d.open).length};
 function render(){const box=$('#v-'+cur);view[cur](box);
  $$('#nav button').forEach(b=>{b.querySelector('em')?.remove();const n=badge[b.dataset.go]?.();if(n)b.insertAdjacentHTML('beforeend',`<em>${n}</em>`);});}
-function go(v){if(typeof closeStockLocPop==='function')closeStockLocPop();if(v=='route'){V3.ride();showRoute=true;putawayRoute=null;sel=null;mode='3d';v='map';}if(!Object.hasOwn(view,v))v='home';if(v==='messages'){msgForceScrollBottom=true;msgUserScrolledUp=false;if(aiServerMode)msgSyncFromServer();}cur=v;Workspace.enter(v);
+function go(v){if(typeof closeStockLocPop==='function')closeStockLocPop();if(v!=='ops')window.WMS_OPS?.toggleTvMode?.(false);if(v=='route'){V3.ride();showRoute=true;putawayRoute=null;sel=null;mode='3d';v='map';}if(!Object.hasOwn(view,v))v='home';if(v==='messages'){msgForceScrollBottom=true;msgUserScrolledUp=false;if(aiServerMode)msgSyncFromServer();}cur=v;Workspace.enter(v);
  $$('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go==v));
  const i=VIEWS.findIndex(x=>x[0]==v);$('#title').textContent=VIEWS[i][1];$('#subt').textContent=VIEWS[i][2];Workspace.header(v);
  render();hint();scrollTo(0,0);if(location.hash!='#'+v)history.replaceState(null,'','#'+v);}
@@ -5085,14 +5117,14 @@ function orderCard(id){
  const stPill=o.status=='sent'?stBadge('Wysłane','ok'):o.status=='pack'?stBadge('W trakcie pakowania','info'):stBadge('Do wysyłki','warn');
  modal(`<div style="width:min(760px,90vw);max-width:100%">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--ln)">
-   <div style="display:flex;align-items:center;gap:12px">${LOGO.ch(o.ch)}<span style="color:var(--ln2)">|</span><div><h2 style="font-size:20px;line-height:1.15">Zamówienie ${esc(o.id)}</h2><div class="muted" style="font-size:13px">${esc(o.cust)} · ${money(sum+ship,o.currency)} · przyjęte ${esc(o.time)}</div></div></div>
+   <div style="display:flex;align-items:center;gap:12px">${LOGO.ch(o.ch)}<div><h2 style="font-size:20px;line-height:1.15">Zamówienie ${esc(o.id)}</h2><div class="muted" style="font-size:13px">${esc(o.cust)} · ${money(sum+ship,o.currency)} · przyjęte ${esc(o.time)}</div></div></div>
    <div class="act">${o.prio?urgentBadge():''}${o.assignee?`<span class="pill p-b">Przypisane: ${esc(o.assignee)}</span>`:''}${o.needsUdt?'<span class="pill p-g">UDT</span>':''}${stPill}<button class="btn ghost" onclick="close_()">Zamknij</button></div>
   </div>
   <div class="od-grid">
    <div class="od-box">
     <h4>Produkty <small class="muted">${o.items.length} poz.</small></h4>
     ${o.items.map(i=>{const p=bySku[i.sku]||{sku:i.sku,name:i.name||i.sku,cat:'Dom',locs:[],price:i.price||0};return`<div class="od-item">${wmsProductThumbHtml(p,'sm')}<div style="flex:1;min-width:0"><b data-product-name>${esc(p.name)}</b><small class="muted" style="display:block">${esc(p.sku)} · ${i.qty} szt. · półka ${p.locs[0]?.loc||'brak'}</small></div><b>${money(lineAmount(i),o.currency)}</b></div>`}).join('')}
-    <div class="od-item"><div class="od-ico" style="background:var(--surface);border:1px solid var(--ln);color:var(--ink)">🚚</div><div style="flex:1"><b>Dostawa (${esc(o.carrier)})</b><small class="muted" style="display:block">${esc(o.point)}</small></div><b>${o.storeId?'–':money(ship,o.currency)}</b></div>
+    <div class="od-item"><div class="od-ico" style="background:var(--surface);border:1px solid var(--ln);color:var(--ink)"></div><div style="flex:1"><b>Dostawa (${esc(o.carrier)})</b><small class="muted" style="display:block">${esc(o.point)}</small></div><b>${o.storeId?'–':money(ship,o.currency)}</b></div>
     <div style="display:flex;justify-content:space-between;padding-top:12px;margin-top:6px;border-top:1px solid var(--ln);font-size:15px"><span>Razem brutto</span><b style="font:700 18px var(--din)">${money(sum+ship,o.currency)}</b></div>
    </div>
    <div style="display:flex;flex-direction:column;gap:12px">
@@ -5283,7 +5315,7 @@ view.docs=box=>{
   </div>
   <div class="card" style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
    <div style="display:flex;align-items:center;gap:14px">
-    <div style="width:44px;height:44px;border-radius:12px;background:var(--sig2);color:var(--ac);display:grid;place-items:center;font-size:20px">📘</div>
+    <div style="width:44px;height:44px;border-radius:12px;background:var(--sig2);color:var(--ac);display:grid;place-items:center;font-size:20px"></div>
     <div><b style="font-size:15.5px">Komplet za ${monthName} gotowy dla księgowej</b><div class="muted" style="font-size:13px">${fvN} faktur, ${parN} paragonów, ${korN} korekt · format CSV / Subiekt / Fakturownia</div></div>
    </div>
    ${btn('docsCsv','Eksportuj komplet','dark')}
@@ -6153,7 +6185,7 @@ $('#top-search').onclick=palette;
 
 /* rejestracja nowych akcji */
 Object.assign(ACT,{
- ofilt:f=>{ofilt=f;render()},
+ close:()=>close(),ofilt:f=>{ofilt=f;render()},
  omode:m=>{omode=m;render()},
  ocard:orderCard,
  msgSel:id=>{curMsg=id;const m=msgs.find(x=>x.id==id);if(m&&m.unread){m.unread=false;if(aiServerMode)fetch('/api/messages/'+encodeURIComponent(id)+'/read',{method:'POST'}).catch(()=>{});}msgDraft='';msgDraftSource='';msgDraftIsAi=false;msgDraftModel='';msgForceScrollBottom=true;msgUserScrolledUp=false;render()},
@@ -7184,7 +7216,7 @@ function storesMergeIntoWms(data){
  rebuild();
 
  // Wstaw zsynchronizowane produkty (lub podepnij publikację do istniejącego produktu WMS)
- const rawProductsList=[...(data?.products||[])].sort((a,b)=>{
+ const rawProductsList=(data?.products||[]).filter(p=>!wmsHiddenSample(p)).sort((a,b)=>{
   const aPub=String(a.externalId||'').startsWith('demo-pub-')?1:0;
   const bPub=String(b.externalId||'').startsWith('demo-pub-')?1:0;
   return aPub-bPub;
@@ -12519,7 +12551,7 @@ async function aiInit(){
  aiApplySavedWmsEdits();
  if(aiServerMode){
   await wmsLoadCatalogFromServer();
-  await Promise.all([storesLoadAll(true),window.WMS_CARRIERS?.init?.(),window.WMS_AUTOMATIONS?.init?.(),window.WMS_REORDER?.init?.(),msgSyncFromServer()]);
+  await Promise.all([storesLoadAll(true),window.WMS_CARRIERS?.init?.(),window.WMS_AUTOMATIONS?.init?.(),window.WMS_REORDER?.init?.(),window.WMS_OPS?.init?.(),msgSyncFromServer()]);
   startStoresLivePoll();
  }
  go((hadOAuth||storeOAuth)?'settings':(location.hash.slice(1)||wmsPrefs.start));
@@ -12534,8 +12566,10 @@ async function aiInit(){
  }
 }
 </script>
-<script src="wms-workspace.js?v=2.14.0"></script>
-<script src="wms-i18n.js?v=2.15.4"></script>
+<script src="wms-workspace.js?v=2.15.4"></script>
+<script src="wms-i18n.js?v=2.17.0"></script>
+<script src="wms-hall-model.js?v=2.16.0"></script>
+<script src="wms-hall-builder.js?v=2.17.0"></script>
 <script src="wms-studio.js?v=2.14.0.1"></script>
 <script src="wms-labor-dispatch.js?v=2.14.2"></script>
 <script src="wms-bridge.js"></script>

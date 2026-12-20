@@ -40,7 +40,7 @@ const Workspace = (() => {
   const fold=s=>String(s??'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ł','l').replaceAll('ß','ss').trim();
   const icon=(name,size=17)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]||''}</svg>`;
   const next='<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>';
-  const labelsDE={home:'Übersicht',orders:'Bestellungen',picking:'Kommissionierung',pack:'Verpackung',carriers:'Versandzentrum',inbound:'Wareneingang',returns:'Retouren',stock:'Bestand',reorder:'Nachbestellung',map:'Lagerplan',locations:'Lagerplätze',count:'Inventur',staff:'Personal',calendar:'Kalender',equipment:'Geräte',sales:'Allegro',docs:'Dokumente',clients:'3PL-Kunden',rules:'Automatisierungen',messages:'Nachrichten',history:'Verlauf',stats:'Statistik',settings:'Einstellungen'};
+  const labelsDE={home:'Übersicht',orders:'Bestellungen',ops:'Live-Vorgänge',picking:'Kommissionierung',pack:'Verpackung',carriers:'Versandzentrum',inbound:'Wareneingang',returns:'Retouren',stock:'Bestand',reorder:'Nachbestellung',map:'Lagerplan',locations:'Lagerplätze',count:'Inventur',staff:'Personal',calendar:'Kalender',equipment:'Geräte',sales:'Allegro',docs:'Dokumente',clients:'3PL-Kunden',rules:'Automatisierungen',messages:'Nachrichten',history:'Verlauf',stats:'Statistik',settings:'Einstellungen'};
   const viewLabel=id=>t(VIEWS.find(v=>v[0]===id)?.[1],labelsDE[id]);
   const pages=new Map();
   const frames=new WeakMap();
@@ -223,10 +223,7 @@ const Workspace = (() => {
       </div>`;
   }
   function cutoffRows(){
-    const d=new Date(), now=d.getHours()*60+d.getMinutes(),open=openO(),byCarrier={};
-    for(const o of open)byCarrier[o.carrier]=(byCarrier[o.carrier]||0)+1;
-    return [...CAR].sort((a,b)=>CUT[a].localeCompare(CUT[b])).map(c=>{
-      const [h,m]=CUT[c].split(':').map(Number),left=h*60+m-now,n=byCarrier[c]||0;
+    return wmsDispatchPlan().map(({carrier:c,minutesLeft:left,count:n})=>{
       const text=!n?t('Gotowe','Fertig'):left<=0?t('Po terminie','Überfällig'):left<60?left+' min':Math.floor(left/60)+' h '+(left%60?left%60+' min':'');
       return `<button data-wk-carrier="${esc(c)}" aria-label="${c}, ${CUT[c]}, ${n}" class="wk-courier">
         ${LOGO.car(c)}<b>${CUT[c]}</b><span>${n}</span><span class="${n&&left<=p.warn?'warn':''}">${text}</span></button>`;
@@ -259,6 +256,7 @@ const Workspace = (() => {
   }
   function tasks(){
     const list=[
+      ['ops',t('Alerty SLA i operacje','SLA-Alarme & Vorgänge'),badge.ops?.()||0],
       ['reorder',t('Do zamówienia dziś','Heute nachbestellen'),badge.reorder()],
       ['stock',t('Niskie stany','Niedrige Bestände'),low().length],
       ['inbound',t('Przyjęcia i odkładanie','Wareneingang und Einlagerung'),badge.inbound()],
@@ -288,6 +286,7 @@ const Workspace = (() => {
         <button class="wk-link wk-schedule" data-go="settings" data-section="shipping">${t('Zmień godziny odbiorów','Abholzeiten ändern')}${next}</button>
       </section>
       ${p.chart?orderQueue():tasks()}${p.chart?tasks():''}
+      ${window.WMS_OPS?.renderHomeWidgetHtml?.()||''}
       ${p.mapPreview?`<section class="wk-block wk-map"><div class="wk-card-head"><h2>${t('Mapa magazynu','Lagerplan')}</h2>${action('map',t('Otwórz mapę','Lagerplan öffnen'))}</div><div class="stage mini" id="hero"></div></section>`:''}
       ${shops()}
       </div>`;
@@ -416,7 +415,7 @@ const Workspace = (() => {
     const section=settingsTab, groups=fields(section);
     if(!groups)return false;
     const keys=groups.flatMap(group=>group[2].map(field=>field[0]));
-    const skinCard=(section==='general'||section==='display')&&window.WMS_SKINS?.renderSelector
+    const skinCard=section==='display'&&window.WMS_SKINS?.renderSelector
       ?window.WMS_SKINS.renderSelector(p.lang):'';
     box.innerHTML=tabs()+skinCard+`<form id="wk-form" translate="no">
       <div class="wk-settings-grid">${groups.map(([label,info,inputs,extra])=>`<section class="wk-block">

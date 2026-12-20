@@ -124,12 +124,14 @@
       const cnt = getBadgeCount();
       if (cnt > 0) navBtn.insertAdjacentHTML('beforeend', `<em>${cnt}</em>`);
     }
-    // Aktualizacja górnego dzwonka #top-notif
+    // Aktualizacja górnego dzwonka #top-notif (Domawianie + krytyczne alerty SLA z #ops)
     const bellCnt = document.getElementById('top-notif-cnt');
     const alerts = getAlerts();
+    const opsCrit = global.WMS_OPS?.getCriticalAlerts?.() || [];
+    const totalBell = alerts.length + opsCrit.length;
     if (bellCnt) {
-      bellCnt.textContent = String(alerts.length);
-      bellCnt.style.display = alerts.length > 0 ? '' : 'none';
+      bellCnt.textContent = String(totalBell);
+      bellCnt.style.display = totalBell > 0 ? '' : 'none';
     }
     renderNotifPopover();
   }
@@ -138,6 +140,24 @@
     const pop = document.getElementById('re-notif-pop');
     if (!pop) return;
     const alerts = getAlerts();
+    const opsCrit = global.WMS_OPS?.getCriticalAlerts?.() || [];
+    const opsSectionHtml = opsCrit.length
+      ? `<div class="re-notif-hd" style="border-bottom:1px solid var(--ln)">
+          <h4>${tr('Alerty SLA i odjazdów', 'SLA- & Abholungsalarme')} (${opsCrit.length})</h4>
+          <button type="button" class="btn ghost" data-ops-notif-open="1" style="padding:4px 9px;font-size:11.5px">${tr('Operacje na żywo', 'Live-Vorgänge')}</button>
+        </div>
+        <div class="re-notif-list" style="max-height:170px;border-bottom:1px solid var(--ln)">${opsCrit.map(a => {
+          const title = isDe() ? (a.titleDe || a.titlePl) : a.titlePl;
+          const body = isDe() ? (a.descDe || a.descPl) : a.descPl;
+          return `<button type="button" class="re-notif-item is-critical" data-ops-notif-open="1">
+            <div class="re-notif-title">
+              <span>${esc(title)}</span>
+              <span class="re-st"><i class="re-dot critical"></i>${a.progressText ? esc(a.progressText) : tr('Pilne', 'Eilig')}</span>
+            </div>
+            <div class="re-notif-body">${esc(body)}</div>
+          </button>`;
+        }).join('')}</div>`
+      : '';
     const listHtml = alerts.length
       ? alerts.map(a => {
           const title = isDe() ? a.titleDe : a.titlePl;
@@ -153,12 +173,19 @@
         }).join('')
       : `<div class="re-notif-empty">${tr('Brak pilnych alertów domawiania. Wolnorotujące produkty z bezpiecznym zapasem nie generują powiadomień.', 'Keine dringenden Nachbestell-Alarme. Langsamdreher mit sicherem Bestand erzeugen keine Hinweise.')}</div>`;
 
-    pop.innerHTML = `
+    pop.innerHTML = `${opsSectionHtml}
       <div class="re-notif-hd">
         <h4>${tr('Powiadomienia o domawianiu', 'Nachbestell-Hinweise')} (${alerts.length})</h4>
         <button type="button" class="btn ghost" data-re-notif-open="1" style="padding:4px 9px;font-size:11.5px">${tr('Otwórz Domawianie', 'Nachbestellung')}</button>
       </div>
       <div class="re-notif-list">${listHtml}</div>`;
+
+    pop.querySelectorAll('[data-ops-notif-open]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        toggleNotif(false);
+        callGo('ops');
+      });
+    });
 
     pop.querySelector('[data-re-notif-open]')?.addEventListener('click', () => {
       toggleNotif(false);
@@ -216,7 +243,7 @@
       if (res.ok) {
         const d = await res.json();
         if (d?.ok) {
-          STATE.data = d;
+          STATE.data = visibleReorder(d);
           if (!STATE.seasonDraft) {
             STATE.seasonDraft = JSON.parse(JSON.stringify(d.seasonalPeaks || []));
           }
@@ -250,6 +277,11 @@
     }
   }
 
+  function visibleReorder(data){
+    if(data) for(const key of ['items','alerts']) if(Array.isArray(data[key]))
+      data[key]=data[key].filter(p=>!wmsHiddenSample(p));
+    return data;
+  }
   async function init() {
     bindNotifBellOnce();
     try {
@@ -257,7 +289,7 @@
       if (r.ok) {
         const d = await r.json();
         if (d?.ok) {
-          STATE.data = d;
+          STATE.data = visibleReorder(d);
           STATE.seasonDraft = JSON.parse(JSON.stringify(d.seasonalPeaks || []));
           updateSidebarAndBell();
         }
@@ -1082,7 +1114,7 @@
         });
         const d = await r.json().catch(() => null);
         if (d?.ok && d.state) {
-          STATE.data = d.state;
+          STATE.data = visibleReorder(d.state);
           updateSidebarAndBell();
           render(box);
         }
@@ -1100,7 +1132,7 @@
       });
       const d = await r.json().catch(() => null);
       if (d?.ok && d.state) {
-        STATE.data = d.state;
+        STATE.data = visibleReorder(d.state);
         delete STATE.customQty[activeItem.sku];
         updateSidebarAndBell();
         render(box);
@@ -1120,7 +1152,7 @@
       });
       const d = await r.json().catch(() => null);
       if (d?.ok && d.state) {
-        STATE.data = d.state;
+        STATE.data = visibleReorder(d.state);
         delete STATE.customQty[activeItem.sku];
         updateSidebarAndBell();
         render(box);
@@ -1150,7 +1182,7 @@
       });
       const d = await r.json().catch(() => null);
       if (d?.ok && d.state) {
-        STATE.data = d.state;
+        STATE.data = visibleReorder(d.state);
         delete STATE.customQty[activeItem.sku];
         updateSidebarAndBell();
         render(box);
@@ -1204,7 +1236,7 @@
       });
       const d = await r.json().catch(() => null);
       if (d?.ok) {
-        STATE.data = d;
+        STATE.data = visibleReorder(d);
         STATE.seasonDraft = JSON.parse(JSON.stringify(d.seasonalPeaks || []));
         updateSidebarAndBell();
         render(box);
@@ -1231,7 +1263,7 @@
       });
       const d = await r.json().catch(() => null);
       if (d?.ok) {
-        STATE.data = d;
+        STATE.data = visibleReorder(d);
         updateSidebarAndBell();
         render(box);
         callToast(tr('Zapisano ustawienia silnika i przeliczono zapasy.', 'Engine-Einstellungen gespeichert und neu berechnet.'));
@@ -1259,7 +1291,7 @@
         });
         const d = await r.json().catch(() => null);
         if (d?.ok && d.state) {
-          STATE.data = d.state;
+          STATE.data = visibleReorder(d.state);
           updateSidebarAndBell();
           render(box);
           callToast(tr(`Zaktualizowano parametry ${sku}.`, `Parameter für ${sku} aktualisiert.`));
@@ -1336,6 +1368,7 @@
     openAnalysis,
     openTab,
     toggleNotif,
+    refreshBell: updateSidebarAndBell,
     renderStockCoverBadge
   };
 })(window);

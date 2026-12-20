@@ -493,7 +493,7 @@ const Studio=(()=>{
     <button type="button" data-bold title="Ctrl+B"><b>B</b></button>
     <button type="button" data-h>${t('Nagłówek','Überschrift')}</button>
     <button type="button" data-li>• ${t('Lista','Liste')}</button>
-    <button type="button" data-check aria-label="${t('Zielony znacznik','Häkchen')}">✅</button>
+    <button type="button" data-check aria-label="${t('Zielony znacznik','Häkchen')}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8l4 4 8-8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     <button type="button" data-spec>+ ${t('Specyfikacja','Daten')}</button>
     <button type="button" data-copy-allegro-html title="${t('Kopiuj czysty HTML zgodny z API Allegro','Reines Allegro-API-HTML kopieren')}">${t('Kopiuj HTML Allegro','Allegro-HTML kopieren')}</button>
     <button type="button" data-preview>${t('Podgląd oferty','Vorschau')} ↗</button>

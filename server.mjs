@@ -57,6 +57,8 @@ import {
 } from './automations-engine.mjs';
 import { createReorderStore } from './wms-reorder-engine.mjs';
 import { createShopifyMailService } from './wms-shopify-mail.mjs';
+import { hallRoutes } from './wms-hall-layout.mjs';
+import { createOpsStore } from './wms-ops-engine.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -6214,6 +6216,74 @@ async function handleReorderRoutes(req, res, parsedUrl, pathname) {
   return true;
 }
 
+/* ==================== Operacje na żywo + Alerty SLA (/api/ops/*) ==================== */
+const handleHall = hallRoutes({dir:DATA_DIR,readBody,writeJsonAtomic,sendJson});
+const OPS_DATA_FILE = path.join(DATA_DIR, 'ops-activity-data.json');
+const opsStore = createOpsStore(OPS_DATA_FILE);
+
+const opsSlaTimer = setInterval(() => {
+  try {
+    opsStore.tickSla();
+  } catch {}
+}, 15000);
+opsSlaTimer.unref?.();
+
+async function handleOpsRoutes(req, res, parsedUrl, pathname) {
+  if (!pathname.startsWith('/api/ops')) return false;
+
+  if (req.method === 'GET' && pathname === '/api/ops/state') {
+    const limit = Number(parsedUrl.searchParams.get('limit') || 120);
+    sendJson(res, 200, opsStore.getState({ limit, plan: parsedUrl.searchParams.get('plan') }));
+    return true;
+  }
+
+  if (req.method === 'POST' && pathname === '/api/ops/event') {
+    const body = await readBody(req, 128 * 1024).catch(() => ({}));
+    const out = opsStore.recordEvent(body || {});
+    sendJson(res, 201, out);
+    return true;
+  }
+
+  if (req.method === 'POST' && pathname === '/api/ops/tasks') {
+    const body = await readBody(req, 128 * 1024).catch(() => ({}));
+    const out = opsStore.createTask(body || {});
+    sendJson(res, 201, out);
+    return true;
+  }
+
+  const alertActMatch = pathname.match(/^\/api\/ops\/alerts\/([^/]+)\/action$/);
+  if (alertActMatch && req.method === 'POST') {
+    const alertId = decodeURIComponent(alertActMatch[1]);
+    const body = await readBody(req, 64 * 1024).catch(() => ({}));
+    const out = opsStore.performAlertAction(alertId, body || {});
+    sendJson(res, out.ok ? 200 : (out.status || 400), out);
+    return true;
+  }
+
+  if (req.method === 'GET' && pathname === '/api/ops/audit') {
+    const q = parsedUrl.searchParams.get('q') || '';
+    sendJson(res, 200, opsStore.queryAudit(q));
+    return true;
+  }
+
+  if (req.method === 'GET' && pathname === '/api/ops/export.csv') {
+    const q = parsedUrl.searchParams.get('q') || '';
+    const carrier = parsedUrl.searchParams.get('carrier') || '';
+    const csv = opsStore.exportCsv({ q, carrier });
+    res.writeHead(200, {
+      'Content-Type': 'text/csv; charset=utf-8',
+      'Content-Disposition': 'attachment; filename="wms-operacje-audyt.csv"',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff'
+    });
+    res.end(csv);
+    return true;
+  }
+
+  sendJson(res, 404, { ok: false, error: 'Nieznany endpoint modułu Operacje na żywo.' });
+  return true;
+}
+
 /* ==================== Static File Serving ==================== */
 
 const ALLOWED_STATIC_FILES = new Set([
@@ -6225,6 +6295,9 @@ const ALLOWED_STATIC_FILES = new Set([
   'wms-automations.css',
   'wms-reorder.js',
   'wms-reorder.css',
+  'wms-hall-model.js', 'wms-hall-builder.js', 'wms-hall-builder.css',
+  'wms-ops.js',
+  'wms-ops.css',
   'wms-labor-dispatch.js',
   'wms-i18n.js',
   'wms-bridge.js',
@@ -6252,7 +6325,7 @@ function isAllowedStaticRelativePath(relPath) {
     'vision/LICENSES.txt'
   ].includes(norm)) return true;
   const low = norm.toLowerCase();
-  if (/\.(key|enc\.json|mjs|bat|zip)$/i.test(norm) || low === 'stores-data.json' || low === 'carriers-data.json' || low === 'automations-data.json' || low === 'automations-engine.mjs' || low === 'messages-data.json' || low === 'shopify-mail-config.json' || low === 'wms-shopify-mail.mjs' || low === 'reorder-data.json' || low === 'wms-reorder-engine.mjs' || low === 'products-catalog.json') return false;
+  if (/\.(key|enc\.json|mjs|bat|zip)$/i.test(norm) || low === 'stores-data.json' || low === 'carriers-data.json' || low === 'automations-data.json' || low === 'automations-engine.mjs' || low === 'messages-data.json' || low === 'shopify-mail-config.json' || low === 'wms-shopify-mail.mjs' || low === 'reorder-data.json' || low === 'wms-reorder-engine.mjs' || low === 'hall-layout-data.json' || low === 'ops-activity-data.json' || low === 'wms-ops-engine.mjs' || low === 'products-catalog.json') return false;
   if (ALLOWED_STATIC_FILES.has(norm)) return true;
   if (norm.startsWith('logos/') && /\.(png|svg|jpg|jpeg|webp|ico)$/i.test(norm)) return true;
   if (norm.startsWith('products/') && /\.(png|jpg|jpeg|webp)$/i.test(norm)) return true;
@@ -6324,7 +6397,7 @@ const server = http.createServer(async (req, res) => {
   const originUrl = `http://${req.headers.host || `${HOST}:${PORT}`}`;
 
   try {
-    if (pathname.startsWith('/api/') && !pathname.startsWith('/api/carriers/webhooks/') && pathname !== '/api/messages/contact' && req.method !== 'GET' && req.method !== 'HEAD') {
+    if (pathname.startsWith('/api/') && !pathname.startsWith('/api/carriers/webhooks/') && pathname !== '/api/messages/contact' && (pathname.startsWith('/api/ops/') || (req.method !== 'GET' && req.method !== 'HEAD'))) {
       if (!isTrustedLocalOrigin(req)) {
         return sendJson(res, 403, { ok: false, error: 'Niedozwolone żądanie spoza lokalnego panelu WMS.' });
       }
@@ -6378,6 +6451,10 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (await handleReorderRoutes(req, res, parsedUrl, pathname)) {
+      return;
+    }
+    if (pathname === '/api/hall-layout' || pathname.startsWith('/api/hall-layout/')) return await handleHall(req,res,pathname);
+    if (await handleOpsRoutes(req, res, parsedUrl, pathname)) {
       return;
     }
 
@@ -7129,8 +7206,8 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-process.on('SIGINT', () => { clearInterval(storeAutoSyncTimer); clearInterval(carrierPollTimer); shopifyMailService.stopBackgroundSync(); codexClient.stop(); agyClient.stop(); process.exit(0); });
-process.on('SIGTERM', () => { clearInterval(storeAutoSyncTimer); clearInterval(carrierPollTimer); shopifyMailService.stopBackgroundSync(); codexClient.stop(); agyClient.stop(); process.exit(0); });
+process.on('SIGINT', () => { clearInterval(storeAutoSyncTimer); clearInterval(carrierPollTimer); shopifyMailService.stopBackgroundSync(); clearInterval(opsSlaTimer); codexClient.stop(); agyClient.stop(); process.exit(0); });
+process.on('SIGTERM', () => { clearInterval(storeAutoSyncTimer); clearInterval(carrierPollTimer); shopifyMailService.stopBackgroundSync(); clearInterval(opsSlaTimer); codexClient.stop(); agyClient.stop(); process.exit(0); });
 
 server.on('error', err => {
   if (err && err.code === 'EADDRINUSE') {

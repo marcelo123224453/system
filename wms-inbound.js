@@ -1651,6 +1651,7 @@ function wmsInboundReceiveDialog(receiptId){
   const planRes=wmsAiPlanPutaway();
   const mismatch=receipt.lines.some(l=>l.actual!==l.expected);
   log('Przyjęcie',receipt.id+': '+receipt.supplier+', '+receipt.lines.reduce((a,l)=>a+(l.actual||0),0)+' szt. policzono'+(mismatch?' z rozbieżnością':'')+(ssccAssigned?' · re-use SSCC':'')+(planRes.fillCount?` · dopełnienia kartonów: ${planRes.fillCount}`:''));
+  window.wmsOpsLog?.({eventType:'INBOUND_RECEIVE',entityType:'lpn',entityId:receipt.id,title:`Przyjęto dostawę ${receipt.id} (${receipt.supplier})`,fromLoc:receipt.dock||'RAMPA',toLoc:'STAGE-IN',qtyDelta:receipt.lines.reduce((a,l)=>a+(l.actual||0),0),severity:mismatch?'warn':'info'});
   close_();render();
   toast('Przyjęcie zapisane · '+created.length+' etykiet LPN'+(planRes.fillCount?` · AI zaplanowało ${planRes.fillCount} dopełnień otwartych kartonów`:' · Planer AI wyznaczył półki'));
  };
@@ -1987,6 +1988,7 @@ function wmsInboundOpenPutaway(taskId){
   if(!stillOpen&&task.sourceLoc&&!wmsInboundState.lpns.some(x=>x.code!==lpn.code&&(x.loc===task.sourceLoc||x.sourceLoc===task.sourceLoc)&&['quarantine','putaway_pending'].includes(x.status)))wmsInboundRestoreLocType(task.sourceLoc,lpn.locTypeBefore);
   rebuild();wmsInboundSave();
   log('Odkładanie',`${lpn.code}${task.splitTotal>1?` (${task.splitPart}/${task.splitTotal})`:''}: ${p.name}, ${task.sourceLoc?task.sourceLoc+' → ':''}${dest}${resolved.byCheckDigit?' (CD '+cd+')':''}`,String(task.qty));
+  window.wmsOpsLog?.({eventType:'PUTAWAY',entityType:'lpn',entityId:lpn.code,title:`Odłożono ${p.name} (${p.sku}) na półkę ${dest}`,fromLoc:task.sourceLoc||'STAGE-IN',toLoc:dest,qtyDelta:Number(task.qty)||0,source:'scanner'});
   close_();render();
   toast(`${lpn.code}${task.splitTotal>1?` (część ${task.splitPart}/${task.splitTotal})`:''}: odłożono ${task.qty} szt. na ${dest}${resolved.byCheckDigit?' (CD '+cd+')':''}`);
  };
@@ -2255,7 +2257,7 @@ function wmsInboundRender(box){
   h+='<div class="card wms-route-card" id="wms-ai-putaway-card">'+
    '<div class="wms-plan-hd"><div><h3>Planer odkładania AI — Półki i Trasa <small>'+route.length+' przystanków · ok. '+plan.meters+' m · '+esc(plan.strategyLabel)+'</small></h3>'+
    '<p class="muted" style="margin-top:3px">Priorytet #1: dopełnianie otwartych kartonów (z automatycznym podziałem na dopełnienie + nadwyżkę i ścisłą ochroną FEFO). Następnie scoring 0–100 pkt.</p></div>'+
-   '<div class="act"><button type="button" class="btn dark" data-act="wmsOpenPutawayMap:3d">Pokaż trasę na Mapie 3D</button><button type="button" class="btn" data-act="wmsOpenPutawayMap:2d">Mapa 2D</button><button type="button" class="btn" data-act="wmsReplanPutaway">Przelicz plan półek AI</button><button type="button" class="btn ghost" data-act="wmsAskAiPutaway">Zapytaj AI</button></div></div>'+
+   '<div class="act"><button type="button" class="btn dark" data-act="wmsOpenPutawayMap:3d">Pokaż trasę na Mapie 3D</button><button type="button" class="btn" data-act="wmsOpenPutawayMap:2d">Mapa 2D</button><button type="button" class="btn" data-act="wmsReplanPutaway">Przelicz plan półek AI</button><button type="button" class="btn" style="border:1px solid var(--ac);color:var(--ink);background:var(--surface)" data-act="wmsAskAiPutaway">Zapytaj AI</button></div></div>'+
    '<div class="tools" style="margin:10px 0;justify-content:space-between">'+stratSeg+fillToggleHtml+'</div>'+
    fillStatPill+clusterBadges+lifoHtml+
    table(['Stop','Lokalizacja & CD','Etykiety LPN / towar','Ocena AI & Dlaczego tu (AI)','Kurs / sprzęt',''],route.map(s=>
@@ -2270,7 +2272,7 @@ function wmsInboundRender(box){
    '</div>';
  }else{
   h+='<div class="card" id="wms-ai-putaway-card"><div class="wms-plan-hd"><div><h3>Planer odkładania AI — Półki i Trasa</h3><p class="muted">'+(openTasks.length?'Część etykiet nie ma jeszcze sugerowanej wolnej lokacji. Kliknij „Przelicz plan półek AI” albo wskaż wolne miejsce ręcznie.':'Po przyjęciu towaru na rampie pojawią się tu etykiety LPN, automatyczne dopełnienia otwartych kartonów, punktacja półek AI, Check Digit i interaktywna trasa 2D/3D.')+'</p></div>'+
-   '<div class="act"><button type="button" class="btn" data-go="carriers">Otwórz Dostawy DO magazynu</button><button type="button" class="btn ghost" data-act="wmsAskAiPutaway">Zapytaj AI o rozłożenie</button></div></div><div class="tools" style="margin:10px 0 0">'+fillToggleHtml+'</div></div>';
+   '<div class="act"><button type="button" class="btn" data-go="carriers">Otwórz Dostawy DO magazynu</button><button type="button" class="btn" style="border:1px solid var(--ac);color:var(--ink);background:var(--surface)" data-act="wmsAskAiPutaway">Zapytaj AI o rozłożenie</button></div></div><div class="tools" style="margin:10px 0 0">'+fillToggleHtml+'</div></div>';
  }
 
  const poRows=pos.map(po=>{

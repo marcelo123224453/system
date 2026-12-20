@@ -186,7 +186,7 @@
     const nowMins = now.getHours() * 60 + now.getMinutes();
     const targetMins = Number(m[1]) * 60 + Number(m[2]);
     const diff = targetMins - nowMins;
-    if (diff >= 15 && diff <= 420) return diff;
+    if (Number(m[1])<24 && Number(m[2])<60) return Math.max(0,diff);
     return fallbackMin;
   }
 
@@ -504,7 +504,7 @@
     const liveGear = Array.isArray(hostCtx.gear) ? hostCtx.gear : [];
     const cutMap = hostCtx.cutoffs || { InPost: '13:00', DHL: '15:00', DPD: '16:00', UPS: '17:00' };
 
-    const carriersSet = new Set();
+    const carriersSet = new Set(Object.keys(cutMap));
     for (const o of liveOrders) if (o?.carrier) carriersSet.add(o.carrier);
     if (!carriersSet.size) ['InPost', 'DHL', 'DPD', 'UPS'].forEach(c => carriersSet.add(c));
     const carrierList = [...carriersSet];
@@ -896,7 +896,7 @@
         packedPacks: wave.packedPacks,
         remaining,
         cutoffMin,
-        cutoffClock: formatEtaClock(cutoffMin),
+        cutoffClock: wave.cutoffClockLabel || formatEtaClock(cutoffMin),
         assignedWorkerIds: activeAssigned.map(w => w.id),
         assignedNames: activeAssigned.map(w => w.name),
         rampWorkerId: wave.rampWorkerId,
@@ -935,6 +935,21 @@
     }
 
     function analyze(refDate = todayIso()) {
+      if(state.dataMode==='live'){
+        const plan=wmsDispatchPlan();
+        for(const row of plan){
+          let w=state.waves.find(x=>x.carrier===row.carrier);
+          if(!w){
+            w={id:'WAVE-'+row.carrier.toUpperCase(),carrier:row.carrier,dock:'Brama '+(state.waves.length+1),assignedWorkerIds:[],rampWorkerId:null};
+            state.waves.push(w);
+          }
+          w.cutoffClockLabel=row.clock;
+          w.cutoffMin=Math.max(0,row.minutesLeft);
+          w.packedPacks=Number(w.packedPacks)||0;
+          w.totalPacks=row.count+w.packedPacks;
+          
+        }
+      }
       const waveMetrics = state.waves
         .map(w => computeWaveMetric(w, state.workers))
         .sort((a, b) => a.cutoffMin - b.cutoffMin);
@@ -1598,7 +1613,7 @@
             carrier: wave.carrier, dock: wave.dock, refId: wave.id, etaMin: Math.max(5, wave.cutoffMin - 10), steps: customSteps, status: 'pending', assignedBy: 'Dyspozytor AI'
           }));
         }
-        notifyWorkerScanner(w.id, 'high', `Wydanie kurierowi ${wave.carrier} (${wave.dock})`, `Zgłoś się na ${wave.dock} na 10 min przed podjazdem (${formatEtaClock(wave.cutoffMin)}). Zeskanuj manifest i przekaż paczki.`);
+        notifyWorkerScanner(w.id, 'high', `Wydanie kurierowi ${wave.carrier} (${wave.dock})`, `Zgłoś się na ${wave.dock} na 10 min przed podjazdem (${wave.cutoffClockLabel || formatEtaClock(wave.cutoffMin)}). Zeskanuj manifest i przekaż paczki.`);
         markWorkerFlash(w.id, true);
         notify('ai', `Wyznaczono obsadę rampy dla ${wave.carrier}`, `${w.name} obsłuży ${wave.dock} i wydanie manifestu ${wave.carrier}.`, w.id);
         wmsLogSafe('Dyspozytor', `Rampa ${wave.dock} (${wave.carrier}): ${w.name}`);
@@ -1781,6 +1796,16 @@
       if (zone && String(zone).trim()) w.zone = stripEmoji(zone);
       w.tasks.unshift(task);
       markWorkerFlash(w.id, true);
+      window.wmsOpsLog?.({
+        eventType: 'TASK_ASSIGN',
+        entityType: 'task',
+        entityId: task.id || refId || kind,
+        title: `Przydzielono ${w.name}: ${task.title || kind}`,
+        fromLoc: 'DYSPOZYTOR',
+        toLoc: w.zone || 'HALA',
+        carrier: carrier || '',
+        zone: w.zone || ''
+      });
 
       if (kind === 'pack_carrier') {
         const wave = state.waves.find(x => (refId && x.id === refId) || (carrier && x.carrier.toLowerCase() === String(carrier).toLowerCase()));
@@ -2349,7 +2374,7 @@
       const wave = st?.waves?.find(x => x.id === task.refId);
       if (wave) {
         badgeLabel = `${wave.carrier} · ${wave.dock}`;
-        deadlineLabel = `${tr('odbiór za', 'Abholung in')} ${wave.cutoffMin} min (${formatEtaClock(wave.cutoffMin)})`;
+        deadlineLabel = `${tr('odbiór za', 'Abholung in')} ${wave.cutoffMin} min (${wave.cutoffClockLabel || formatEtaClock(wave.cutoffMin)})`;
         if (task.kind === 'pack_carrier' && wave.totalPacks > 0) {
           const wavePct = Math.round((wave.packedPacks / wave.totalPacks) * 100);
           counterLabel = `${wave.packedPacks} / ${wave.totalPacks} ${tr('paczek', 'Pakete')}`;
@@ -2551,7 +2576,7 @@
     const activeTask = openTasks.find(t => t.status === 'issue') || openTasks.find(t => t.status === 'in_progress') || openTasks[0] || null;
     const queuedTasks = activeTask ? openTasks.filter(t => t.id !== activeTask.id) : [];
     const doneTasks = w.tasks.filter(t => t.status === 'done');
-    const nearestWave = a.waveMetrics.find(wm => wm.remaining > 0) || a.waveMetrics[0];
+    const nearestWave = a.waveMetrics.filter(w=>w.cutoffMin>0).sort((a,b)=>a.cutoffMin-b.cutoffMin)[0];
 
     modal(`<div class="ld-scanner-modal">
       <div class="ld-scn-phone-bar">
@@ -3694,7 +3719,7 @@
     const st = eng.getState();
     const ai = eng.getAiState();
     const a = eng.analyze();
-    const topWave = a.waveMetrics.find(w => w.remaining > 0) || a.waveMetrics[0];
+    const topWave = a.waveMetrics.filter(w=>w.cutoffMin>0).sort((a,b)=>a.cutoffMin-b.cutoffMin)[0];
 
     const hadRoot = Boolean(box?.querySelector?.('.ld-root'));
     const shouldAnimateEnter = opts.forceAnimate === true || (!opts.silent && (!hadRoot || lastRenderedSubTab !== st.subTab));
