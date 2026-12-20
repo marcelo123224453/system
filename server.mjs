@@ -6227,6 +6227,9 @@ const ALLOWED_STATIC_FILES = new Set([
   'wms-reorder.css',
   'wms-labor-dispatch.js',
   'wms-i18n.js',
+  'wms-bridge.js',
+  'phone-decoder.js',
+  'phone-zxing.js',
   'wms-workspace.js',
   'wms-workspace.css',
   'wms-themes.css',
@@ -7040,6 +7043,75 @@ const server = http.createServer(async (req, res) => {
         return {provider,resolvedModel,message,latencyMs,usage};
       },v=>typeof v?.message?.content==='string'&&v.message.content.trim().length>40&&!v.message.tool_calls?.length):await runChat();
       return sendJson(res,200,{ok:true,...resChat,...(resChat.fromCache?{usage:null,latencyMs:0}:{})});
+    }
+
+    // Wymiana danych między panelem a aplikacją pracownika (wms-bridge.js).
+    if (pathname === '/api/wms/shared') {
+      const file = process.env.WMS_STATE || path.join(__dirname, 'wms-shared-state.json');
+      // Najpierw całe body, potem plik: dwa zapisy naraz nie zgubią zdarzenia.
+      const body = req.method === 'POST' ? await readBody(req, 40 * 1024 * 1024) : null;
+      let state = { snapshot: null, events: [], db: null, rev: 0 };
+      try { state = { ...state, ...JSON.parse(fs.readFileSync(file, 'utf8')) }; } catch (e) { if (e.code !== 'ENOENT') throw e; }
+      const save = () => { fs.writeFileSync(file + '.tmp', JSON.stringify(state)); fs.renameSync(file + '.tmp', file); };
+      // Rezerwacje zadań wygasają po 15 minutach.
+      const claims = Object.fromEntries(Object.entries(state.claims || {}).filter(([, c]) => Date.now() - c.at < 15 * 60000));
+      if (body) {
+        if (body.login) {
+          // PIN pracownika: pierwsze logowanie go ustawia.
+          const { id, pin } = body.login;
+          if (!Number.isInteger(id) || !/^\d{4}$/.test(pin)) return sendJson(res, 400, { ok: false });
+          const fail = (globalThis.wmsPinFails ||= {});
+          if ((fail[id]?.until || 0) > Date.now()) return sendJson(res, 429, { ok: false, error: 'wait' });
+          const hash = crypto.scryptSync(pin, 'wms-pin-' + id, 16).toString('hex');
+          state.pins ||= {};
+          if (state.pins[id] && state.pins[id] !== hash) {
+            const n = (fail[id]?.n || 0) + 1;
+            fail[id] = n >= 5 ? { n: 0, until: Date.now() + 60000 } : { n };
+            return sendJson(res, 403, { ok: false });
+          }
+          delete fail[id];
+          state.pins[id] = hash; save();
+          return sendJson(res, 200, { ok: true });
+        }
+        if (body.claim === '*') {
+          state.claims = Object.fromEntries(Object.entries(claims).filter(([, c]) => c.who !== body.who)); save();
+          return sendJson(res, 200, { ok: true, claims: state.claims });
+        }
+        if (body.claim) {
+          const taken = claims[body.claim] && claims[body.claim].who !== body.who;
+          if (!taken) claims[body.claim] = { who: body.who, at: Date.now() };
+          state.claims = claims; save();
+          return sendJson(res, 200, { ok: !taken, claims });
+        }
+        if (body.db) {
+          if (body.rev !== state.rev) return sendJson(res, 409, { ok: false, rev: state.rev });
+          state.db = body.db;
+          state.snapshot = body.snapshot;
+          state.rev++;
+          save();
+        }
+        // uid: telefon może wysłać to samo drugi raz po zerwaniu sieci.
+        let n;
+        if (body.event?.type) {
+          n = body.event.uid ? state.events.findIndex(e => e.uid === body.event.uid) + 1 : 0;
+          if (!n) { n = state.events.push(body.event); save(); }
+        }
+        return sendJson(res, 200, { ok: true, rev: state.rev, n });
+      }
+      const photo = parsedUrl.searchParams.get('photo');
+      if (photo) {
+        const p = state.db?.prods.find(p => p.sku === photo);
+        const m = /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(p?.gallery?.[0]?.src || p?.img || '');
+        if (!m) { res.writeHead(404); return res.end(); }
+        res.writeHead(200, { 'Content-Type': m[1], 'Cache-Control': 'no-store' });
+        return res.end(Buffer.from(m[2], 'base64'));
+      }
+      return sendJson(res, 200, { ok: true, rev: state.rev, claims, snapshot: state.snapshot, db: parsedUrl.searchParams.has('full') ? state.db : undefined, events: state.events.slice(Number(parsedUrl.searchParams.get('since')) || 0) });
+    }
+
+    if (req.method === 'GET' && pathname === '/pracownik') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      return res.end(fs.readFileSync(path.join(__dirname, 'aplikacja pracownika', 'index.html')));
     }
 
     if (req.method === 'GET' || req.method === 'HEAD') {
