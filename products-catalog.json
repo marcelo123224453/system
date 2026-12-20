@@ -1,0 +1,48 @@
+{
+  "updatedAt": "2026-12-19T21:33:22.452Z",
+  "removed": {},
+  "items": {
+    "SKU-1035": {
+      "sku": "SKU-1035",
+      "brand": "Lego",
+      "condition": "new",
+      "name": "Zestaw konstrukcyjny LEGO Speed Champions Porsche 911 GT3 rs 77239",
+      "description": "# LEGO Speed Champions Porsche 911 GT3 RS – zestaw do samodzielnego złożenia\n\nZestaw LEGO Speed Champions Porsche 911 GT3 RS 77239 pozwala odtworzyć sylwetkę sportowego samochodu z klocków. To propozycja dla miłośników motoryzacji i budowania, którzy chcą połączyć twórczą rozrywkę z motoryzacyjnym wątkiem na półce. Model należy do linii Speed Champions inspirowanej samochodami sportowymi.\n\n## Najważniejsze zalety\n\n- **Seria Speed Champions:** linia inspirowana samochodami sportowymi, dzięki której model wpisuje się w motoryzacyjną kolekcję.\n- **Wierne odwzorowanie Porsche 911 GT3 RS:** charakterystyczny wariant pojazdu łatwy do rozpoznania po sylwetce.\n- **Numer katalogowy 77239:** konkretna oznaka ułatwiająca wybór właściwego zestawu LEGO.\n- **Samodzielne budowanie:** składanie konstrukcji rozwija wyobraźnię i zdolności manualne.\n- **Zabawa i kolekcja:** po złożeniu model może stać się elementem ekspozycji na półce.\n- **Stan nowy:** zestaw nieużywany, zgodnie z podanym opisem.\n\n## Funkcje i zastosowanie\n\nZestaw sprawdzi się do codziennej, twórczej rozrywki oraz jako element kolekcji motoryzacyjnej. Samodzielne składanie pozwala skupić się na odtworzeniu sylwetki sportowego auta z linii Speed Champions.\n\nModel przeznaczony jest dla osób, które łączą zainteresowanie motoryzacją z budowaniem z klocków. Po złożeniu może pełnić rolę eksponatu na półce obok innych zestawów serii.\n\n## Co znajdziesz w zestawie\n\n- Elementy konstrukcyjne do samodzielnego zbudowania modelu Porsche 911 GT3 RS.\n- Zestaw serii Speed Champions z numerem katalogowym 77239, w stanie nowym.\n\n## Specyfikacja techniczna\n\n- **Marka:** Lego\n- **Seria:** Speed Champions\n- **Model:** Porsche 911 GT3 RS\n- **Numer katalogowy:** 77239\n- **EAN / GTIN:** 5702017816074\n- **Stan:** Nowy\n- **Kategoria:** Zabawki\n\n## Dla kogo i bezpieczeństwo\n\nZestaw jest skierowany do miłośników motoryzacji oraz osób budujących z klocków, którzy szukają modelu z rozpoznawalnego wariantu Porsche. Opis produktu wskazuje również na możliwość wykorzystania go jako elementu kolekcji motoryzacyjnej na półce.",
+      "cat": "Zabawki",
+      "price": 200,
+      "cost": 0,
+      "qty": 3,
+      "min": 10,
+      "kg": 0.5,
+      "dims": [
+        20,
+        15,
+        10
+      ],
+      "cartonCap": 24,
+      "supplierCode": "",
+      "dated": false,
+      "gallery": [
+        {
+          "src": "https://go-upc.s3.amazonaws.com/images/462807201.jpeg",
+          "origin": "https://go-upc.s3.amazonaws.com/images/462807201.jpeg",
+          "approved": false,
+          "original": "",
+          "size": 1024,
+          "fingerprint": ""
+        }
+      ],
+      "img": "https://go-upc.s3.amazonaws.com/images/462807201.jpeg",
+      "logo": null,
+      "model": "77239",
+      "eans": [
+        "5702017816074"
+      ],
+      "loc": "A-04-3",
+      "isBase": true,
+      "currency": "PLN",
+      "publications": {},
+      "updatedAt": "2026-12-19T21:33:22.452Z"
+    }
+  }
+}

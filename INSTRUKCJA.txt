@@ -1,0 +1,417 @@
+MAGAZYN WMS - DASHBOARD Z ASYSTENTEM AI, SKLEPAMI I CENTRUM KURIEROW (v2.14.0)
+==============================================================================
+
+AKTUALIZACJA I PIERWSZE URUCHOMIENIE
+1. Zakończ dotychczasowy serwer WMS w jego oknie skrótem Ctrl+C.
+2. Zachowaj kopię folderu programu. Wypakuj całą paczkę do tego samego folderu,
+   razem z katalogami logos, products oraz vision (nowy model vision/silueta.onnx).
+   Nie usuwaj pozostałych plików konfiguracji i danych.
+3. Uruchom START_WMS.bat. Wymaga Node.js. Otwórz http://127.0.0.1:4173
+   w tym samym profilu przeglądarki, a po aktualizacji naciśnij Ctrl+F5.
+   Jeśli port jest zajęty, program pokaże komunikat i pozostawi inne procesy w spokoju.
+
+WERSJA 2.14.0 | SKANOWANIE SERYJNE
+
+1. Wejdź w Magazyn → Skanuj serię. Gdy masz już skany, przycisk nosi nazwę Kolejka (n).
+   Skanuj kolejne kody z Enterem lub wklej listę kodów oddzielonych spacjami albo wierszami.
+   Powtórzenie podnosi licznik. Na karcie wybierz „Wpisz n szt.”, jeśli chcesz użyć tej ilości.
+   Towar już zapisany w WMS otworzysz w edytorze. Liczba sztuk nie zmienia się samoczynnie.
+2. Przy aktywnym koncie Asystenta AI hurtowni opisy rozpoznanych produktów powstają kolejno,
+   według pierwszego skanu. Możesz wstrzymać AI. Limit konta zatrzymuje generowanie opisów,
+   a wyszukiwanie katalogowe nadal działa. Po odnowieniu limitu wybierz „Wznów AI”.
+   Bez konta nadal dostaniesz dostępne dane katalogowe. Zaloguj się i odśwież widok, aby wznowić.
+3. Jeżeli cała partia ma ten sam stan, wybierz go przed skanowaniem. WMS spróbuje porównać
+   oferty z tą samą wersją i stanem. Sprawdź propozycję ceny, wariant, wymiary, opis i zdjęcia.
+   Do czasu Twojego zapisu są to szkice. Sam skan niczego nie publikuje.
+4. Skan pozostaje w tej przeglądarce pod tym samym adresem WMS. Możesz przejść do innego
+   widoku w WMS. Po zamknięciu strony kolejne zadania ruszą dopiero po jej ponownym otwarciu.
+   Po chwilowym błędzie bazy WMS podejmie do dwóch ponownych prób. Możesz użyć „Ponów braki”.
+   Przy nieznanym produkcie dodaj zdjęcie lub podaj nazwę z opakowania. Sam numer nie opisuje towaru.
+5. Udane wyszukiwania z publicznych źródeł są zapisywane lokalnie w scan-cache-v1 na 14 dni.
+   Jeśli serwis potem nie odpowiada, WMS może pokazać starszą kopię z ostrzeżeniem.
+   Pamięć katalogu nie zawiera cen ani odpowiedzi AI. Zdjęcia z linków nadal wymagają internetu.
+   Cztery przykładowe karty lokalne obejmują Wooden Story, KAMP, OSHEE i Meteor.
+   Dane dla 5904730426015 pochodzą ze strony producenta
+   https://woodenstory.pl/products/wooden-natural-blocks-in-tray-30-pcs
+
+WŁASNY KATALOG HURTOWNI (OPCJONALNIE)
+
+Skopiuj DOSTAWCA-wzor.csv pod nazwą DOSTAWCA.csv w folderze programu. Jeśli używasz osobnego
+folderu danych WMS_DATA_DIR, umieść kopię w nim. Przy aktualizacji zachowaj swój DOSTAWCA.csv.
+Zapisuj jako CSV UTF-8 z separatorem średnikowym. Dla każdej pozycji podaj unikatowy EAN
+i nazwę. Pozostałe kolumny są opcjonalne. Trzymaj EAN jako tekst, aby zachować początkowe zera.
+Podaj masę w kg, wymiary w cm i ewentualnie adresy HTTPS do zdjęć, których możesz używać.
+Plik do 16 MiB. Podwójny EAN wymaga poprawienia pliku. Zapisz poprawki i ponów wyszukiwanie.
+Karty z tego pliku mają pierwszeństwo w skanowaniu. WMS czyta je lokalnie. Podczas generowania
+opisów przekazuje dane rozpoznanej pozycji do zalogowanego Asystenta AI. Pomiń dane poufne.
+
+WERSJA 2.13.0 | STUDIO OFERT
+
+Magazyn → Dodaj produkt lub Edytuj
+1. Wpisz lub zeskanuj kod EAN. Porównaj nazwę, model, jednostki i zawartość zestawu z towarem.
+   Dane katalogowe bywają niepełne. Skan nie zastępuje kontroli wariantu ani stanu egzemplarza.
+2. Przeciągnij do sześciu własnych ujęć lub wybierz kilka plików jednocześnie. Wybierz miniaturę,
+   aby ustawić zdjęcie główne, usunąć ujęcie lub poprawić tło. Dobre ujęcia pokazują całość,
+   tył, boki, zbliżenie detalu, oznaczenia i akcesoria. Przy zwrocie pokaż także wady.
+   W oknie Usuń tło ustaw próg, usuń odblask na tle albo przywróć brakujący fragment pędzlem.
+   Sprawdź podgląd przed zapisaniem. Nie ukrywaj uszkodzeń produktu.
+   Niektóre serwisy blokują obróbkę zdalnego obrazu. Użyj wtedy własnego pliku.
+3. Podczas skanu pierwszeństwo mają zdjęcia z folderu products nazwane EAN-1.jpg do EAN-6.jpg,
+   np. 5900724071940-1.jpg. Działają też jpeg, png i webp (małe litery, do 4 MiB na plik).
+   Gdy znaleziono takie pliki, używamy wyłącznie tych ujęć. Pozostałe możesz dołożyć ręcznie.
+   Bez własnych zdjęć WMS proponuje do sześciu różnych adresów z katalogów. Sprawdź, czy
+   ujęcia faktycznie są różne, czy przedstawiają właściwy model i czy masz licencję na ich użycie.
+   Nie ma gwarancji sześciu zdjęć ani białego tła na każdym zdjęciu. Tło poprawiaj oddzielnie.
+4. Przykładowa karta Meteor dla EAN 5900724071940 znajduje się w supplier-examples.json.
+   Wiadomości o produkcie i odnośniki do zdjęć pochodzą ze strony producenta
+   https://meteor.pl/pl/products/worek-bokserski-meteor-12-kg-wypelniony-treningowy-41401
+   Opis opracowano na podstawie tych danych. Plik zawiera adresy zdjęć, nie licencję ani kopie.
+   Własne dane producentów możesz wprowadzać zgodnie z wzorem w pliku supplier-catalog.json
+   w katalogu danych (domyślnie obok server.mjs). Kluczem jest poprawny handlowy GTIN,
+   języki pl i de zawierają name i description. Pola length, width, height dotyczą produktu
+   w centymetrach, weight jest w kilogramach. W polu images umieszczaj adresy HTTPS.
+   Własne wpisy mają pierwszeństwo. Wersja przykładowa nie jest bazą wszystkich produktów Meteor.
+5. Użyj pogrubienia (Ctrl+B), nagłówków, listy lub znacznika ✅. Dodaj rzeczywiste parametry
+   przez Specyfikacja. Puste pola są pomijane. Wymiary opakowania opisuj osobno.
+   Podgląd oferty pokazuje układ tekstu oraz zdjęć. WMS przechowuje do 8000 znaków.
+   Allegro otrzymuje sekcje z tekstem i zdjęciami, tytuł do 75 znaków. Inne platformy
+   mają własne ograniczenia dotyczące tekstu, galerii i formatowania.
+6. Do pracy ze zdjęciem i własnym opisem użyj zalogowanego konta Asystenta AI hurtowni.
+   Sprawdź odpowiedź przed przeniesieniem. Wybierz pola, które chcesz przenieść.
+   Po przeniesieniu pojawi się potwierdzenie przez 1,2 s. Produkt nadal wymaga zapisu.
+7. Do porównania cen wybierz stan towaru i użyj Porównaj ceny. WMS szuka zgodności
+   kodu lub marki i modelu, wariantu i stanu. Przelicza medianę dostępnych cen w PLN.
+   Jedna zgodna oferta jest tak oznaczana. Dane katalogowe są wyświetlane osobno.
+   Nie liczymy samych skrótów z wyszukiwarki ani kwot zaproponowanych bez źródeł przez AI.
+   Niektóre sklepy nie udostępniają danych do porównania. Brak wyniku oznacza ręczne ustalenie ceny.
+   Sprawdź linki, kompletność zestawu i aktualną cenę przed zatwierdzeniem.
+8. Przed wysłaniem do sklepu sprawdź prawa do wszystkich materiałów. Używaj własnych zdjęć
+   lub takich, na które masz odpowiednie uprawnienia. Samo zaznaczenie pola nie daje licencji.
+   Na Allegro możesz dodać uprawnione logo marki oferowanego produktu oddzielnie od miniatury.
+   Nie dodawaj logo sklepu, znaku wodnego ani danych kontaktowych w grafice.
+   Zweryfikuj wymagania kategorii, producenta, podmiot odpowiedzialny, ostrzeżenia i informacje
+   o bezpieczeństwie właściwe dla towaru. Program nie potwierdza zgodności prawnej oferty.
+   https://help.allegro.com/pl/sell/c/zasady-dla-zdjec
+   https://help.allegro.com/pl/sell/a/prawa-autorskie-yPWdxkDrecd?marketplaceId=allegro-pl
+
+HISTORIA WCZEŚNIEJSZYCH WERSJI
+NOWOSCI W WERSJI v2.12.0 (SZERSZA BAZA KODOW EAN, NOWY SILNIK WYCIECIA TLA SILUETA, ASYSTENT AI BEZ KLUCZY API I ANIMACJE):
+1. Znacznie szersza baza rozpoznawania kodow GTIN/EAN/UPC/ISBN + czyste tytuly i opisy:
+   - Rozszerzona kaskada wyszukiwania: Open Icecat, Open Food / Beauty / Products Facts (naprawione
+     pobieranie polskich produktow i zdjec), Google Books, Open Library, Go-UPC, UPCitemdb oraz
+     wyszukiwanie publicznych kart produktowych (JSON-LD / OpenGraph) z twardym dopasowaniem kodu GTIN.
+   - Automatyczne mapowanie na 11 kategorii WMS, czyste tytuly i opisy handlowe (bez szablonu GTIN),
+     podpowiedz orientacyjnej ceny rynkowej z linkow zrodlowych oraz opcjonalne wzbogacanie opisu
+     przez podlaczone konto Asystenta AI hurtowni.
+   - Kody wewnetrzne (prefiks 02 i 20-29) oraz bledne cyfry kontrolne nadal sa blokowane lokalnie.
+2. Nowy lokalny silnik usuwania tla (Silueta ONNX + ochrona wnetrza opakowan):
+   - Zastapiono lekki model U2-NetP znacznie dokladniejszym modelem Silueta (vision/silueta.onnx,
+     licencja Apache-2.0) dzialajacym w 100% lokalnie w przegladarce (bez chmury i bez oplat).
+   - Dodano 5% margines brzegowy i wypelnianie zewnetrznego tla (flood-fill), dzieki czemu przezroczyste
+     woreczki, jasne etykiety i brzegi opakowan (np. platki, wafle, kosmetyki) nie dostaja bialych dziur.
+3. Uzupelnianie z AI wylacznie przez zalogowane konto Asystenta AI hurtowni (BEZ kluczy API):
+   - Przycisk "Uzupelnij z AI" wysyla zdjecie, opis, stan i liczbe sztuk bezposrednio do zalogowanego
+     konta hurtowni (Google Antigravity, ChatGPT lub Claude w Ustawienia -> Integracja AI), razem
+     z porownaniem realnych ofert z Allegro, eBay i sklepow — bez wymagania kluczy API.
+   - Przycisk "Otworz w Asystencie AI" przekazuje zdjecie i opis od razu do bocznego panelu Asystenta
+     obok otwartego formularza produktu (bez zaslaniania okna).
+4. Nowa animacja potwierdzenia zapisu i plynne mikroanimacje interfejsu:
+   - Po zapisaniu produktu zielone kolko plynnie sie obraca, obrys domyka okrag, a bialy ptaszek
+     rysuje sie na zywo przed przejsciem do kolejnego produktu z kolejki.
+   - Dodano subtelne przejscia widokow, okien, dymkow czatu, powiadomien, licznika kolejki i podswietlenia
+     nowego wiersza w tabeli Magazynu (w pelni respektujace ustawienie ograniczenia ruchu).
+
+NOWOSCI W WERSJI v2.11.0 (ZDJECIA BEZ TLA, AI Z CENAMI RYNKOWYMI, SKANER + TELEFON, KOLEJKA I USUWANIE):
+1. Naprawa przesylania zdjec z dysku:
+   - Zdjecie wybrane z komputera albo upuszczone w oknie "+ Dodaj produkt" zapisuje sie na serwerze
+     bez wpisywania lokalnej sciezki do pola adresu URL, wiec przycisk "Dalej: platformy" dziala od razu.
+   - Opcja "Z linku" pozwala recznie wkleic publiczny adres http/https.
+2. Lokalne usuwanie tla (biale tlo bez chmury i bez oplat):
+   - Przycisk "Usun tlo" uruchamia lokalny model segmentacji (ONNX Runtime Web + U2-NetP w folderze vision/)
+     bezposrednio w przegladarce na komputerze uzytkownika — zadne zdjecie nie opuszcza urzadzenia.
+   - Przed zapisem widzisz podglad Oryginal vs Podglad na bialym tle oraz masz przycisk "Cofnij".
+3. Uzupelnianie luk z AI + porownanie cen na Allegro, eBay i w sklepach:
+   - Przycisk "Uzupelnij z AI" wymaga zaladowanego zdjecia produktu.
+   - W oknie podajesz krotki kontekst ("Co to za produkt?"), stan (np. Nowy, Zwrot konsumencki, Uzywany),
+     liczbe sztuk i opcjonalnie link do producenta lub konkurencji.
+   - Obecna wersja używa wyłącznie zalogowanego konta Asystenta AI hurtowni.
+   - Propozycje pol i ceny w PLN (wyłącznie gdy potwierdzone linkami) zatwierdzasz pojedynczo przed wstawieniem.
+4. Skaner kodow kreskowych + aparat telefonu (QR) + Kolejka skanow:
+   - Podlaczony skaner USB/Bluetooth (tryb klawiatury + Enter) dziala w widoku Magazynu i w formularzu:
+     zeskanowane kody GTIN/EAN/UPC/ISBN (8/12/13/14 cyfr) sa automatycznie sprawdzane w publicznych bazach
+     produktow (Icecat, UPCitemdb, Open Library, Open Products/Beauty/Food Facts) i uzupelniaja nazwe,
+     opis, marke, kategorie oraz zdjecie (kody wewnetrzne 200-299 nie sa wysylane na zewnatrz).
+   - Przycisk "Telefon" uruchamia krotkotrwaly lokalny mostek HTTP w sieci Wi-Fi (z kodem QR do sparowania),
+     ktory sluzy wylacznie do przesylania zeskanowanych kodow 8/12/13/14 cyfr bez otwierania danych WMS na siec.
+   - Skanowane produkty kumuluja sie w "Kolejce skanow" (najnowsze na gorze, z zapisem szkicow po F5).
+     Przy komputerze wpisujesz tylko cene, stan i wybierasz platformy — po zapisie pojawia sie animacja
+     potwierdzenia i automatycznie otwiera sie kolejny zeskanowany produkt z kolejki.
+5. Trwale usuwanie produktow z magazynu:
+   - W Magazyn -> Edytuj -> "Usun produkt" mozesz na stale usunac produkt z WMS (wymagane przepisanie SKU).
+   - System blokuje usuniecie towaru powiazanego z otwartym zamowieniem, przyjeciem, zwrotem, PO lub zadaniem.
+   - Usuniete SKU sa zapisywane w products-catalog.json, dzieki czemu nie wracaja po odswiezeniu ani synchronizacji.
+
+SHOPIFY · AKTUALIZACJA 2.10.1
+
+1. W Shopify Dev Dashboard otwórz aplikację i utwórz wersję z dostępem do listy lokalizacji.
+   Dla integracji WMS z publikacją i stanem użyj zakresów
+   read_products,read_orders,read_inventory,write_products,write_inventory,read_locations
+   Wydaj wersję (Release). Otwórz aplikację w panelu sklepu i zatwierdź nowe uprawnienie.
+2. W WMS otwórz Ustawienia → Sklepy → Sprawdź Shopify. Test sprawdza uprawnienia
+   i dostępność magazynu bez zmiany ofert. Przy kilku magazynach wybierz Edytuj sklep,
+   podaj ID wybranej lokalizacji z testu i zapisz ustawienia.
+3. Jeżeli produkt powstał w Shopify, ale ma stan 0, nie dodawaj go ponownie.
+   Kliknij Synchronizuj przy sklepie, a następnie Sprawdź Shopify. Przy jednym magazynie
+   możesz porównać dopasowane oferty z WMS i wybrać Uzupełnij stan → Wyślij tylko stan.
+   Przed potwierdzeniem sprawdź nazwę, SKU i ilość. Przycisk zmienia stan w Shopify,
+   bez zmiany ceny, zdjęć, tytułu czy statusu. WMS nie wysyła tych zmian samodzielnie.
+   Jeśli produktu nie ma w sklepie, użyj Magazyn → Edytuj → Platformy.
+4. Opcjonalny test tylko do odczytu w folderze programu to node server.mjs --check-shopify.
+   Zwraca wynik sprawdzenia dostępu bez uruchamiania drugiego serwera i bez zapisywania danych.
+
+NOWOSCI W WERSJI v2.10.0 (ZDJECIA PRODUKTOW, PUBLIKACJA I EDYCJA NA PLATFORMACH, NOWY STYL TABEL):
+- Pulsujacy wskaznik PILNE (bez ramki/kwadratu) w Zamowieniach, Kompletacji, Pakowaniu i na Pulpicie.
+- Czysty wyglad tabeli Magazyn i Zamowien bez „kwadracikow”: lekkie oznaczenia klas ABC,
+  czytelna typografia lokalizacji polek (F-03-2 · B-02-2), spokojne statusy z kolorowa kropka
+  oraz dopasowane zdjecia katalogowe dla wszystkich 24 produktow bazowych (folder products/).
+- Przebudowana Karta produktu (podglad zdjecia ze zmiana 1 kliknieciem, pasek KPI z marza,
+  opis, status publikacji w sklepach, polki z zapelnieniem kartonow i kody EAN/200...).
+- Dwuetapowy kreator "+ Dodaj produkt": Krok 1 (zdjecie z dysku lub URL, tytul, opis, ceny,
+  stan, wymiary, waga, EAN/AI) -> Krok 2 (wybor podlaczonych platform np. Shopify + Allegro
+  z indywidualna cena i automatycznym udostepnieniem bez przelaczania kart).
+- Przycisk "Edytuj" w kazdym wierszu Magazynu: reczna edycja tytulu, opisu, ceny, kosztu,
+  stanu, zdjecia i kodow z automatyczna aktualizacja na wybranych podlaczonych platformach
+  (Shopify, Allegro, WooCommerce i sklepy testowe) oraz trwalym zapisem w products-catalog.json.
+
+PANEL OPERACYJNY PL / DE
+- Ustawienia → Ogólne → Język → Deutsch (DE) lub Polski (PL) → Zapisz zmiany.
+  Po niemiecku wybierz Einstellungen → Allgemein → Sprache → Speichern.
+  Nazwy produktów, treści klientów, wpisy użytkowników i dane z usług pozostają
+  w oryginale. Niektóre odpowiedzi asystenta i komunikaty usług mogą być po polsku.
+- Ustawienia stanowiska zapisują się w tej przeglądarce pod bieżącym adresem.
+  Wybierz ekran startowy, motyw, wielkość tabel, widok mapy, tryb kolektora,
+  wskazówki, dźwięk skanowania, horyzont dat ważności i sposób inwentaryzacji.
+  Zapisz każdą sekcję osobno. Kropka przy sekcji oznacza niezapisane zmiany.
+  Możesz wrócić do nich do czasu odświeżenia strony. Przywrócenie domyślnych
+  wartości też wymaga zapisania.
+- Wysyłka obejmuje dane nadawcy dla etykiet demonstracyjnych i godziny odbiorów.
+  Powiadomienia obejmują liczniki, ostrzeżenia i odczyt danych z serwera.
+  Konta sklepów oraz integracje AI mają oddzielne formularze.
+- Pulpit pokazuje kolejkę zamówień, wysyłki, zadania i godziny odbiorów.
+  Kliknij przewoźnika, aby zobaczyć jego otwarte zamówienia. Lista i tablica
+  korzystają z tych samych filtrów. Liczbę wierszy ustawisz w sekcji Magazyn.
+- Dane demonstracyjne służą do prób. Nie wszystkie operacje demonstracyjne
+  są zapisywane po odświeżeniu. Przy podłączaniu sklepu brakujący stan produktu
+  nie jest uzupełniany fikcyjną liczbą sztuk.
+
+NOWOSCI W WERSJI v2.8.0 (AI AUTO-KODY PRODUKTOW + PRIORYTETOWE DOPELNIANIE KARTONOW):
+- AI: Automatyczne sprawdzanie i uzupelnianie kodow produktow (luki + nowe produkty):
+  * Wspolny resolver wmsAiResolveOrAssignCode sprawdza kartoteke po SKU, EAN, kodzie
+    dostawcy i nazwie (ochrona przed duplikatami): dopasowuje istniejace kody z WMS,
+    nadaje unikalne 13-cyfrowe kody wewnetrzne 200... z cyfra kontrolna EAN-13 dla
+    brakow, a dla produktow spoza kartoteki zaklada trwala kartoteke SKU-10XX + kod 200...
+    (zapisywana w localStorage — przetrwa F5).
+  * W oknie "Kontrola dostawy" dodano gorny pasek "AI: Sprawdz i uzupelnij puste kody"
+    (1 kliknieciem wypelnia wszystkie puste pola i pokazuje podsumowanie luk), przyciski
+    inline ("Uzyj z WMS" / "Nadaj kod (200...)") oraz jednolity nowoczesny styl wszystkich
+    pol tekstowych w trybie jasnym i ciemnym.
+  * W "Magazyn -> + Dodaj produkt", "Nowe zamowienie zakupu (PO)" oraz "+ Dodaj awizacje
+    dostawy" dodano przycisk "AI: Sprawdz / nadaj kod" oraz opcje "+ Nowy produkt (spoza
+    kartoteki)" z automatycznym tworzeniem trwalego SKU i kodu 200...
+  * Asystent AI rozpoznaje pytania o kody produktow i brakujace kody oraz obsluguje akcje
+    autofill_product_codes przez karte potwierdzenia Tak/Nie.
+- Priorytetowe dopelnianie otwartych kartonow na istniejacych polkach (zero marnowania miejsc):
+  * Model pojemnosci kartonu wmsGetCartonCapacity(p, loc) z kontrola udzwigu polki
+    oraz jawne wyswietlanie zapelnienia (np. "4 / 24 szt. · wolne 20 szt.") w Lokalizacjach
+    i na karcie produktu.
+  * Realistyczne otwarte kartony w danych bazowych (SKU-1001, SKU-1004, SKU-1016, SKU-1018
+    oraz datowana FEFO SKU-1003) gotowe do natychmiastowego przetestowania.
+  * Dla produktow niedatowanych AI zawsze zezwala na dokladanie tego samego SKU niezaleznie
+    od technicznego numeru LOT; dla produktow datowanych FEFO dopelnia wylacznie przy
+    zgodnej dacie waznosci (inna data -> "Osobna polka (inna data FEFO)").
+  * Priorytet #1 Planera AI (przelacznik "Dopelniaj otwarte kartony na polkach", domyslnie
+    wlaczony): gdy cala ilosc miesci sie w otwartym kartonie -> trafia w 100% na istniejaca
+    polke (oszczedza nowa polke); gdy przyjechalo wiecej niz wolne miejsce -> automatyczny
+    podzial (Split Putaway) na Czesc 1 (dopelnienie do pelna) + Czesc 2 (nadwyzka na wolna
+    polke), bezpieczny przy wielokrotnym przeliczaniu i po przeladowaniu F5 (bez podwojnego
+    naliczania stanow!).
+
+NOWOSCI W WERSJI v2.7.0 (KALENDARZ RAMP, PRODUKTY W DOSTAWACH, KODOWANIE I AI PUTAWAY):
+- Przebudowany Kalendarz Kurierow i Ramp (Centrum Kurierow -> zakladka 3):
+  * Algorytm dynamicznych podtorow (sub-lanes / interval packing) na kazdej rampie:
+    zero nakladajacych sie kafelkow nawet przy wielu autach w tej samej godzinie.
+  * Czytelne kolory kierunkow (Wysylka niebieski, Odebrana zielony, Dostawa DO magazynu
+    bursztynowy) + osobna czerwona odznaka i ramka dla kolizji lub opoznien.
+  * Zwarty panel kolizji z inteligentnym przyciskiem "Rozwiaz wszystkie automatycznie"
+    (krok po kroku dobiera faktycznie wolne rampy dla kazdego okna).
+  * 3 widoki: Dzien (08:00-18:00 z podzialkami 30 min i linia Teraz), nowy widok
+    Agenda (chronologiczna lista godzina po godzinie) oraz Tydzien + modal szczegolow.
+- Szczegolowe produkty w "Dostawy DO magazynu" (Inbound / Awizacje):
+  * Kazda dostawa pokazuje konkretna tabele produktow (SKU, nazwa, EAN / SSCC z ASN /
+    pomaranczowy status "Brak kodu EAN · do oklejenia", ilosc, opakowanie, waga, LOT/FEFO).
+  * Przyciski "Przygotuj przyjecie (PZ)" i "Odbierz od razu na rampie (PZ)" przekazuja
+    cala liste pozycji dostawy (wraz z brakiem EAN, partia/FEFO i SSCC) prosto do Przyjec.
+- Standard kodowania i etykietowania po odbiorze (Przyjecia):
+  * Dla produktow bez EAN generowanie kodu wewnetrznego z puli 200-299 ("Wygeneruj kod
+    wewnetrzny (200...)") oraz druk etykiet sztukowych Code 128.
+  * Opcja re-use 18-cyfrowego SSCC dostawcy z ASN dla nierozbijanej palety (supplier_sscc),
+    a dla pozostalych kod WMS-LP-RRRRMMDD-XXXX (Code 128 + 2D QR + polka AI + Check Digit;
+    system nigdy nie generuje falszywych numerow GS1 SSCC) + druk zbiorczy wszystkich LPN z PZ.
+  * Deterministyczny 2-cyfrowy kod kontrolny lokalizacji (Check Digit) widoczny na polkach,
+    etykietach LPN, w Lokalizacjach i akceptowany zamiennie z pelnym adresem przy odkladaniu.
+- Planer Polek i Trasy Odkladania AI + Mapa 2D/3D + Asystent AI:
+  * Dwuetapowy silnik AI Directed Putaway (twarde filtry udzwigu/FEFO/kwarantanny + scoring
+    0-100 pkt wg ABC/Golden Zone, Picking/Rezerwa, konsolidacji, ergonomii, ruchu i kategorii)
+    z czytelnym uzasadnieniem "Dlaczego tu (AI)".
+  * Podzial na kursy (Wozek reczny poz. 1-2 vs Wozek widlowy + UDT poz. 3), 3 strategie trasy
+    (Optymalna AI, S-Shape Serpentyna, Return Nawrot), pasek zaladunku LIFO, korekta reczna
+    z obowiazkowym kodem powodu (Reason Code) oraz wizualizacja trasy na Mapie 3D i 2D.
+  * Nowe narzedzie Asystenta AI get_putaway_plan + akcja replan_putaway_ai (karta Tak/Nie)
+    oraz pelna obsluga pytan o produkty w dostawach, brakujace EAN i plan odkladania.
+
+NOWOSCI W WERSJI v2.6.0 (CENTRUM KURIEROW — MULTI-TENANT B2B):
+- Nowy modul "Centrum Kurierow" (w menu "Praca na dzis" oraz skrot z karty
+  "Przed kurierem" na Przegladzie) z 4 zakladkami:
+  1) Odbiory dzisiaj (Wysylka / Outbound): 4 KPI (w tym odliczanie na zywo
+     najblizszego Cut-off), banery opoznien i automatycznych propozycji podjazdu,
+     karty przewoznikow z oryginalnymi logo PNG (InPost, DPD, DHL, GLS, UPS,
+     Orlen Paczka + Spedycja paletowa), "Powiadom hale", "Manifest / Protokol"
+     z kodem kreskowym Code 128 do druku, "Kontrola odbioru" ze skanerem
+     (automatyczne oznaczanie brakow jako Nieodebrane i przenoszenie na kolejny
+     kurs) oraz "Zamow podjazd" (w bezpiecznym trybie Sandbox).
+  2) Dostawy DO magazynu (Inbound / Awizacje): wyraznie oddzielone od wysylek,
+     pokazuja dostawce, PO, przewoznika, tracking, rampe, wolumen, realna liczbe
+     wolnych miejsc w strefach WMS oraz przycisk "Przygotuj przyjecie (PZ)"
+     laczacy sie bezposrednio z modulem Przyjecia.
+  3) Kalendarz kurierow i ramp: widok Dzien (siatka Rampa 1-4 x 08:00-18:00)
+     i Tydzien z filtrowaniem kategorii i automatycznym wykrywaniem kolizji ramp.
+  4) Historia, punktualnosc (30/90 dni) i Konta przewoznikow (Multi-tenant):
+     archiwum odbiorow, ranking punktualnosci przewoznikow (% na czas) oraz
+     oddzielne konta 7 przewoznikow per firma (companyId) szyfrowane AES-256-GCM
+     w pliku carriers-config.enc.json (klucze nigdy nie wracaja w jawnym tekscie
+     do przegladarki ani do AI).
+- Odbiornik webhookow POST /api/carriers/webhooks/:provider/:companyId (InPost
+  ShipX, Orlen Universal Pusher, UPS) + zapasowy polling w tle.
+- Integracja z Asystentem AI (narzedzie get_carriers_overview, obsluga pytan o
+  odbior kurierow, Cut-off, opoznienia, kolizje ramp, jutrzejsze dostawy i
+  punktualnosc oraz akcje carrier_action przez karte potwierdzenia Tak/Nie).
+
+NOWOSCI W WERSJI v2.5.2:
+- Inteligentne szkice odpowiedzi w zakladce Wiadomosci: przycisk "Wygeneruj odpowiedz AI"
+  wykorzystuje aktualnie podlaczone AI (z pelnym kontekstem watku, zamowienia, statusu,
+  kuriera, nr przesylki, Paczkomatu, produktow, stanow i zwrotow z WMS) oraz kontekstowy
+  fallback modelu systemowego w trybie offline.
+- Odpisywanie na wiadomosci przez Asystenta AI z karta potwierdzenia: polecenia typu
+  "odpisz im", "odpisz klientowi" lub przycisk "Odpisz na nieprzeczytane (AI)" w zakladce
+  Wiadomosci tworza karte "Potwierdz wyslanie odpowiedzi" z mozliwoscia edycji tresci
+  przed zatwierdzeniem, trwalym zapisem w lokalnej skrzynce WMS (przetrwa F5) oraz opcja
+  "Cofnij wyslanie". Watki dzialaja lokalnie w WMS (brak zewnetrznego API wiadomosci).
+- Edycja punktu odbioru / Paczkomatu (pole point) w zamowieniach przez karte potwierdzenia AI.
+
+NOWOSCI W WERSJI v2.5.0:
+- Przyjecie dostaw od projektu zamowienia zakupu (PO), przez rejestracje przyjazdu,
+  kontrole ilosci/jakosci, partie i terminy, po zadania odkładania i trase po magazynie.
+- Przy kontroli system porownuje ilosc oczekiwana z policzona, zapisuje braki/nadwyzki,
+  dzieli towar pelnowartosciowy od uszkodzonego i prowadzi uszkodzone sztuki do kwarantanny.
+- Drukuje wewnetrzne etykiety LPN `WMS-LP-*` z kodem Code 128; to identyfikator tylko
+  dla tego WMS, nie numer GS1 SSCC. Numer dostawcy ASN/SSCC jest zapisywany jako referencja.
+- Proponuje miejsce i trase odkładania, kontroluje zajetosc/udzwig, wymaga operatora UDT
+  przy poziomie 3, a stan udostepnia po zeskanowaniu LPN i potwierdzeniu polki.
+- Asystent AI czyta nowe PO, przyjecia, etykiety, kwarantanne i trase; odpowiada z danych
+  nowego workflow. Klucze API i tokeny pozostaja ukryte, a zmiany danych wymagaja Tak/Nie.
+- WMS przechowuje workflow przyjec lokalnie w przegladarce. Projektu zamowienia nie wysyla
+  do hurtowni: e-mail, EDI i automatyczna integracja dostawcy nie sa podlaczone.
+- Dawne demonstracyjne etykiety zostaly oznaczone jako `DEMO-LP`, nie jako SSCC.
+
+NOWOSCI W WERSJI v2.4.0:
+- Asystent odczytuje i otwiera wszystkie widoki WMS, w tym Wiadomości i Ustawienia.
+- Wyszukuje produkty, zamówienia, lokalizacje, dostawy, zwroty, pracowników, sprzęt,
+  dokumenty, inwentaryzację, historię, kalendarz, klientów 3PL, sklepy i reguły.
+- Może przygotować zatwierdzaną kartę zmian dla danych lokalnych; każda zmiana pokazuje
+  wartości Przed -> Po i wymaga kliknięcia Tak albo Nie.
+- Sekrety API, tokeny, hasła i klucze szyfrowania nie są dostępne dla Asystenta.
+- Wiadomości są lokalnymi przykładami; wysyłka do klientów nie jest podłączona.
+
+JAK URUCHOMIC:
+1. Rozpakuj całą paczkę ZIP z folderem logos. Zachowaj strukturę katalogów.
+2. Kliknij dwukrotnie plik START_WMS.bat.
+3. Otworzy sie przegladarka pod adresem http://127.0.0.1:4173
+   (nie zamykaj czarnego okna konsoli w trakcie pracy).
+
+NOWOSCI W WERSJI v2.3.2:
+- Ekspresowa synchronizacja sklepow "Na zywo" (co 15 sekund lub 30 sekund) z automatycznym
+  odswiezaniem widoku Zamowien bez klikania F5 i powiadomieniem o kazdym nowym zamowieniu.
+- Przycisk "Synchronizuj" oraz "Wlacz Na zywo (15 s)" bezposrednio w widoku Zamowienia.
+- Ulepszony konektor Shopify: pobiera imie klienta takze dla zamowien bez wysylki oraz
+  wyraznie ostrzega, jesli w aplikacji Shopify brakuje uprawnienia read_orders.
+
+NOWOSCI W WERSJI v2.3:
+- Mini-podglad zdjec w czacie AI + Lightbox:
+  * Dodawaj wiele zdjec naraz przez przycisk "+", wklejanie ze schowka (Ctrl+V) lub Drag & Drop.
+  * Zaokraglone miniaturki widoczne w polu pisania i w historii rozmowy; klikniecie otwiera
+    duzy podglad (Lightbox ze strzalkami Poprzednie/Nastepne i zamykaniem Esc).
+- Pelna analiza obrazu (Vision) dla podlaczonych kont AI:
+  * Asystent AI (ChatGPT, Google Antigravity, Claude, OpenRouter, OpenAI, Gemini, Anthropic)
+    naprawde widzi przeslane zrzuty ekranu, faktury, etykiety i bledy.
+- Edycja danych WMS przez Asystenta AI z obowiazkowym potwierdzeniem (Tak / Nie):
+  * Mozesz poprosic o zmiane ceny, stanu, statusu zamowienia, kuriera, dodanie produktu,
+    przesuniecie towaru czy zmiane statusu wozka.
+  * Asystent najpierw pokazuje karte "Potwierdz zmiane w WMS" (Przed -> Po) i wprowadza
+    zmiane dopiero po kliknieciu "Tak, wykonaj zmiane" (z opcja Cofnij i zapisem lokalnym).
+
+NOWOSCI W WERSJI v2.2.1:
+- Shopify Dev Dashboard (2026): pelne wsparcie dla logowania przez "ID klienta" +
+  "Klucz tajny klienta" (Client Credentials Grant z automatycznym odswiezaniem tokena co 24 h)
+  oraz nowego GraphQL Admin API 2026-10 (bez szukania starego tokena shpat_).
+- Integracje 13 platform sklepow i marketplace'ow w Ustawieniach → Sklepy:
+  * Obslugiwane platformy: Shopify, WooCommerce, Allegro, Temu, AliExpress, eBay,
+    Amazon, eMAG, PrestaShop, Shoper, Zalando, Erli oraz Wlasny sklep (REST JSON / BaseLinker).
+  * Dwa tryby podlaczenia dla kazdej platformy:
+    1) Prawdziwy sklep (API / OAuth) - bezpieczny odczyt (read-only), szyfrowanie AES-256-GCM
+       w lokalnym pliku stores-config.enc.json (klucze nie opuszczaja Twojego komputera).
+    2) Sklep testowy (podglad 1 klikiem) - natychmiastowe podlaczenie sklepu z produktami,
+       zamowieniami i mozliwoscia dodawania nowych zamowien testowych.
+  * Automatyczna synchronizacja produktow i zamowien do widokow Stany, Zamowienia,
+    Przeglad, Sprzedaz, Kompletacja/Pakowanie oraz Asystenta AI.
+  * Opcjonalna auto-synchronizacja w tle (co 5, 15 lub 30 min).
+
+DOSTEP ASYSTENTA DO MODULOW WMS (rozszerzenie AI):
+- search_wms_records przeszukuje produkty, zamowienia, lokalizacje, przyjecia, zwroty,
+  pracownikow, sprzet, sklepy, lokalne wiadomosci, dokumenty, inwentaryzacje, historie,
+  kalendarz, klientow 3PL, ranking sprzedazy i reguly.
+- get_wms_section_data odczytuje dane widoku i moze go otworzyc.
+- Zmiany wymagaja karty Przed -> Po i osobnego klikniecia Tak/Nie.
+- Ranking sprzedazy liczy pozycje zamowien z datami utworzenia z aktywnych polaczen API; zakres domyslny to 7 dni, mozna podac date od/do. Rankingi widoczne w panelu Statystyki bazuja na danych demonstracyjnych.
+  Sklepy testowe, dane demo i zamowienia bez dat sa pomijane. Gdy brak danych, asystent nie tworzy rankingu.
+- Wiadomosci to lokalne przykladowe watki. Wysylka jest symulowana, bez konektora.
+- Klucze API, sekrety OAuth, tokeny, hasla i material szyfrowania sa wykluczone.
+
+FUNKCJE ASYSTENTA AI (v2.1+):
+- Pierscienie procentowe limitu 5-godzinnego i tygodniowego w naglowku panelu Asystenta
+  oraz w Ustawieniach AI (kliknij pierscien, aby zobaczyc szczegoly i czas resetu).
+- Automatyczny kafelek w prawym panelu czatu po wyczerpaniu limitu planu (0%):
+  1 kliknieciem przelaczysz sie na darmowy model systemowy bez utraty rozmowy.
+- Darmowy model systemowy WMS (0 zl, bez limitow): pokazuje realny tok myslenia
+  (rozwijane kroki analizy) i odpowiada na 120 roznych pytan magazynowych/WMS
+  (katalog dostepny przez "120+ pytan" w nowym czacie, menu "+" albo haslo "lista pytan").
+
+JAK PODLACZYC KONTO AI (BEZ KLUCZY API, JAK W OPENBOT):
+1. Wybierz Ustawienia → Integracja AI lub kliknij pasek modelu w panelu asystenta.
+2. Wybierz jeden z trzech kafelkow:
+   - Google (Antigravity): logowanie bezposrednio przez konto Google (antigravity.google).
+   - ChatGPT (OpenAI): logowanie na konto ChatGPT (takze darmowy plan Free, Plus, Pro).
+   - Claude (Anthropic): logowanie na konto claude.ai (Pro / Max).
+3. Po zalogowaniu dashboard sam odczyta Twoj plan, limity (5h i tygodniowy) oraz dostepne modele.
+4. Model mozesz zmieniac w Ustawieniach albo w 1 kliknieciu w naglowku prawego panelu Asystenta.
+
+WYMAGANIA:
+- Windows 10/11 + Node.js (https://nodejs.org).
+
+
+DODATKOWE MOZLIWOSCI ASYSTENTA WMS (lokalne dane)
+- Odczyt i nawigacja: przeglad, zamowienia, kompletacja, pakowanie, przyjecia, zwroty, magazyn, mapa, lokalizacje, inwentaryzacja, pracownicy/grafiki/urlopy, kalendarz, sprzet, sprzedaz, wiadomosci, dokumenty, klienci 3PL, reguly, historia, statystyki i ustawienia.
+- search_wms_records przyjmuje query oraz filtry, m.in. numer, SKU, nazwe, status i zakres date_from/date_to.
+- Edycje lokalne obejmuja produkty, zamowienia, stan, przyjecia, zwroty, sprzet oraz lokalne dane pracownikow, urlopow, kalendarza, regul, inwentaryzacji i dokumentow. Kazda propozycja wymaga klikniecia Tak; Nie anuluje. Dostepne jest cofniecie zatwierdzonej edycji.
+- Asystent moze odczytac lokalne watki wiadomosci i przygotowac tresc odpowiedzi. Widok wysylki jest symulacja, nie istnieje skonfigurowany konektor wysylajacy, wiec wiadomosc nie trafia do klienta.
+- Raport sprzedazy jest liczony wylacznie z pozycji zamowien z prawdziwym createdAt z aktywnych polaczen API w wybranym zakresie. Nie korzysta z danych demo. Zamowienia demonstracyjne i rekordy bez daty sa pomijane; bez datowanych zamowien wynik to brak danych. Statystyki panelu pozostaja demonstracyjne.
+- Sekrety API, tokeny, hasla i ustawienia poswiadczen nie sa dostepne dla narzedzi AI. Konektory sklepow sa tylko do odczytu.

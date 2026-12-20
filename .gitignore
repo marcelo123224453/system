@@ -1,1 +1,22 @@
+﻿# Lokalne klucze, sekrety i zaszyfrowane konfiguracje
+.ai-secret.key
+*.key
+*.enc.json
+shopify-mail-config.json
+.env
+.env.*
+
+# Lokalne dane operacyjne generowane automatycznie przy starcie
+stores-data.json
+messages-data.json
+carriers-data.json
+automations-data.json
+reorder-data.json
+
+# Lokalne kopie, cache i indeksy
+.wms-copy-v2/
+scan-cache-v1/
+graphify-out/
+node_modules/
 dashboard-v*.html
+dashboard.original.html

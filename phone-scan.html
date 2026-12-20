@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="__WMS_PHONE_LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>WMS 2.11 — Skaner kodów</title>
+<style>
+  :root {
+    --bg: #f4f6f7;
+    --surface: #ffffff;
+    --surface2: #eef2f3;
+    --ink: #17272b;
+    --mut: #5a6b75;
+    --ln: #d8e1e4;
+    --ac: #096b59;
+    --ac-hover: #075647;
+    --sig: #e1f2eb;
+    --warn-bg: #fff4e3;
+    --warn-tx: #924c08;
+    --err-bg: #fdecec;
+    --err-tx: #a82020;
+    --ok-bg: #e1f5ec;
+    --ok-tx: #0b6b4c;
+    --radius: 12px;
+    --shadow: 0 3px 12px rgba(18, 39, 43, 0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101719;
+      --surface: #192225;
+      --surface2: #212e32;
+      --ink: #edf5f5;
+      --mut: #a4b7bc;
+      --ln: #2c3b40;
+      --ac: #169378;
+      --ac-hover: #127a63;
+      --sig: #1c3a33;
+      --warn-bg: #3b2a19;
+      --warn-tx: #ffc482;
+      --err-bg: #3d1d20;
+      --err-tx: #ff9a9a;
+      --ok-bg: #17382e;
+      --ok-tx: #7ce0be;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101719;
+    --surface: #192225;
+    --surface2: #212e32;
+    --ink: #edf5f5;
+    --mut: #a4b7bc;
+    --ln: #2c3b40;
+    --ac: #169378;
+    --ac-hover: #127a63;
+    --sig: #1c3a33;
+    --warn-bg: #3b2a19;
+    --warn-tx: #ffc482;
+    --err-bg: #3d1d20;
+    --err-tx: #ff9a9a;
+    --ok-bg: #17382e;
+    --ok-tx: #7ce0be;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--surface);
+    border-bottom: 1px solid var(--ln);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--ac);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .brand-txt b {
+    display: block;
+    font-size: 14.5px;
+    line-height: 1.15;
+    letter-spacing: -0.2px;
+  }
+  .brand-txt small {
+    display: block;
+    font-size: 11.5px;
+    color: var(--mut);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+  .pill-btn {
+    border: 1px solid var(--ln);
+    background: var(--surface2);
+    color: var(--ink);
+    border-radius: 8px;
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pill-btn[aria-pressed="true"] {
+    border-color: var(--ac);
+    background: var(--sig);
+  }
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 12px 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .session-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--ok-bg);
+    color: var(--ok-tx);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .session-bar.is-expired {
+    background: var(--err-bg);
+    color: var(--err-tx);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    display: inline-block;
+    margin-right: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--ln);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card-hd h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 650;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface2);
+    color: var(--mut);
+  }
+  .hint-note {
+    font-size: 12.5px;
+    line-height: 1.42;
+    color: var(--mut);
+    background: var(--surface2);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin-bottom: 12px;
+  }
+  .file-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .btn-primary {
+    width: 100%;
+    min-height: 56px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--ac);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 650;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    transition: background 0.12s ease;
+  }
+  .btn-primary:active { background: var(--ac-hover); }
+  .btn-primary:disabled, .btn-sec:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 9px;
+  }
+  .btn-sec {
+    flex: 1;
+    min-height: 44px;
+    border: 1px solid var(--ln);
+    border-radius: 10px;
+    background: var(--surface2);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px;
+  }
+  .chk-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 11px;
+    font-size: 13px;
+    color: var(--mut);
+    user-select: none;
+  }
+  .chk-row input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--ac);
+    margin: 0;
+  }
+  .video-stage {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0b1012;
+    aspect-ratio: 16 / 10;
+    margin-bottom: 10px;
+    display: none;
+  }
+  .video-stage.is-open { display: block; }
+  .video-stage video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .scan-guide {
+    position: absolute;
+    inset: 22% 10%;
+    border: 2px solid rgba(124, 224, 190, 0.85);
+    border-radius: 10px;
+    box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.34);
+    pointer-events: none;
+  }
+  .scan-guide::after {
+    content: "";
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: 50%;
+    height: 2px;
+    background: rgba(255, 92, 92, 0.85);
+  }
+  .scan-flash {
+    position: absolute;
+    inset: 0;
+    background: rgba(22, 147, 120, 0.42);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+  }
+  .scan-flash.on { opacity: 1; }
+  .result-box {
+    margin-top: 12px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--ln);
+    background: var(--surface2);
+    display: none;
+  }
+  .result-box.show { display: block; }
+  .result-box.is-ok {
+    background: var(--ok-bg);
+    border-color: rgba(22, 147, 120, 0.38);
+    color: var(--ok-tx);
+  }
+  .result-box.is-err {
+    background: var(--err-bg);
+    border-color: rgba(168, 32, 32, 0.35);
+    color: var(--err-tx);
+  }
+  .result-box.is-warn {
+    background: var(--warn-bg);
+    border-color: rgba(170, 88, 15, 0.35);
+    color: var(--warn-tx);
+  }
+  .result-code {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin: 2px 0 4px;
+    word-break: break-all;
+  }
+  .result-meta {
+    font-size: 12.5px;
+    line-height: 1.38;
+  }
+  .manual-row {
+    display: flex;
+    gap: 8px;
+  }
+  .manual-input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    border-radius: 10px;
+    border: 1px solid var(--ln);
+    background: var(--surface2);
+    color: var(--ink);
+    padding: 0 12px;
+    font-size: 16px;
+    font-family: ui-monospace, Consolas, monospace;
+    letter-spacing: 0.04em;
+  }
+  .manual-help {
+    font-size: 12px;
+    color: var(--mut);
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .hist-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .hist-empty {
+    font-size: 13px;
+    color: var(--mut);
+    text-align: center;
+    padding: 10px 4px;
+  }
+  .hist-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: var(--surface2);
+    border: 1px solid var(--ln);
+  }
+  .hist-code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .hist-sub {
+    font-size: 11.5px;
+    color: var(--mut);
+  }
+  .mini-btn {
+    border: 1px solid var(--ln);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex: none;
+  }
+  .privacy-foot {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--mut);
+    padding: 2px 8px 8px;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+  <script id="wms-phone-boot" type="application/json">__WMS_PHONE_BOOT_JSON__</script>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 6v12M8 6v12M12 6v12M17 6v12M20 6v12"/>
+        </svg>
+      </div>
+      <div class="brand-txt">
+        <b data-i18n="appTitle">Skaner WMS 2.11</b>
+        <small data-i18n="appSub">Mostek lokalny LAN · tylko kody produktów</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="pill-btn" id="btn-sound" aria-pressed="true" title="Sound">
+        <span id="ico-sound">🔊</span>
+      </button>
+      <button type="button" class="pill-btn" id="btn-lang" aria-label="PL / DE">PL</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="session-bar" id="session-bar" role="status">
+      <span><i class="dot"></i><span id="session-status-txt">Połączono z komputerem WMS</span></span>
+      <span id="session-timer">--:--</span>
+    </div>
+
+    <!-- Continuous Live Camera Section (visible in secure contexts with getUserMedia) -->
+    <section class="card" id="live-card" hidden>
+      <div class="card-hd">
+        <h2 data-i18n="liveTitle">Tryb ciągły (kamera na żywo)</h2>
+        <span class="badge" data-i18n="liveBadge">Szybki odczyt</span>
+      </div>
+      <div class="video-stage" id="video-stage">
+        <video id="live-video" playsinline muted></video>
+        <div class="scan-guide"></div>
+        <div class="scan-flash" id="scan-flash"></div>
+      </div>
+      <div class="btn-row" style="margin-top:0">
+        <button type="button" class="btn-primary" id="btn-live-toggle" style="min-height:48px;font-size:15px">
+          <span id="btn-live-txt" data-i18n="liveStart">Uruchom kamerę ciągłą</span>
+        </button>
+        <button type="button" class="btn-sec" id="btn-torch" hidden style="flex:0 0 auto;min-height:48px">
+          🔦 <span data-i18n="torch">Latarka</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Primary Photo Capture Section (always available; essential over plain LAN HTTP) -->
+    <section class="card" id="photo-card">
+      <div class="card-hd">
+        <h2 data-i18n="photoTitle">Aparat — zdjęcie kodu</h2>
+        <span class="badge">8 / 12 / 13 / 14</span>
+      </div>
+      <div class="hint-note" id="http-lan-note" data-i18n="lanHttpHint">
+        Połączenie lokalne LAN (HTTP): aparat systemowy robi ostre zdjęcie z autofokusem, a dekoder ZXing odczytuje kod bezpośrednio na telefonie.
+      </div>
+
+      <input type="file" id="camera-input" class="file-hidden" accept="image/*" capture="environment">
+      <input type="file" id="gallery-input" class="file-hidden" accept="image/*">
+
+      <button type="button" class="btn-primary" id="btn-take-photo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        <span data-i18n="takePhotoBtn">Zrób zdjęcie kodu (Aparat)</span>
+      </button>
+
+      <div class="btn-row">
+        <button type="button" class="btn-sec" id="btn-pick-gallery">
+          <span data-i18n="pickGalleryBtn">Wybierz zdjęcie z galerii</span>
+        </button>
+      </div>
+
+      <label class="chk-row">
+        <input type="checkbox" id="chk-autosend" checked>
+        <span data-i18n="autoSendLabel">Wysyłaj do WMS natychmiast po odczytaniu kodu</span>
+      </label>
+
+      <div class="result-box" id="result-box" role="region" aria-live="polite">
+        <div class="result-meta" id="result-title"></div>
+        <div class="result-code" id="result-code"></div>
+        <div class="result-meta" id="result-sub"></div>
+        <div class="btn-row" id="result-actions" hidden>
+          <button type="button" class="btn-primary" id="btn-send-pending" style="min-height:44px;font-size:14.5px">
+            <span data-i18n="sendNowBtn">Wyślij kod do komputera</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manual Numeric Entry Fallback -->
+    <section class="card">
+      <div class="card-hd">
+        <h2 data-i18n="manualTitle">Ręczne wpisanie kodu</h2>
+        <span class="badge">EAN / UPC / GTIN</span>
+      </div>
+      <form id="manual-form" autocomplete="off">
+        <div class="manual-row">
+          <input
+            type="text"
+            id="manual-input"
+            class="manual-input"
+            inputmode="numeric"
+            pattern="[0-9\s\-]*"
+            maxlength="18"
+            placeholder="5901234123457"
+            aria-label="Barcode"
+          >
+          <button type="submit" class="btn-sec" id="btn-manual-send" style="flex:0 0 auto;padding:0 16px;background:var(--ac);color:#fff;border-color:var(--ac)">
+            <span data-i18n="sendShortBtn">Wyślij</span>
+          </button>
+        </div>
+        <div class="manual-help">
+          <span data-i18n="manualAllowed">Dozwolone długości: 8, 12, 13 lub 14 cyfr</span>
+          <span id="manual-count">0</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Sent Scans History -->
+    <section class="card">
+      <div class="card-hd">
+        <h2 data-i18n="histTitle">Przesłane w tej sesji</h2>
+        <span class="badge" id="hist-badge">0</span>
+      </div>
+      <div class="hist-empty" id="hist-empty" data-i18n="histEmpty">Brak przesłanych kodów w tej sesji.</div>
+      <ul class="hist-list" id="hist-list"></ul>
+    </section>
+
+    <div class="privacy-foot" data-i18n="privacyFoot">
+      Izolowany mostek jednorazowy: telefon przesyła wyłącznie cyfry kodu kreskowego (brak dostępu do bazy WMS i brak chmury).
+    </div>
+  </main>
+
+  <script src="/phone-zxing.js"></script>
+  <script src="/phone-decoder.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const I18N = {
+      pl: {
+        pageTitle: 'WMS 2.11 — Skaner kodów',
+        appTitle: 'Skaner WMS 2.11',
+        appSub: 'Mostek lokalny LAN · tylko kody produktów',
+        connected: 'Połączono z komputerem WMS',
+        expired: 'Sesja zakończona — wygeneruj nowy QR na komputerze',
+        liveTitle: 'Tryb ciągły (kamera na żywo)',
+        liveBadge: 'Szybki odczyt',
+        liveStart: 'Uruchom kamerę ciągłą',
+        liveStop: 'Zatrzymaj kamerę',
+        torch: 'Latarka',
+        photoTitle: 'Aparat — zdjęcie kodu',
+        lanHttpHint: 'Połączenie lokalne LAN (HTTP): aparat systemowy robi ostre zdjęcie z autofokusem, a dekoder ZXing odczytuje kod lokalnie na telefonie.',
+        secureHint: 'Dostępny jest zarówno tryb ciągły kamery powyżej, jak i pojedyncze zdjęcie wysokiej rozdzielczości.',
+        takePhotoBtn: 'Zrób zdjęcie kodu (Aparat)',
+        pickGalleryBtn: 'Wybierz zdjęcie z galerii',
+        autoSendLabel: 'Wysyłaj do WMS natychmiast po odczytaniu kodu',
+        sendNowBtn: 'Wyślij kod do komputera',
+        manualTitle: 'Ręczne wpisanie kodu',
+        sendShortBtn: 'Wyślij',
+        manualAllowed: 'Dozwolone długości: 8, 12, 13 lub 14 cyfr',
+        digitsUnit: 'cyfr',
+        histTitle: 'Przesłane w tej sesji',
+        histEmpty: 'Brak przesłanych kodów w tej sesji.',
+        resendBtn: 'Ponów',
+        privacyFoot: 'Izolowany mostek jednorazowy: telefon przesyła wyłącznie cyfry kodu kreskowego (brak dostępu do bazy WMS i brak chmury).',
+        decodingMsg: 'Odczytywanie kodu kreskowego ze zdjęcia…',
+        decodeFailTitle: 'Nie znaleziono kodu 8/12/13/14 cyfr',
+        decodeFailSub: 'Zbliż obiektyw do kodu kreskowego w dobrym świetle lub wpisz cyfry ręcznie poniżej.',
+        decodedReadyTitle: 'Odczytano kod produktu',
+        sendingMsg: 'Wysyłanie do komputera WMS…',
+        sentOkTitle: 'Wysłano do komputera WMS ✓',
+        sentOrderLabel: 'Skan #',
+        gs1Ok: 'suma kontrolna GS1 ✓',
+        gs1Custom: 'kod numeryczny / wewnętrzny',
+        invalidManual: 'Wpisz dokładnie 8, 12, 13 lub 14 cyfr.',
+        sendErrClosed: 'Sesja na komputerze została zamknięta lub wygasła. Kod NIE został odebrany.',
+        sendErrNet: 'Błąd połączenia z komputerem w sieci LAN. Sprawdź Wi-Fi i spróbuj ponownie.',
+        camDenied: 'Brak dostępu do kamery na żywo — użyj przycisku „Zrób zdjęcie kodu” poniżej.'
+      },
+      de: {
+        pageTitle: 'WMS 2.11 — Barcode-Scanner',
+        appTitle: 'WMS 2.11 Scanner',
+        appSub: 'Lokale LAN-Brücke · nur Produktcodes',
+        connected: 'Mit WMS-Computer verbunden',
+        expired: 'Sitzung beendet — neuen QR-Code am PC erzeugen',
+        liveTitle: 'Dauer-Scan (Live-Kamera)',
+        liveBadge: 'Schnellerfassung',
+        liveStart: 'Live-Kamera starten',
+        liveStop: 'Kamera stoppen',
+        torch: 'Licht',
+        photoTitle: 'Kamera — Barcode-Foto',
+        lanHttpHint: 'Lokale LAN-Verbindung (HTTP): Die Systemkamera nutzt Autofokus für scharfe Fotos, der ZXing-Decoder liest den Barcode lokal auf dem Telefon.',
+        secureHint: 'Sowohl der Live-Dauermodus oben als auch die Einzelbild-Aufnahme stehen zur Verfügung.',
+        takePhotoBtn: 'Foto vom Barcode aufnehmen',
+        pickGalleryBtn: 'Bild aus Galerie wählen',
+        autoSendLabel: 'Sofort nach dem Lesen an WMS senden',
+        sendNowBtn: 'Code an Computer senden',
+        manualTitle: 'Manuelle Code-Eingabe',
+        sendShortBtn: 'Senden',
+        manualAllowed: 'Erlaubte Längen: 8, 12, 13 oder 14 Ziffern',
+        digitsUnit: 'Ziffern',
+        histTitle: 'In dieser Sitzung gesendet',
+        histEmpty: 'Noch keine Codes in dieser Sitzung gesendet.',
+        resendBtn: 'Erneut',
+        privacyFoot: 'Isolierte Einmal-Brücke: Es werden ausschließlich Barcode-Ziffern übertragen (kein Zugriff auf WMS-Daten, keine Cloud).',
+        decodingMsg: 'Barcode wird lokal aus dem Foto gelesen…',
+        decodeFailTitle: 'Kein 8/12/13/14-stelliger Barcode erkannt',
+        decodeFailSub: 'Halten Sie die Kamera näher und gerade über den Barcode bei gutem Licht oder tippen Sie die Ziffern unten ein.',
+        decodedReadyTitle: 'Produktcode erkannt',
+        sendingMsg: 'Wird an WMS-Computer gesendet…',
+        sentOkTitle: 'An WMS-Computer gesendet ✓',
+        sentOrderLabel: 'Scan #',
+        gs1Ok: 'GS1-Prüfziffer ✓',
+        gs1Custom: 'numerischer / interner Code',
+        invalidManual: 'Bitte genau 8, 12, 13 oder 14 Ziffern eingeben.',
+        sendErrClosed: 'Die Sitzung am Computer wurde beendet oder ist abgelaufen. Code NICHT empfangen.',
+        sendErrNet: 'Netzwerkfehler zum PC im LAN. Bitte WLAN prüfen und erneut senden.',
+        camDenied: 'Kein Zugriff auf Live-Kamera — bitte unten „Foto vom Barcode aufnehmen“ nutzen.'
+      }
+    };
+
+    let boot = { lang: 'pl', token: '', expiresAt: '' };
+    try {
+      const rawBoot = document.getElementById('wms-phone-boot');
+      if (rawBoot && rawBoot.textContent && rawBoot.textContent.trim().startsWith('{')) {
+        boot = Object.assign(boot, JSON.parse(rawBoot.textContent));
+      }
+    } catch (_) {}
+
+    if (!boot.token) {
+      const m = location.pathname.match(/\/s\/([^/?#]+)/);
+      if (m) boot.token = decodeURIComponent(m[1]);
+    }
+
+    let lang = String(boot.lang || navigator.language || 'pl').toLowerCase().startsWith('de') ? 'de' : 'pl';
+    let expiresAtMs = boot.expiresAt ? Date.parse(boot.expiresAt) : (Date.now() + 600000);
+    let sessionActive = true;
+    let soundEnabled = true;
+    let pendingCode = null;
+    let liveController = null;
+    const sentHistory = [];
+
+    const $ = (id) => document.getElementById(id);
+    const sessionBar = $('session-bar');
+    const sessionStatusTxt = $('session-status-txt');
+    const sessionTimer = $('session-timer');
+    const btnLang = $('btn-lang');
+    const btnSound = $('btn-sound');
+    const icoSound = $('ico-sound');
+    const liveCard = $('live-card');
+    const videoStage = $('video-stage');
+    const liveVideo = $('live-video');
+    const scanFlash = $('scan-flash');
+    const btnLiveToggle = $('btn-live-toggle');
+    const btnLiveTxt = $('btn-live-txt');
+    const btnTorch = $('btn-torch');
+    const lanNote = $('http-lan-note');
+    const camInput = $('camera-input');
+    const galInput = $('gallery-input');
+    const btnTakePhoto = $('btn-take-photo');
+    const btnPickGallery = $('btn-pick-gallery');
+    const chkAutoSend = $('chk-autosend');
+    const resultBox = $('result-box');
+    const resultTitle = $('result-title');
+    const resultCode = $('result-code');
+    const resultSub = $('result-sub');
+    const resultActions = $('result-actions');
+    const btnSendPending = $('btn-send-pending');
+    const manualForm = $('manual-form');
+    const manualInput = $('manual-input');
+    const manualCount = $('manual-count');
+    const btnManualSend = $('btn-manual-send');
+    const histBadge = $('hist-badge');
+    const histEmpty = $('hist-empty');
+    const histList = $('hist-list');
+
+    function t(key) {
+      return (I18N[lang] && I18N[lang][key]) || I18N.pl[key] || key;
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = lang;
+      document.title = t('pageTitle');
+      btnLang.textContent = lang.toUpperCase();
+      const nodes = document.querySelectorAll('[data-i18n]');
+      for (let i = 0; i < nodes.length; i++) {
+        const key = nodes[i].getAttribute('data-i18n');
+        if (key === 'lanHttpHint' && window.WMSPhoneDecoder && window.WMSPhoneDecoder.canUseContinuousCamera()) {
+          nodes[i].textContent = t('secureHint');
+        } else if (key === 'liveStart' && liveController) {
+          nodes[i].textContent = t('liveStop');
+        } else {
+          nodes[i].textContent = t(key);
+        }
+      }
+      updateSessionBanner();
+      updateManualCounter();
+      renderHistory();
+    }
+
+    function playScanBeep(ok) {
+      if (!soundEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = playScanBeep._ctx || (playScanBeep._ctx = new Ctx());
+        if (ctx.state === 'suspended') ctx.resume();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = ok ? 'sine' : 'triangle';
+        osc.frequency.value = ok ? 1046 : 290;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (ok ? 0.11 : 0.22));
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + (ok ? 0.12 : 0.23));
+      } catch (_) {}
+    }
+
+    function vibrate(pattern) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(pattern);
+      } catch (_) {}
+    }
+
+    function showResult(stateClass, title, code, sub, showSendButton) {
+      resultBox.className = 'result-box show ' + (stateClass || '');
+      resultTitle.textContent = title || '';
+      resultCode.textContent = code || '';
+      resultSub.textContent = sub || '';
+      resultActions.hidden = !showSendButton;
+    }
+
+    function setSessionExpired() {
+      if (!sessionActive) return;
+      sessionActive = false;
+      if (liveController) {
+        liveController.stop();
+        liveController = null;
+        videoStage.classList.remove('is-open');
+      }
+      btnTakePhoto.disabled = true;
+      btnPickGallery.disabled = true;
+      btnManualSend.disabled = true;
+      if (btnLiveToggle) btnLiveToggle.disabled = true;
+      updateSessionBanner();
+    }
+
+    function updateSessionBanner() {
+      if (!sessionActive) {
+        sessionBar.classList.add('is-expired');
+        sessionStatusTxt.textContent = t('expired');
+        sessionTimer.textContent = '00:00';
+        return;
+      }
+      const remMs = Math.max(0, expiresAtMs - Date.now());
+      if (remMs <= 0) {
+        setSessionExpired();
+        return;
+      }
+      sessionBar.classList.remove('is-expired');
+      sessionStatusTxt.textContent = t('connected');
+      const totalSec = Math.ceil(remMs / 1000);
+      const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const secs = String(totalSec % 60).padStart(2, '0');
+      sessionTimer.textContent = mins + ':' + secs;
+    }
+
+    function describeHitMeta(code) {
+      const D = window.WMSPhoneDecoder;
+      if (!D) return code.length + ' ' + t('digitsUnit');
+      const kind = D.classifyCodeKind(code);
+      const gs1 = D.isValidGs1Checksum(code) ? t('gs1Ok') : t('gs1Custom');
+      return kind + ' · ' + code.length + ' ' + t('digitsUnit') + ' · ' + gs1;
+    }
+
+    function renderHistory() {
+      histBadge.textContent = String(sentHistory.length);
+      histEmpty.hidden = sentHistory.length > 0;
+      histList.innerHTML = '';
+      for (let i = 0; i < sentHistory.length; i++) {
+        const item = sentHistory[i];
+        const li = document.createElement('li');
+        li.className = 'hist-item';
+
+        const left = document.createElement('div');
+        const codeDiv = document.createElement('div');
+        codeDiv.className = 'hist-code';
+        codeDiv.textContent = item.code;
+        const subDiv = document.createElement('div');
+        subDiv.className = 'hist-sub';
+        subDiv.textContent = '#' + item.id + ' · ' + item.timeStr + ' · ' + item.kind;
+        left.appendChild(codeDiv);
+        left.appendChild(subDiv);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mini-btn';
+        btn.textContent = t('resendBtn');
+        btn.disabled = !sessionActive;
+        btn.addEventListener('click', () => {
+          transmitCodeToBridge(item.code, item.kind);
+        });
+
+        li.appendChild(left);
+        li.appendChild(btn);
+        histList.appendChild(li);
+      }
+    }
+
+    async function transmitCodeToBridge(code, kindHint) {
+      if (!sessionActive) {
+        showResult('is-err', t('sendErrClosed'), code, '', false);
+        playScanBeep(false);
+        return false;
+      }
+      showResult('', t('sendingMsg'), code, describeHitMeta(code), false);
+      try {
+        const resp = await fetch('/api/scan', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Bridge-Token': boot.token
+          },
+          body: JSON.stringify({ code: String(code) })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.status === 410 || resp.status === 403) {
+          setSessionExpired();
+          showResult('is-err', t('sendErrClosed'), code, '', false);
+          playScanBeep(false);
+          vibrate([70, 50, 70]);
+          return false;
+        }
+        if (!resp.ok || !data.ok) {
+          showResult('is-err', t('invalidManual'), code, '', false);
+          playScanBeep(false);
+          return false;
+        }
+
+        if (data.expiresAt) {
+          const parsed = Date.parse(data.expiresAt);
+          if (Number.isFinite(parsed)) expiresAtMs = parsed;
+        }
+        pendingCode = null;
+
+        const now = new Date();
+        const timeStr = now.toTimeString().slice(0, 8);
+        const kind = kindHint || (window.WMSPhoneDecoder ? window.WMSPhoneDecoder.classifyCodeKind(code) : 'EAN');
+        sentHistory.unshift({ id: data.id, code: data.code, timeStr, kind });
+        if (sentHistory.length > 50) sentHistory.pop();
+        renderHistory();
+        updateSessionBanner();
+
+        showResult(
+          'is-ok',
+          t('sentOkTitle'),
+          data.code,
+          t('sentOrderLabel') + data.id + ' · ' + describeHitMeta(data.code),
+          false
+        );
+        playScanBeep(true);
+        vibrate(40);
+        return true;
+      } catch (_) {
+        pendingCode = code;
+        showResult('is-err', t('sendErrNet'), code, describeHitMeta(code), true);
+        playScanBeep(false);
+        return false;
+      }
+    }
+
+    async function handlePhotoFile(file) {
+      if (!file || !sessionActive) return;
+      showResult('', t('decodingMsg'), '···', '', false);
+      const res = await window.WMSPhoneDecoder.decodeFile(file);
+      if (!res || !res.ok || !res.code) {
+        pendingCode = null;
+        showResult('is-warn', t('decodeFailTitle'), '', t('decodeFailSub'), false);
+        playScanBeep(false);
+        vibrate([45, 40, 45]);
+        return;
+      }
+
+      if (chkAutoSend.checked) {
+        await transmitCodeToBridge(res.code, res.kind);
+      } else {
+        pendingCode = res.code;
+        showResult('is-ok', t('decodedReadyTitle'), res.code, describeHitMeta(res.code), true);
+        playScanBeep(true);
+        vibrate(30);
+      }
+    }
+
+    // Event bindings
+    btnLang.addEventListener('click', () => {
+      lang = lang === 'pl' ? 'de' : 'pl';
+      applyLanguage();
+    });
+
+    btnSound.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      btnSound.setAttribute('aria-pressed', String(soundEnabled));
+      icoSound.textContent = soundEnabled ? '🔊' : '🔇';
+    });
+
+    btnTakePhoto.addEventListener('click', () => {
+      if (!sessionActive) return;
+      camInput.value = '';
+      camInput.click();
+    });
+
+    btnPickGallery.addEventListener('click', () => {
+      if (!sessionActive) return;
+      galInput.value = '';
+      galInput.click();
+    });
+
+    camInput.addEventListener('change', () => {
+      const f = camInput.files && camInput.files[0];
+      camInput.value = '';
+      if (f) handlePhotoFile(f);
+    });
+
+    galInput.addEventListener('change', () => {
+      const f = galInput.files && galInput.files[0];
+      galInput.value = '';
+      if (f) handlePhotoFile(f);
+    });
+
+    btnSendPending.addEventListener('click', () => {
+      if (pendingCode) transmitCodeToBridge(pendingCode);
+    });
+
+    function updateManualCounter() {
+      const digits = (manualInput.value || '').replace(/\D+/g, '');
+      manualCount.textContent = digits.length + ' ' + t('digitsUnit');
+    }
+
+    manualInput.addEventListener('input', updateManualCounter);
+
+    manualForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!sessionActive) return;
+      const code = window.WMSPhoneDecoder
+        ? window.WMSPhoneDecoder.normalizeManualCode(manualInput.value)
+        : null;
+      if (!code) {
+        showResult('is-warn', t('invalidManual'), manualInput.value.trim(), '', false);
+        playScanBeep(false);
+        return;
+      }
+      const ok = await transmitCodeToBridge(code);
+      if (ok) {
+        manualInput.value = '';
+        updateManualCounter();
+      }
+    });
+
+    // Continuous live camera setup when secure context + getUserMedia exist
+    if (window.WMSPhoneDecoder && window.WMSPhoneDecoder.canUseContinuousCamera()) {
+      liveCard.hidden = false;
+      lanNote.textContent = t('secureHint');
+
+      btnLiveToggle.addEventListener('click', async () => {
+        if (liveController) {
+          liveController.stop();
+          liveController = null;
+          videoStage.classList.remove('is-open');
+          btnTorch.hidden = true;
+          btnLiveTxt.textContent = t('liveStart');
+          return;
+        }
+        try {
+          videoStage.classList.add('is-open');
+          liveController = await window.WMSPhoneDecoder.startContinuous(
+            liveVideo,
+            async (hit) => {
+              scanFlash.classList.add('on');
+              setTimeout(() => scanFlash.classList.remove('on'), 190);
+              if (chkAutoSend.checked) {
+                await transmitCodeToBridge(hit.code, hit.kind);
+              } else {
+                pendingCode = hit.code;
+                showResult('is-ok', t('decodedReadyTitle'), hit.code, describeHitMeta(hit.code), true);
+                playScanBeep(true);
+                vibrate(30);
+              }
+            },
+            { cooldownMs: 2400 }
+          );
+          btnLiveTxt.textContent = t('liveStop');
+          btnTorch.hidden = !liveController.hasTorch();
+        } catch (_) {
+          videoStage.classList.remove('is-open');
+          liveController = null;
+          btnLiveTxt.textContent = t('liveStart');
+          showResult('is-warn', t('camDenied'), '', '', false);
+        }
+      });
+
+      btnTorch.addEventListener('click', async () => {
+        if (liveController) {
+          const on = await liveController.toggleTorch();
+          btnTorch.style.borderColor = on ? 'var(--ac)' : '';
+        }
+      });
+    }
+
+    // Countdown timer + periodic heartbeat to detect PC-side stop immediately
+    setInterval(updateSessionBanner, 1000);
+    setInterval(async () => {
+      if (!sessionActive || !boot.token) return;
+      try {
+        const r = await fetch('/api/session', {
+          headers: { 'X-Bridge-Token': boot.token }
+        });
+        if (r.status === 410 || r.status === 403) {
+          setSessionExpired();
+          return;
+        }
+        const d = await r.json().catch(() => null);
+        if (d && d.active && d.expiresAt) {
+          const p = Date.parse(d.expiresAt);
+          if (Number.isFinite(p)) expiresAtMs = p;
+        }
+      } catch (_) {}
+    }, 8000);
+
+    applyLanguage();
+  })();
+  </script>
+</body>
+</html>
